@@ -308,6 +308,58 @@ def _ping() -> np.ndarray:
     return _st(x, 0.4)
 
 
+def _drill(seconds=2.5) -> np.ndarray:
+    """Grinding auger: a low motor drone with a rough, wobbling scrape on top."""
+    n = int(seconds * RATE)
+    t = np.arange(n) / RATE
+    motor = np.sin(2 * np.pi * 55 * t + 2 * np.sin(2 * np.pi * 3 * t)) * 0.5 + np.sin(2 * np.pi * 110 * t) * 0.25
+    grind = _lowpass(_noise(n, 31), 6) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t)) * 3
+    x = motor + grind
+    env = np.minimum(1, t / 0.3) * np.minimum(1, (seconds - t) / 0.3)
+    return _st(x * env, 0.7)
+
+
+def _siren(seconds=3.0) -> np.ndarray:
+    """Two-tone ambulance wail, a little distant."""
+    n = int(seconds * RATE)
+    t = np.arange(n) / RATE
+    f = np.where((t * 1.4) % 1 < 0.5, 700, 950)
+    ph = 2 * np.pi * np.cumsum(f) / RATE
+    x = np.sign(np.sin(ph)) * 0.25 + np.sin(ph) * 0.5
+    x = _lowpass(x, 4)
+    env = np.minimum(1, t / 0.4) * np.minimum(1, (seconds - t) / 0.4)
+    return _st(x * env, 0.5)
+
+
+def _clinks(seconds=3.0) -> np.ndarray:
+    """Hammer and chisel on rock: irregular metallic clinks."""
+    n = int(seconds * RATE)
+    out = np.zeros(n, dtype=np.float32)
+    rng = np.random.default_rng(5)
+    t = 0.1
+    while t < seconds - 0.1:
+        c = _tick(rng.uniform(2600, 3800), 0.06)
+        c = c[:, 0] if c.ndim == 2 else c
+        i = int(t * RATE)
+        out[i:i + len(c)] += c[: n - i] * rng.uniform(0.6, 1.0)
+        t += rng.uniform(0.28, 0.45)
+    return _st(out, 0.6)
+
+
+def _crumble(seconds=2.5) -> np.ndarray:
+    """Rock fall: rumble plus a scatter of cracks and thuds."""
+    n = int(seconds * RATE)
+    base = _rumble(seconds)
+    base = base[:n]
+    rng = np.random.default_rng(8)
+    for k in range(14):
+        c = _crack(k) if k % 2 else _thud()
+        i = int(rng.uniform(0, seconds * 0.8) * RATE)
+        m = min(len(c), n - i)
+        base[i:i + m] += c[:m] * rng.uniform(0.3, 0.7)
+    return base
+
+
 def build_audio(spec: dict, plan: list[dict], work: Path) -> Path:
     total = plan[-1]["end"]
     n = int(total * RATE) + RATE
@@ -394,9 +446,13 @@ def build_audio(spec: dict, plan: list[dict], work: Path) -> Path:
             place(_rumble(dur), p["start"], 0.5)
         for e in shot.get("sfx", []):
             clip = {"chime": _chime, "pop": _pop, "thunder": _thunder, "zap": _zap, "thud": _thud,
-                    "ping": _ping, "swell": _swell, "rumble": _rumble}.get(e["type"])
+                    "ping": _ping, "swell": _swell, "rumble": _rumble, "drill": _drill, "siren": _siren,
+                    "clinks": _clinks, "crumble": _crumble}.get(e["type"])
             if clip:
-                place(clip(), p["start"] + dur * e.get("at", 0), e.get("gain", 0.6))
+                secs = e.get("seconds")
+                c = clip(secs if secs is not None else dur * (1 - e.get("at", 0))) \
+                    if e["type"] in ("drill", "siren", "clinks", "crumble", "rumble") else clip()
+                place(c, p["start"] + dur * e.get("at", 0), e.get("gain", 0.6))
     music = _pad_section(total + 1, mood_family(spec.get("music_mood", "reflective")), seed=11)[:n] * spec.get("music_gain", 0.35)
     music = np.pad(music, ((0, max(0, n - len(music))), (0, 0)))
     # Simple ducking: lower music where the voice is active.
@@ -427,18 +483,43 @@ def word_timings(spec: dict, plan: list[dict]) -> list[dict]:
     return words
 
 
-def write_ass(words: list[dict], path: Path, font: str = "Inter Display", per_cue: int = 2) -> None:
-    """Big centred captions, two words at a time, the spoken word in yellow with a pop-in."""
+STOP_WORDS = set("a an the of and or to in on at by for from with is are was were be it its it's they them their "
+                 "this that these those as but so then one".split())
+
+
+def _key_word(group: list[dict]) -> int:
+    """Index of the word to colour in a caption cue: the last word that isn't a stop word."""
+    clean = [w["word"].lower().strip(".,:;!?\"'") for w in group]
+    content = [i for i, w in enumerate(clean) if w and w not in STOP_WORDS]
+    return content[-1] if content else 0
+
+
+STORY_COLOURS = ("&H3FD2FF&", "&H80DE4A&", "&H6D4DFF&", "&HF8BD38&")  # yellow, green, red, sky blue (BGR)
+
+
+def write_ass(words: list[dict], path: Path, font: str = "Inter Display", per_cue: int = 2, style: str = "classic",
+              labels: list[tuple[float, float, str]] | None = None) -> None:
+    """Burned-in captions, two words at a time with a pop-in.
+    classic: big and centred, the spoken word in yellow.
+    story:   'disaster explained' look - smaller, lower third, the spoken word in a rotating accent colour,
+             plus a small yellow stat label at the top of each shot (labels = [(start, end, text)])."""
     def ts(t):
         t = max(0.0, t)
         return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
     head = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n"
             "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, "
             "BackColour, Bold, Alignment, Outline, Shadow, MarginL, MarginR, MarginV\n"
-            f"Style: Cap,{font},104,&H00FFFFFF,&H0000E5FF,&H00000000,&H64000000,1,5,9,3,80,80,0\n\n"
-            "[Events]\nFormat: Layer, Start, End, Style, Text\n")
+            + (f"Style: Cap,{font},104,&H00FFFFFF,&H0000E5FF,&H00000000,&H64000000,1,5,9,3,80,80,0\n"
+               if style == "classic" else
+               f"Style: Cap,{font},84,&H00FFFFFF,&H0000E5FF,&H00000000,&H78000000,1,2,6,3,60,60,0\n"
+               f"Style: Label,{font},46,&H003FC8F5,&H003FC8F5,&H00000000,&H78000000,1,8,4,2,60,60,235\n")
+            + "\n[Events]\nFormat: Layer, Start, End, Style, Text\n")
     lines = []
+    for a, b, text in labels or []:
+        if text:
+            lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Label,{{\\fad(120,80)}}{text.upper()}")
     groups = []
+    ci = 0
     cur: list[dict] = []
     for w in words:
         cur.append(w)
@@ -449,17 +530,30 @@ def write_ass(words: list[dict], path: Path, font: str = "Inter Display", per_cu
         groups.append(cur)
     for gi, g in enumerate(groups):
         g_end = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else g[-1]["end"] + 0.3
+        if style == "story":  # whole cue at once, its key word in the cue's accent colour
+            key = _key_word(g)
+            hi = STORY_COLOURS[gi % len(STORY_COLOURS)]
+            parts = []
+            for j, x in enumerate(g):
+                txt = x["word"].upper().replace("{", "").replace("}", "").rstrip(".,;:")
+                parts.append("{\\c" + hi + "}" + txt + "{\\c&HFFFFFF&}" if j == key else txt)
+            pop = "{\\fscx115\\fscy115\\t(0,100,\\fscx100\\fscy100)}"
+            lines.append(f"Dialogue: 0,{ts(g[0]['start'])},{ts(g_end)},Cap,{{\\pos(540,1450)}}{pop}{' '.join(parts)}")
+            continue
         for k, w in enumerate(g):
             start = w["start"]
             end = g[k + 1]["start"] if k + 1 < len(g) else g_end
             if end - start < 0.05:
                 continue
             parts = []
+            hi = "&H00E5FF&" if style == "classic" else STORY_COLOURS[(ci + k) % len(STORY_COLOURS)]
             for j, x in enumerate(g):
                 txt = x["word"].upper().replace("{", "").replace("}", "")
-                parts.append("{\\c&H00E5FF&}" + txt + "{\\c&HFFFFFF&}" if j == k else txt)
+                parts.append("{\\c" + hi + "}" + txt + "{\\c&HFFFFFF&}" if j == k else txt)
             pop = "{\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}" if k == 0 else ""
-            lines.append(f"Dialogue: 0,{ts(start)},{ts(end)},Cap,{{\\pos(540,1240)}}{pop}{' '.join(parts)}")
+            y = 1240 if style == "classic" else 1450
+            lines.append(f"Dialogue: 0,{ts(start)},{ts(end)},Cap,{{\\pos(540,{y})}}{pop}{' '.join(parts)}")
+        ci += len(g)
     path.write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -512,7 +606,9 @@ def make(spec_path: Path, preview: bool = False, only: set[str] | None = None) -
     vf = []
     if burn:
         ass = work / "captions.ass"
-        write_ass(words, ass, spec.get("caption_font", "Inter Display"))
+        labels = [(p["start"], p["end"], s.get("label")) for p, s in zip(plan, spec["shots"])]
+        write_ass(words, ass, spec.get("caption_font", "Inter Display"), style=spec.get("caption_style", "classic"),
+                  labels=labels)
         vf = ["-vf", f"ass={ass}"]
         v_codec = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p"]
     else:

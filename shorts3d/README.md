@@ -52,6 +52,52 @@ Output: `videos/shorts/<name>/final/<slug>.mp4` (1080×1920) plus `<slug>.srt`.
 
 Shot `sfx` entries (`{"type": "chime", "at": 0.15}`) add extra sounds.
 
+## Disaster-explained Shorts (`videos/disasters/`)
+
+A second Short format, modelled on fast "real disaster explained" channels:
+
+- **Pacing.** A new shot every 2–4 s.
+- **Labels.** A small yellow stat label at the top of every shot, set with the shot's `label`.
+- **Captions.** Two-word captions in the lower third, with the key word of each pair in a rotating accent colour. Turn this on with `"caption_style": "story"`.
+- **Sound.** Procedural SFX: `drill`, `crumble`, `clinks`, `siren`, plus the existing set.
+  - A shot's `sfx` entry can also take `seconds`.
+
+`videos/disasters/common_disaster.py` holds the defaults:
+
+- 576×1024 at 12 fps, interpolated to 24 fps and upscaled to 1080×1920.
+- The Kokoro `am_michael` voice.
+- Hard-hat cast presets: `WORKER`, `ENGINEER` and `RESCUER`.
+
+```
+cd videos/disasters/01-silkyara && python build_spec.py
+PYTHONPATH=shorts3d:docforge SHORTS3D_BLENDER_PYTHON=~/blender-venv/bin/python \
+  docforge/.venv/bin/python -m shorts3d.make_short videos/disasters/01-silkyara/short.json [--preview]
+```
+
+**Disaster props** (`disaster.py`, merged into the stage prop list):
+
+| prop | what it shows | main args |
+|---|---|---|
+| `mountains` | A Himalayan valley: a snow-capped mountainside, pines and the sun.<br>A concrete tunnel portal sits at the origin, facing −Y, with a road leading to it. | `trees`, `dust [t0,t1]`, `portal`, `road`, `sun` |
+| `tunnel` | A horseshoe tunnel bore along +Y: shotcrete, steel ribs, a vent duct, work lights and a wet floor. | `length`, `radius`, `rubble_y`, `collapse [t0,t1]`, `flicker [t0,t1]`, `dust`, `lights`, `ducts` |
+| `rubble` | A rubble plug with bent girders. It can fall in from the roof. | `length`, `radius`, `collapse` |
+| `auger` | An auger boring machine on rails, pushing a steel casing.<br>`stall` stops it with sparks and a flashing red beacon. | `stall`, `spin`, `rubble` |
+| `steel_pipe` | A casing pipe along +Y. `cut` opens the top so you can see inside. | `radius`, `length`, `cut` |
+| `supply_pipe` | A cut-away lifeline pipe with dry fruit, puffed rice and water bottles sliding through it. | `flow` |
+| `rathole` | A cut-away rescue pipe.<br>Prone miners hammer and scoop, a trolley hauls the rubble back, and the face retreats. | `dig`, `advance`, `trolley` |
+| `stretcher` | A wheeled stretcher with a strapped-in worker, sliding along −Y. | `slide`, `from_y`, `to_y` |
+| `workers` | A group of simple hard-hat workers. | `n`, `area`, `cheer`, `wave`, `lamps` |
+| `ambulances` | White "108" ambulances with flashing light bars. | `n`, `spacing`, `flash` |
+| `diyas` | Clay oil lamps with flickering flames. | `n`, `radius`, `arc` |
+| `section` | A mountain cross-section diagram.<br>It shows the bore, the debris, glowing trapped workers, and pipe progress (`pipe` for the machine, `hand` for digging by hand) and a vertical bore. | `pipe`, `hand`, `vdrill`, `collapse` |
+
+**Stage additions:**
+
+- **`env: "dark"`** for tunnels and mines.
+- **`env: "valley"`** for big outdoor scenes. It is sky only; `mountains` brings the ground and the sun.
+- **`hardhat: [r,g,b]`** on a cast member, with an optional `lamp`.
+- **`camera.shake: [t0, t1, metres]`** for camera judder.
+
 ## Setup
 
 - **Blender as a Python module.** This needs Python 3.13:

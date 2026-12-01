@@ -22,11 +22,12 @@ import math
 import bpy
 import mathutils
 
-from . import fx, kit, looks, props, space
+from . import disaster, fx, kit, looks, props, space
 from .rig import body_pose, load_character, rest
 
 V = mathutils.Vector
 R = math.radians
+kit.PROPS.update(disaster.PROPS)
 
 
 # ------------------------------------------------------------ environments
@@ -73,6 +74,13 @@ def _env(scene, name, opts):
         fx.colour_studio(scene, tuple(opts.get("focus", (0, 0, 1.0))), 1.0,
                          key=(1.0, 0.9, 0.8) if name == "sky" else (0.65, 0.78, 1.0))
         return floor
+    if name == "dark":  # tunnels, mines: near-black world, lighting comes from the props
+        looks.setup_world(scene, tuple(opts.get("world", (0.004, 0.004, 0.005))))
+        return None
+    if name == "valley":  # big outdoor scenes: sky gradient only, the terrain prop brings ground and sun
+        fx.gradient_world(scene, horizon=tuple(opts.get("horizon", (0.85, 0.75, 0.6))),
+                          zenith=tuple(opts.get("zenith", (0.12, 0.3, 0.7))), strength=opts.get("strength", 1.0))
+        return None
     if name == "space":
         space.star_world(scene)
         space.sun_light(scene, (-1, -0.8, 0.5), 4.0)
@@ -156,6 +164,16 @@ def add_character(cdef, frames, ctx, idx):
     if cdef.get("hat"):
         top = max((body.matrix_world @ v.co).z for v in body.data.vertices)
         fx.hat(rig, looks.principled("hat", tuple(cdef["hat"]), 0.6), top + 0.02)
+    if cdef.get("hardhat"):  # construction hard hat, optionally with a head lamp
+        top = max((body.matrix_world @ v.co).z for v in body.data.vertices)
+        parts = disaster._hardhat((0, -0.01, top - 0.04), tuple(cdef["hardhat"]), None, lamp=cdef.get("lamp", False),
+                                  scale=1.1)
+        bpy.context.view_layer.update()
+        for o in parts:
+            mw = o.matrix_world.copy()
+            o.parent, o.parent_type, o.parent_bone = rig, "BONE", "head"
+            bpy.context.view_layer.update()
+            o.matrix_world = mw
     if cdef.get("astronaut"):  # bulky white suit, gloves, boots, helmet and life-support backpack
         cdef = {**cdef, "helmet": True, "sleeves": "long",
                 "outfit": {"skin": [0.7, 0.7, 0.72], "shirt": [0.93, 0.93, 0.92], "pants": [0.93, 0.93, 0.92], "boots": [0.75, 0.75, 0.75]}}
@@ -305,6 +323,16 @@ def build_stage(spec, frames, ctx):
     for f, lens in ((1, cam.get("lens", 35)), (frames, cam.get("lens_to", cam.get("lens", 35)))):
         c.data.lens = lens
         c.data.keyframe_insert("lens", frame=f)
+    if cam.get("shake"):  # [t0, t1, metres]: handheld judder, e.g. during a collapse
+        t0, t1, amt = cam["shake"]
+        f0, f1 = kit.key_frac(frames, t0), kit.key_frac(frames, t1)
+        for f in range(f0, f1 + 1, 2):
+            fall = 1 - (f - f0) / max(1, f1 - f0)
+            base = V(cam.get("from", (0, -4, 1.4))).lerp(V(cam.get("to", cam.get("from", (0, -4, 1.4)))), (f - 1) / max(1, frames - 1))
+            j = V((math.sin(f * 2.1) * 0.7 + math.sin(f * 5.3) * 0.3, 0.0, math.cos(f * 3.7) * 0.7 + math.sin(f * 7.1) * 0.3))
+            props.key(c, f, location=tuple(base + j * amt * fall))
+        props.key(c, min(frames, f1 + 2), location=tuple(V(cam.get("from", (0, -4, 1.4))).lerp(
+            V(cam.get("to", cam.get("from", (0, -4, 1.4)))), min(frames, f1 + 2 - 1) / max(1, frames - 1))))
     if cam.get("dof"):
         c.data.dof.use_dof = True
         c.data.dof.focus_object = tgt

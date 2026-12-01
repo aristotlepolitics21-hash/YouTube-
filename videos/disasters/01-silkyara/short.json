@@ -1,0 +1,1870 @@
+{
+ "format": "short",
+ "render": {
+  "width": 576,
+  "height": 1024,
+  "samples": 10,
+  "fps": 12
+ },
+ "still_render": {
+  "width": 1080,
+  "height": 1920,
+  "samples": 24
+ },
+ "output_fps": 24,
+ "voice": {
+  "engine": "kokoro",
+  "kokoro_voice": "am_michael",
+  "speed": 1.06,
+  "pronunciations": {
+   "Silkyara": "Silk-yaara",
+   "Uttarakhand": "Uttara-khand",
+   "a.m.": "A M"
+  }
+ },
+ "music_mood": "tension",
+ "music_gain": 0.16,
+ "whisper_model": "small.en",
+ "gap_seconds": 0.1,
+ "lead_seconds": 0.2,
+ "burn_captions": true,
+ "caption_style": "story",
+ "caption_font": "Inter ExtraBold",
+ "slug": "silkyara-tunnel-rescue",
+ "title": "41 Men Trapped Inside a Mountain for 17 Days #shorts",
+ "description": "A Himalayan tunnel collapsed on Diwali morning 2023. A giant American drill broke 47 m in. Twelve rat-hole miners dug the last 12 m by hand, and all 41 workers walked free. #shorts #india #uttarakhand #silkyara #rescue #engineering",
+ "tags": [
+  "silkyara tunnel",
+  "uttarakhand tunnel rescue",
+  "rat hole miners",
+  "india",
+  "tunnel collapse",
+  "engineering disaster",
+  "shorts"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/2023_Uttarakhand_tunnel_collapse",
+  "https://www.bbc.com/news/world-asia-india-67550374",
+  "https://www.thehindu.com/news/national/uttarakhand-tunnel-collapse-rescue/article67582364.ece"
+ ],
+ "shots": [
+  {
+   "id": "s001",
+   "line": "Forty-one men were trapped inside a Himalayan mountain for seventeen days.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [
+     {
+      "hair": [
+       0.05,
+       0.04,
+       0.03
+      ],
+      "sleeves": "long",
+      "hardhat": [
+       0.95,
+       0.75,
+       0.05
+      ],
+      "lamp": true,
+      "outfit": {
+       "skin": [
+        0.45,
+        0.28,
+        0.17
+       ],
+       "shirt": [
+        0.95,
+        0.42,
+        0.08
+       ],
+       "pants": [
+        0.12,
+        0.14,
+        0.2
+       ],
+       "boots": [
+        0.06,
+        0.05,
+        0.04
+       ]
+      },
+      "at": [
+       -0.6,
+       0.6,
+       0
+      ],
+      "turn": 180,
+      "pose": {
+       "raise_arm": {
+        "L": -22,
+        "R": -22
+       },
+       "arm_inward": {
+        "L": -6,
+        "R": -6
+       },
+       "elbow": {
+        "L": 15,
+        "R": 15
+       },
+       "curl": {
+        "L": 25,
+        "R": 25
+       }
+      }
+     },
+     {
+      "hair": [
+       0.05,
+       0.04,
+       0.03
+      ],
+      "sleeves": "long",
+      "hardhat": [
+       0.95,
+       0.95,
+       0.92
+      ],
+      "lamp": true,
+      "outfit": {
+       "skin": [
+        0.5,
+        0.32,
+        0.2
+       ],
+       "shirt": [
+        0.12,
+        0.25,
+        0.55
+       ],
+       "pants": [
+        0.12,
+        0.14,
+        0.2
+       ],
+       "boots": [
+        0.06,
+        0.05,
+        0.04
+       ]
+      },
+      "at": [
+       0.9,
+       1.4,
+       0
+      ],
+      "turn": 175,
+      "pose": {
+       "raise_arm": {
+        "L": -22,
+        "R": -22
+       },
+       "arm_inward": {
+        "L": -6,
+        "R": -6
+       },
+       "elbow": {
+        "L": 15,
+        "R": 15
+       },
+       "curl": {
+        "L": 25,
+        "R": 25
+       }
+      }
+     }
+    ],
+    "props": [
+     {
+      "prop": "tunnel",
+      "at": [
+       0,
+       -20,
+       0
+      ],
+      "args": {
+       "length": 45,
+       "rubble_y": 28
+      }
+     },
+     {
+      "prop": "workers",
+      "at": [
+       0,
+       1.6,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       180
+      ],
+      "args": {
+       "n": 9,
+       "area": [
+        6.5,
+        2.5
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.6,
+      -5.0,
+      1.75
+     ],
+     "to": [
+      0.4,
+      -3.6,
+      1.7
+     ],
+     "target": [
+      0,
+      6,
+      2.1
+     ],
+     "lens": 26
+    }
+   },
+   "label": "41 workers · 17 days"
+  },
+  {
+   "id": "s002",
+   "line": "The Silkyara tunnel, in Uttarakhand, India.",
+   "visual": {
+    "type": "stage",
+    "env": "valley",
+    "cast": [],
+    "props": [
+     {
+      "prop": "mountains",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      -55,
+      -150,
+      42
+     ],
+     "to": [
+      -26,
+      -70,
+      16
+     ],
+     "target": [
+      0,
+      60,
+      40
+     ],
+     "lens": 26,
+     "target_to": [
+      0,
+      0,
+      8
+     ]
+    },
+    "env_opts": {
+     "horizon": [
+      0.92,
+      0.8,
+      0.62
+     ],
+     "zenith": [
+      0.15,
+      0.35,
+      0.75
+     ]
+    }
+   },
+   "label": "Silkyara tunnel · 4.5 km"
+  },
+  {
+   "id": "s003",
+   "line": "Diwali morning, twenty twenty-three. The night shift is still inside.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "tunnel",
+      "at": [
+       0,
+       -6,
+       0
+      ],
+      "args": {
+       "length": 50
+      }
+     },
+     {
+      "prop": "diyas",
+      "at": [
+       0,
+       -1.4,
+       0
+      ],
+      "scale": 1.4
+     },
+     {
+      "prop": "workers",
+      "at": [
+       0,
+       9,
+       0
+      ],
+      "args": {
+       "n": 7,
+       "area": [
+        6,
+        4
+       ],
+       "sway": 4
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.25,
+      -2.9,
+      0.45
+     ],
+     "to": [
+      0.15,
+      -2.4,
+      0.4
+     ],
+     "target": [
+      0,
+      -0.4,
+      0.15
+     ],
+     "lens": 40,
+     "dof": 2.0
+    }
+   },
+   "label": "12 Nov 2023 · Diwali"
+  },
+  {
+   "id": "s004",
+   "line": "At five thirty a.m., about two hundred metres in, the roof caves in.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "tunnel",
+      "at": [
+       0,
+       -20,
+       0
+      ],
+      "args": {
+       "length": 45,
+       "rubble_y": 30,
+       "collapse": [
+        0.15,
+        0.7
+       ],
+       "flicker": [
+        0.12,
+        0.6
+       ],
+       "dust": [
+        0.35,
+        1.0
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      1.5,
+      -4.2,
+      1.6
+     ],
+     "to": [
+      1.2,
+      -3.0,
+      1.6
+     ],
+     "target": [
+      0,
+      10,
+      3.0
+     ],
+     "lens": 24,
+     "shake": [
+      0.15,
+      0.8,
+      0.07
+     ]
+    }
+   },
+   "label": "~200 m from the entrance",
+   "sfx": [
+    {
+     "type": "crumble",
+     "at": 0.12,
+     "gain": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s005",
+   "line": "Sixty metres of rock and steel seal the tunnel shut.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "tunnel",
+      "at": [
+       0,
+       -20,
+       0
+      ],
+      "args": {
+       "length": 45,
+       "rubble_y": 30
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      -2.6,
+      -0.5,
+      1.1
+     ],
+     "to": [
+      2.4,
+      0.3,
+      1.5
+     ],
+     "target": [
+      0,
+      8,
+      2.4
+     ],
+     "lens": 24
+    }
+   },
+   "label": "60 m of debris",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": 0.05,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s006",
+   "line": "Forty-one workers are on the other side.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [
+     {
+      "hair": [
+       0.05,
+       0.04,
+       0.03
+      ],
+      "sleeves": "long",
+      "hardhat": [
+       0.95,
+       0.75,
+       0.05
+      ],
+      "lamp": true,
+      "outfit": {
+       "skin": [
+        0.45,
+        0.28,
+        0.17
+       ],
+       "shirt": [
+        0.95,
+        0.42,
+        0.08
+       ],
+       "pants": [
+        0.12,
+        0.14,
+        0.2
+       ],
+       "boots": [
+        0.06,
+        0.05,
+        0.04
+       ]
+      },
+      "at": [
+       -0.3,
+       1.8,
+       0
+      ],
+      "turn": 0,
+      "pose": {
+       "raise_arm": {
+        "L": -22,
+        "R": -22
+       },
+       "arm_inward": {
+        "L": -6,
+        "R": -6
+       },
+       "elbow": {
+        "L": 15,
+        "R": 15
+       },
+       "curl": {
+        "L": 25,
+        "R": 25
+       }
+      }
+     },
+     {
+      "hair": [
+       0.05,
+       0.04,
+       0.03
+      ],
+      "sleeves": "long",
+      "hardhat": [
+       0.95,
+       0.95,
+       0.92
+      ],
+      "lamp": true,
+      "outfit": {
+       "skin": [
+        0.5,
+        0.32,
+        0.2
+       ],
+       "shirt": [
+        0.12,
+        0.25,
+        0.55
+       ],
+       "pants": [
+        0.12,
+        0.14,
+        0.2
+       ],
+       "boots": [
+        0.06,
+        0.05,
+        0.04
+       ]
+      },
+      "at": [
+       0.9,
+       2.9,
+       0
+      ],
+      "turn": -10,
+      "pose": {
+       "raise_arm": {
+        "L": -22,
+        "R": -22
+       },
+       "arm_inward": {
+        "L": -6,
+        "R": -6
+       },
+       "elbow": {
+        "L": 15,
+        "R": 15
+       },
+       "curl": {
+        "L": 25,
+        "R": 25
+       }
+      }
+     }
+    ],
+    "props": [
+     {
+      "prop": "tunnel",
+      "at": [
+       0,
+       -12,
+       0
+      ],
+      "args": {
+       "length": 40,
+       "light_every": 8
+      }
+     },
+     {
+      "prop": "workers",
+      "at": [
+       0,
+       6,
+       0
+      ],
+      "args": {
+       "n": 10,
+       "area": [
+        6.5,
+        4
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.2,
+      -1.8,
+      1.6
+     ],
+     "to": [
+      0.1,
+      -0.9,
+      1.6
+     ],
+     "target": [
+      0,
+      3,
+      1.5
+     ],
+     "lens": 28
+    }
+   },
+   "label": "41 trapped"
+  },
+  {
+   "id": "s007",
+   "line": "They have two kilometres of tunnel, lights, water, and one thin pipe through the rubble.",
+   "visual": {
+    "type": "stage",
+    "env": "studio",
+    "cast": [],
+    "props": [
+     {
+      "prop": "section",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "collapse": [
+        0.0,
+        0.01
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      -1.0,
+      -5.6,
+      0.7
+     ],
+     "to": [
+      -1.4,
+      -5.0,
+      0.65
+     ],
+     "target": [
+      -1.2,
+      0,
+      0.7
+     ],
+     "lens": 35
+    },
+    "env_opts": {
+     "horizon": [
+      0.03,
+      0.06,
+      0.1
+     ],
+     "zenith": [
+      0.0,
+      0.0,
+      0.01
+     ],
+     "floor": [
+      0.01,
+      0.01,
+      0.015
+     ],
+     "light_scale": 0.55,
+     "focus": [
+      -2.5,
+      0,
+      1.0
+     ],
+     "key": [
+      1.0,
+      0.95,
+      0.88
+     ],
+     "rim": [
+      0.85,
+      0.92,
+      1.0
+     ],
+     "fill": [
+      0.8,
+      0.8,
+      0.85
+     ]
+    }
+   },
+   "label": "2 km of space"
+  },
+  {
+   "id": "s008",
+   "line": "Through it: oxygen, dry fruit and puffed rice.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "tunnel",
+      "at": [
+       0,
+       -10,
+       0
+      ],
+      "args": {
+       "length": 30,
+       "light_every": 4,
+       "ducts": false
+      }
+     },
+     {
+      "prop": "supply_pipe",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.55,
+      0.4,
+      0.6
+     ],
+     "to": [
+      0.45,
+      1.0,
+      0.55
+     ],
+     "target": [
+      0,
+      2.8,
+      0.12
+     ],
+     "lens": 32
+    }
+   },
+   "label": "Lifeline: one 4-inch pipe"
+  },
+  {
+   "id": "s009",
+   "line": "The Air Force flies in a giant American auger drill.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "tunnel",
+      "at": [
+       0,
+       -14,
+       0
+      ],
+      "args": {
+       "length": 34,
+       "rubble_y": 24,
+       "rubble_len": 12
+      }
+     },
+     {
+      "prop": "auger",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "rubble": false
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      3.6,
+      -11.0,
+      2.7
+     ],
+     "to": [
+      2.8,
+      -9.0,
+      2.3
+     ],
+     "target": [
+      0,
+      -2,
+      0.9
+     ],
+     "lens": 26
+    }
+   },
+   "label": "American auger drill",
+   "sfx": [
+    {
+     "type": "drill",
+     "at": 0.2,
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s010",
+   "line": "It bores into the debris, pushing in wide steel pipes.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "tunnel",
+      "at": [
+       0,
+       -14,
+       0
+      ],
+      "args": {
+       "length": 34,
+       "rubble_y": 24,
+       "rubble_len": 12
+      }
+     },
+     {
+      "prop": "auger",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "rubble": false
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      1.7,
+      -2.9,
+      1.35
+     ],
+     "to": [
+      1.45,
+      -2.6,
+      1.25
+     ],
+     "target": [
+      0,
+      -3.25,
+      0.85
+     ],
+     "lens": 32
+    }
+   },
+   "label": "800 mm steel pipes",
+   "sfx": [
+    {
+     "type": "drill",
+     "at": 0.0,
+     "gain": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s011",
+   "line": "Forty-seven metres in, it hits buried steel, and its blades break.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "tunnel",
+      "at": [
+       0,
+       -14,
+       0
+      ],
+      "args": {
+       "length": 34,
+       "rubble_y": 24,
+       "rubble_len": 12
+      }
+     },
+     {
+      "prop": "auger",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "stall": 0.4,
+       "rubble": false
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      2.7,
+      -6.9,
+      1.8
+     ],
+     "to": [
+      2.4,
+      -6.2,
+      1.7
+     ],
+     "target": [
+      0,
+      -3.0,
+      0.9
+     ],
+     "lens": 30,
+     "shake": [
+      0.4,
+      0.6,
+      0.03
+     ]
+    }
+   },
+   "label": "47 m · drill broken",
+   "sfx": [
+    {
+     "type": "drill",
+     "at": 0.0,
+     "gain": 0.55,
+     "seconds": 1.4
+    },
+    {
+     "type": "zap",
+     "at": 0.4,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s012",
+   "line": "Crews even start drilling straight down: eighty-six metres of rock.",
+   "visual": {
+    "type": "stage",
+    "env": "studio",
+    "cast": [],
+    "props": [
+     {
+      "prop": "section",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "pipe": [
+        0.0,
+        0.01,
+        0.78
+       ],
+       "vdrill": [
+        0.1,
+        0.9,
+        0.45
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      -2.3,
+      -6.6,
+      1.6
+     ],
+     "to": [
+      -2.3,
+      -6.0,
+      1.7
+     ],
+     "target": [
+      -2.3,
+      0,
+      1.4
+     ],
+     "lens": 35
+    },
+    "env_opts": {
+     "horizon": [
+      0.03,
+      0.06,
+      0.1
+     ],
+     "zenith": [
+      0.0,
+      0.0,
+      0.01
+     ],
+     "floor": [
+      0.01,
+      0.01,
+      0.015
+     ],
+     "light_scale": 0.55,
+     "focus": [
+      -2.5,
+      0,
+      1.0
+     ],
+     "key": [
+      1.0,
+      0.95,
+      0.88
+     ],
+     "rim": [
+      0.85,
+      0.92,
+      1.0
+     ],
+     "fill": [
+      0.8,
+      0.8,
+      0.85
+     ]
+    }
+   },
+   "label": "Vertical drill · 86 m",
+   "sfx": [
+    {
+     "type": "drill",
+     "at": 0.1,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s013",
+   "line": "So they call in the last resort: twelve rat-hole miners.",
+   "visual": {
+    "type": "stage",
+    "env": "valley",
+    "cast": [],
+    "props": [
+     {
+      "prop": "mountains",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "trees": 260
+      }
+     },
+     {
+      "prop": "workers",
+      "at": [
+       0,
+       -10,
+       0
+      ],
+      "args": {
+       "n": 12,
+       "area": [
+        7,
+        3
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      3.0,
+      -25,
+      2.0
+     ],
+     "to": [
+      2.4,
+      -21,
+      1.9
+     ],
+     "target": [
+      0,
+      -8,
+      2.6
+     ],
+     "lens": 30
+    },
+    "env_opts": {
+     "horizon": [
+      0.92,
+      0.8,
+      0.62
+     ],
+     "zenith": [
+      0.15,
+      0.35,
+      0.75
+     ]
+    }
+   },
+   "label": "12 rat-hole miners"
+  },
+  {
+   "id": "s014",
+   "line": "Their method is so dangerous, it's banned in coal mines.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "rathole",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      1.9,
+      0.9,
+      2.1
+     ],
+     "to": [
+      1.6,
+      1.8,
+      1.8
+     ],
+     "target": [
+      0,
+      5.6,
+      0.4
+     ],
+     "lens": 28
+    }
+   },
+   "label": "Banned in coal mines · 2014"
+  },
+  {
+   "id": "s015",
+   "line": "They crawl into the pipe and dig by hand.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "rathole",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.75,
+      4.2,
+      1.0
+     ],
+     "to": [
+      0.6,
+      4.6,
+      0.95
+     ],
+     "target": [
+      0,
+      6.7,
+      0.45
+     ],
+     "lens": 30
+    }
+   },
+   "label": "Dug by hand",
+   "sfx": [
+    {
+     "type": "clinks",
+     "at": 0.0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s016",
+   "line": "One man digs, one scoops, one hauls the rubble out.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "rathole",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.9,
+      -1.6,
+      1.3
+     ],
+     "to": [
+      0.8,
+      -0.8,
+      1.2
+     ],
+     "target": [
+      0,
+      3,
+      0.4
+     ],
+     "lens": 28
+    }
+   },
+   "label": "Dig · scoop · haul",
+   "sfx": [
+    {
+     "type": "clinks",
+     "at": 0.0,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s017",
+   "line": "In about a day, they clear the last twelve metres.",
+   "visual": {
+    "type": "stage",
+    "env": "studio",
+    "cast": [],
+    "props": [
+     {
+      "prop": "section",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "pipe": [
+        0.0,
+        0.01,
+        0.8
+       ],
+       "hand": [
+        0.1,
+        0.85,
+        0.8,
+        1.0
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      -3.0,
+      -6.2,
+      0.75
+     ],
+     "to": [
+      -2.85,
+      -5.7,
+      0.7
+     ],
+     "target": [
+      -3.0,
+      0,
+      0.75
+     ],
+     "lens": 35
+    },
+    "env_opts": {
+     "horizon": [
+      0.03,
+      0.06,
+      0.1
+     ],
+     "zenith": [
+      0.0,
+      0.0,
+      0.01
+     ],
+     "floor": [
+      0.01,
+      0.01,
+      0.015
+     ],
+     "light_scale": 0.55,
+     "focus": [
+      -2.5,
+      0,
+      1.0
+     ],
+     "key": [
+      1.0,
+      0.95,
+      0.88
+     ],
+     "rim": [
+      0.85,
+      0.92,
+      1.0
+     ],
+     "fill": [
+      0.8,
+      0.8,
+      0.85
+     ]
+    }
+   },
+   "label": "The last 12 m"
+  },
+  {
+   "id": "s018",
+   "line": "November twenty-eighth: breakthrough.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "tunnel",
+      "at": [
+       0,
+       -6,
+       0
+      ],
+      "args": {
+       "length": 40,
+       "rubble_y": 16
+      }
+     },
+     {
+      "prop": "steel_pipe",
+      "at": [
+       0.5,
+       9.8,
+       1.2
+      ],
+      "rot": [
+       0,
+       0,
+       180
+      ],
+      "args": {
+       "length": 5
+      },
+      "anim": [
+       [
+        0.2,
+        {
+         "at": [
+          0.5,
+          9.8,
+          1.2
+         ]
+        }
+       ],
+       [
+        0.45,
+        {
+         "at": [
+          0.5,
+          8.4,
+          1.2
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "prop": "workers",
+      "at": [
+       0,
+       1.4,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       180
+      ],
+      "args": {
+       "n": 8,
+       "area": [
+        6,
+        2.5
+       ],
+       "cheer": 0.5
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      1.8,
+      -3.2,
+      1.6
+     ],
+     "to": [
+      1.4,
+      -2.4,
+      1.6
+     ],
+     "target": [
+      0.5,
+      5,
+      1.7
+     ],
+     "lens": 26
+    }
+   },
+   "label": "28 Nov · breakthrough",
+   "sfx": [
+    {
+     "type": "crumble",
+     "at": 0.25,
+     "gain": 0.5,
+     "seconds": 1.2
+    }
+   ]
+  },
+  {
+   "id": "s019",
+   "line": "One by one, all forty-one men are pulled out on wheeled stretchers.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [
+     {
+      "hair": [
+       0.05,
+       0.04,
+       0.03
+      ],
+      "sleeves": "long",
+      "hardhat": [
+       0.95,
+       0.45,
+       0.08
+      ],
+      "lamp": false,
+      "outfit": {
+       "skin": [
+        0.45,
+        0.28,
+        0.17
+       ],
+       "shirt": [
+        0.95,
+        0.55,
+        0.1
+       ],
+       "pants": [
+        0.2,
+        0.2,
+        0.22
+       ],
+       "boots": [
+        0.06,
+        0.05,
+        0.04
+       ]
+      },
+      "at": [
+       -1.2,
+       1.0,
+       0
+      ],
+      "turn": -60,
+      "pose": {
+       "raise_arm": {
+        "L": -22,
+        "R": -22
+       },
+       "arm_inward": {
+        "L": -6,
+        "R": -6
+       },
+       "elbow": {
+        "L": 15,
+        "R": 15
+       },
+       "curl": {
+        "L": 25,
+        "R": 25
+       }
+      }
+     },
+     {
+      "hair": [
+       0.05,
+       0.04,
+       0.03
+      ],
+      "sleeves": "long",
+      "hardhat": [
+       0.95,
+       0.45,
+       0.08
+      ],
+      "lamp": false,
+      "outfit": {
+       "skin": [
+        0.45,
+        0.28,
+        0.17
+       ],
+       "shirt": [
+        0.95,
+        0.55,
+        0.1
+       ],
+       "pants": [
+        0.2,
+        0.2,
+        0.22
+       ],
+       "boots": [
+        0.06,
+        0.05,
+        0.04
+       ]
+      },
+      "at": [
+       1.3,
+       0.2,
+       0
+      ],
+      "turn": 70,
+      "pose": {
+       "raise_arm": {
+        "L": -22,
+        "R": -22
+       },
+       "arm_inward": {
+        "L": -6,
+        "R": -6
+       },
+       "elbow": {
+        "L": 15,
+        "R": 15
+       },
+       "curl": {
+        "L": 25,
+        "R": 25
+       }
+      }
+     }
+    ],
+    "props": [
+     {
+      "prop": "tunnel",
+      "at": [
+       0,
+       -10,
+       0
+      ],
+      "args": {
+       "length": 40,
+       "rubble_y": 20
+      }
+     },
+     {
+      "prop": "steel_pipe",
+      "at": [
+       0,
+       8.0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       180
+      ],
+      "args": {
+       "length": 5
+      }
+     },
+     {
+      "prop": "stretcher",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "slide": [
+        0.05,
+        0.85
+       ],
+       "from_y": 5.0,
+       "to_y": 0.6
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      2.2,
+      -2.6,
+      1.3
+     ],
+     "to": [
+      1.9,
+      -2.0,
+      1.2
+     ],
+     "target": [
+      0,
+      2.5,
+      0.4
+     ],
+     "lens": 28
+    }
+   },
+   "label": "41 of 41 out"
+  },
+  {
+   "id": "s020",
+   "line": "Seventeen days underground, and every single one came home.",
+   "visual": {
+    "type": "stage",
+    "env": "valley",
+    "cast": [],
+    "props": [
+     {
+      "prop": "mountains",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "trees": 260
+      }
+     },
+     {
+      "prop": "ambulances",
+      "at": [
+       0,
+       -15,
+       0
+      ]
+     },
+     {
+      "prop": "workers",
+      "at": [
+       0,
+       -9.5,
+       0
+      ],
+      "args": {
+       "n": 10,
+       "area": [
+        7,
+        2.5
+       ],
+       "cheer": 0.2
+      }
+     },
+     {
+      "prop": "diyas",
+      "at": [
+       0,
+       -7.2,
+       0
+      ],
+      "scale": 2.2
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      -6,
+      -27,
+      3.2
+     ],
+     "to": [
+      -4.5,
+      -22,
+      2.8
+     ],
+     "target": [
+      0,
+      -10,
+      2.0
+     ],
+     "lens": 30
+    },
+    "env_opts": {
+     "horizon": [
+      0.92,
+      0.8,
+      0.62
+     ],
+     "zenith": [
+      0.15,
+      0.35,
+      0.75
+     ]
+    }
+   },
+   "label": "0 deaths",
+   "sfx": [
+    {
+     "type": "siren",
+     "at": 0.0,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "id": "s021",
+   "line": "A machine got them most of the way. Bare hands finished the job.",
+   "visual": {
+    "type": "stage",
+    "env": "studio",
+    "cast": [],
+    "props": [
+     {
+      "prop": "section",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "pipe": [
+        0.0,
+        0.01,
+        0.8
+       ],
+       "hand": [
+        0.0,
+        0.01,
+        0.8,
+        1.0
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      -3.0,
+      -6.2,
+      1.1
+     ],
+     "to": [
+      -1.6,
+      -11.5,
+      1.5
+     ],
+     "target": [
+      -3.0,
+      0,
+      0.9
+     ],
+     "lens": 35,
+     "target_to": [
+      -1.2,
+      0,
+      1.3
+     ]
+    },
+    "env_opts": {
+     "horizon": [
+      0.03,
+      0.06,
+      0.1
+     ],
+     "zenith": [
+      0.0,
+      0.0,
+      0.01
+     ],
+     "floor": [
+      0.01,
+      0.01,
+      0.015
+     ],
+     "light_scale": 0.55,
+     "focus": [
+      -2.5,
+      0,
+      1.0
+     ],
+     "key": [
+      1.0,
+      0.95,
+      0.88
+     ],
+     "rim": [
+      0.85,
+      0.92,
+      1.0
+     ],
+     "fill": [
+      0.8,
+      0.8,
+      0.85
+     ]
+    }
+   },
+   "label": "47 m machine · 12 m by hand"
+  }
+ ]
+}
