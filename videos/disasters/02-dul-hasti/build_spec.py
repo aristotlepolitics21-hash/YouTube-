@@ -23,14 +23,14 @@ from common_disaster import ENGINEER, WORKER, P, ShotList, T, cam, stage, who, w
 SECTION_ENV = {"horizon": [0.03, 0.06, 0.1], "zenith": [0.0, 0.0, 0.01], "floor": [0.01, 0.01, 0.015], "light_scale": 0.55,
                "focus": [0, 0, 0.6], "key": [1.0, 0.95, 0.88], "rim": [0.85, 0.92, 1.0], "fill": [0.8, 0.8, 0.85]}
 VALLEY = {"horizon": [0.92, 0.8, 0.62], "zenith": [0.15, 0.35, 0.75]}
-NIGHT = {"world": [0.004, 0.006, 0.012]}
-SEC = lambda **a: P("hydro_section", args=a)  # noqa: E731
-WHOLE = cam((0, -9.6, 0.75), (0, -9.0, 0.7), (0, 0, 0.75), lens=28)
-RIGHT = cam((2.0, -4.2, 0.1), (2.2, -3.7, 0.0), (2.4, 0, -0.15), lens=30)
-AERIAL = cam((80, -260, 140), (60, -205, 112), (0, 0, 35), lens=28)
-NIGHT_CAM = cam((45, -175, 70), (34, -150, 62), (-10, -20, 40), lens=28)
-TBM_SIDE = cam((-10.5, -9.5, 5.0), (-9.6, -8.2, 4.8), (0.5, -3.0, 4.0), lens=24)
-FACE_CAM = cam((1.5, -22, 3.2), (1.2, -18.5, 3.1), (0, 0, 3.6), lens=26)
+NIGHT = {"world": [0.01, 0.015, 0.03]}
+SEC = lambda **a: P("hydro_section", (0, 0, 1.4), args=a)  # noqa: E731
+WHOLE = cam((0, -9.2, 2.05), (0, -8.7, 2.0), (0, 0, 2.05), lens=28)
+RIGHT = cam((2.0, -4.0, 1.5), (2.2, -3.5, 1.4), (2.4, 0, 1.25), lens=30)
+AERIAL = cam((-21, -280, 170), (-21, -230, 150), (0, 0, 30), lens=28)
+NIGHT_CAM = cam((-14, -170, 45), (-10, -140, 42), (-5, 0, 45), lens=28)
+TBM_SIDE = cam((-14, -13, 6.5), (-12.8, -11.5, 6.2), (0.5, -3.5, 4.0), lens=24)
+FACE_CAM = cam((-1.2, -21, 4.0), (-1.0, -17.5, 3.9), (0, 0, 3.6), lens=26)
 
 S = ShotList()
 S("This power plant took almost twenty-five years to build, and it was nearly abandoned.",
@@ -69,7 +69,8 @@ S("In 1997, Jaiprakash Industries takes over, with Norwegian tunnel experts.",
   label="1997 · Jaiprakash + Statkraft", sfx=[{"type": "drill", "at": 0.35, "gain": 0.3}])
 S("Their tunnel boring machine is over eight metres wide.",
   stage("dark", cam((-5.5, 10.5, 5.5), (-4.5, 9.0, 5.2), (0, 0, 4.5), lens=24),
-        props=[P("tbm", args={"spin": [0.0, 1.0], "face": False, "crew": False})]),
+        props=[P("tbm", args={"spin": [0.0, 1.0], "face": False, "crew": False})],
+        lights=[{"at": [-4, 9, 8], "target": [0, 0, 4.5], "energy": 3000, "size": 3}]),
   label="8.3 m boring machine", sfx=[{"type": "drill", "at": 0.0, "gain": 0.45}])
 S("Deep inside, it hits a fault: shattered rock, full of water.",
   stage("studio", WHOLE, props=[SEC(dig=[0.05, 0.6, 0.0, 0.42], fault=0.6)], env_opts=SECTION_ENV),
@@ -79,7 +80,7 @@ S("Water bursts in at sixty thousand litres a minute.",
         props=[P("tbm", args={"spin": [0.0, 1.0], "fault": True, "flood": [0.1, 0.8], "crew": False})]),
   label="60,000 L per minute", sfx=[{"type": "crumble", "at": 0.1, "gain": 0.6}])
 S("Then, four thousand cubic metres of mud and pebbles pour in. The machine is stuck for months.",
-  stage("dark", cam((-11, -12, 5.5), (-10, -10.5, 5.2), (0, -3, 3.2), lens=24),
+  stage("dark", cam((-15, -15, 7), (-13.5, -13.5, 6.5), (0, -3, 3.2), lens=24),
         props=[P("tbm", args={"spin": [0.0, 1.0], "fault": True, "flood": [0.0, 0.02], "mud": [0.05, 0.55],
                               "stuck": 0.3, "crew": False})]),
   label="~4,000 m³ of mud · stuck", sfx=[{"type": "crumble", "at": 0.05, "gain": 0.8}])
@@ -102,7 +103,7 @@ S("Water rushes through the mountain, and all three turbines spin up.",
         props=[P("powerhouse", args={"spin": [0.05, 0.6], "power": 0.45})]),
   label="7 April 2007 · 390 MW online", sfx=[{"type": "rumble", "at": 0.1, "gain": 0.35}])
 S("A year later, the Prime Minister dedicates it to the nation.",
-  stage("valley", cam((-90, -205, 95), (-62, -175, 80), (0, 0, 38), lens=28),
+  stage("valley", cam((-40, -240, 175), (-30, -200, 160), (0, 0, 35), lens=28),
         props=[P("gorge", args={"spill": [0.05, 0.4]})], env_opts=VALLEY),
   label="26 April 2008")
 S("Insurgency, floods and mud. Nearly a quarter century later, the Chenab finally makes power.",

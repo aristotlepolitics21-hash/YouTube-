@@ -221,7 +221,7 @@ def gorge(frames, seed=4, dam=True, dam_height=60.0, reservoir=True, spill=None,
             box("hut", (x, y, z), (7, 5, 4), mat("hut", (0.75, 0.72, 0.65), 0.8), parent=root)
             box("hut_roof", (x, y, z + 2.3), (7.6, 5.6, 0.5), roof, parent=root)
     sl = bpy.data.lights.new("sun", "SUN")
-    sl.energy, sl.color, sl.angle = (0.25, (0.55, 0.65, 1.0), R(1)) if night else (3.5, (1.0, 0.88, 0.72), R(2))
+    sl.energy, sl.color, sl.angle = (1.2, (0.55, 0.65, 1.0), R(1)) if night else (3.5, (1.0, 0.88, 0.72), R(2))
     so = bpy.data.objects.new("sun", sl)
     so.rotation_euler = tuple(R(a) for a in sun)
     bpy.context.scene.collection.objects.link(so)
@@ -232,12 +232,12 @@ def gorge(frames, seed=4, dam=True, dam_height=60.0, reservoir=True, spill=None,
             spots += [(-55 - k * 9, -76 - (k % 2) * 12, _gorge_h(-55 - k * 9, -76, seed) + 6) for k in range(0, 6, 2)]
         for i, loc in enumerate(spots):
             sph("lamp", loc, 0.9, lamp_m, parent=root)
-            li = point_light("site_light", loc, energy=60000, color=(1.0, 0.78, 0.5), radius=1.0, parent=root)
-            pairs = [(0, 60000)]
+            li = point_light("site_light", loc, energy=150000, color=(1.0, 0.78, 0.5), radius=1.0, parent=root)
+            pairs = [(0, 150000)]
             if lights_off is not None:
                 pairs.append((lights_off + 0.04 * i, 0))
             if lights_on is not None:
-                pairs = [(0, 0), (lights_on + 0.04 * i, 60000)]
+                pairs = [(0, 0), (lights_on + 0.04 * i, 150000)]
             _energy_keys(li, frames, pairs)
         pairs = [(0, 25)]
         if lights_off is not None:
@@ -342,9 +342,8 @@ def tbm(frames, spin=(0.0, 1.0), turns=1.5, radius=4.15, fault=False, flood=None
     cyl("shield", (0, -2.6, R0), radius - 0.1, 3.4, orange, rot=(R(90), 0, 0), parent=root, verts=64)
     cyl("shield_band", (0, -1.0, R0), radius - 0.05, 0.25, dark, rot=(R(90), 0, 0), parent=root, verts=64)
     box("main_beam", (0, -9, R0 - 0.4), (1.6, 10, 1.6), orange, parent=root)
-    for s in (-1, 1):
-        box("gripper", (s * (R0 - 0.7), -8.5, R0), (1.0, 3.2, 2.6), dark, parent=root)
-        box("gripper_ram", (s * (R0 - 2.0), -8.5, R0), (1.8, 0.6, 0.6), steel, parent=root)
+    box("gripper", (R0 - 0.7, -8.5, R0), (1.0, 3.2, 2.6), dark, parent=root)  # the -X one would block the cutaway view
+    box("gripper_ram", (R0 - 2.0, -8.5, R0), (1.8, 0.6, 0.6), steel, parent=root)
     cyl("motor_ring", (0, -5.0, R0), 2.0, 1.6, mat("motor", (0.15, 0.3, 0.55), 0.4, 0.4), rot=(R(90), 0, 0), parent=root)
     # trailing gantries with a conveyor of muck
     yel = mat("gantry", (0.95, 0.75, 0.08), 0.45)
@@ -393,7 +392,7 @@ def tbm(frames, spin=(0.0, 1.0), turns=1.5, radius=4.15, fault=False, flood=None
     wm = water_mat("inrush", (0.25, 0.42, 0.45), (0.9, 0.96, 1.0), flow=(0, 0), frames=None, scale=2.0, rough=0.15)
     if flood:
         t0, t1 = flood
-        jets = [(-1.0, -1.2, 8.4), (1.6, -3.0, 8.1), (2.8, -0.9, 7.2), (0.2, -6.5, 8.8), (2.4, -9.0, 7.9)]
+        jets = [(-0.5, -5.6, 8.9), (1.4, -7.5, 8.6), (0.3, -10.0, 8.9), (2.2, -12.5, 8.0), (-1.2, -14.0, 8.7)]
         jm = water_mat("jet", (0.55, 0.7, 0.75), (0.95, 0.98, 1.0), flow=(0, 0), frames=None, scale=4.0, rough=0.25)
         nt = jm.node_tree
         mp = [n for n in nt.nodes if n.type == "MAPPING"][0]
@@ -401,7 +400,7 @@ def tbm(frames, spin=(0.0, 1.0), turns=1.5, radius=4.15, fault=False, flood=None
             mp.inputs["Location"].default_value = (0, 0, z)
             mp.inputs["Location"].keyframe_insert("default_value", frame=f)
         for i, (x, y, z) in enumerate(jets):
-            j = cyl("jet", (x, y, z / 2), 0.16 + 0.06 * (i % 2), z, jm, parent=root, verts=16)
+            j = cyl("jet", (x, y, z / 2), 0.3 + 0.1 * (i % 2), z, jm, parent=root, verts=16)
             j.rotation_euler = (R(rng.uniform(-6, 6)), R(rng.uniform(-6, 6)), 0)
             ts = t0 + (t1 - t0) * 0.12 * i
             props.key(j, 1, scale=(0, 0, 0))
@@ -533,7 +532,7 @@ def drill_blast(frames, drill=(0.0, 0.45), blast=None, holes=34, seed=5, crew=Tr
         # the jumbo backs off before the blast
         props.key(jb, 1, location=(0, -9.5, 0))
         props.key(jb, key_frac(frames, max(drill[1], blast - 0.25)), location=(0, -9.5, 0))
-        props.key(jb, key_frac(frames, blast - 0.05), location=(0, -24, 0))
+        props.key(jb, key_frac(frames, blast - 0.05), location=(0, -13, 0))
     return root
 
 
@@ -607,8 +606,8 @@ def powerhouse(frames, n=3, spin=None, power=None, spacing=14.0, turns=6, crew=T
     for i in range(n + 1):
         x = (i - n / 2) * spacing
         box("lamp", (x, 0, 19.5), (3.0, 0.6, 0.2), lamp_m, parent=root)
-        point_light("ph_light", (x, 0, 18.5), energy=25000, color=(1.0, 0.93, 0.82), radius=1.0, parent=root)
-    point_light("ph_fill", (0, -14, 8), energy=30000, color=(0.8, 0.88, 1.0), radius=3.0, parent=root)
+        point_light("ph_light", (x, 0, 18.5), energy=7000, color=(1.0, 0.93, 0.82), radius=1.0, parent=root)
+    point_light("ph_fill", (0, -14, 8), energy=6000, color=(0.8, 0.88, 1.0), radius=3.0, parent=root)
     if crew:
         cw = workers(frames, n=4, area=(10.0, 3.0), seed=seed, lamps=False, sway=2.0)
         cw.parent, cw.location = root, (0, -5.0, 0)
@@ -637,7 +636,7 @@ def foundation_stone(frames, text="DUL HASTI\nHYDRO-ELECTRIC PROJECT\nFOUNDATION
     for k in range(40):
         u = k / 39
         x = -0.85 + 1.7 * u
-        z = 1.72 - 0.38 * math.sin(math.pi * u)
+        z = 1.74 - 0.1 * math.sin(math.pi * u)
         sph("marigold", (x, -0.44, z), 0.045, orange if k % 2 else yellow, parent=root)
     for s in (-1, 1):
         for k in range(10):
