@@ -177,7 +177,10 @@ def encode_shots(spec: dict, plan: list[dict], work: Path) -> Path:
         if not dest.exists():
             vf = f"scale={W}:{H}:flags=lanczos,unsharp=5:5:0.6,format=yuv420p"
             if out_fps != fps:  # motion-interpolate the low-frame-rate render
-                vf = f"minterpolate=fps={out_fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1," + vf
+                # minterpolate cannot synthesise frames past the last input, so each clip came out
+                # ~3 output frames short and the picture drifted ahead of the voice; pad the tail.
+                vf = (f"tpad=stop_mode=clone:stop=2,"
+                      f"minterpolate=fps={out_fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,") + vf
             media.run(["-framerate", str(fps), "-i", str(src / "%05d.png"), "-vf", vf, *enc, str(dest)])
         parts.append(dest)
     lst = work / "clips.txt"
