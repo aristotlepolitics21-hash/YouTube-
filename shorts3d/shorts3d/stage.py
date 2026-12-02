@@ -22,12 +22,13 @@ import math
 import bpy
 import mathutils
 
-from . import disaster, fx, kit, looks, props, space
+from . import disaster, fx, hydro, kit, looks, props, space
 from .rig import body_pose, load_character, rest
 
 V = mathutils.Vector
 R = math.radians
 kit.PROPS.update(disaster.PROPS)
+kit.PROPS.update(hydro.PROPS)
 
 
 # ------------------------------------------------------------ environments
