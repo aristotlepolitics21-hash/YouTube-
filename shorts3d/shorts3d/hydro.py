@@ -244,7 +244,7 @@ def gorge(frames, seed=4, dam=True, dam_height=60.0, reservoir=True, spill=None,
     sl = bpy.data.lights.new("sun", "SUN")
     sl.energy, sl.color, sl.angle = (1.2, (0.55, 0.65, 1.0), R(1)) if night else (3.5, (1.0, 0.88, 0.72), R(2))
     if rain and not night:
-        sl.energy, sl.color = 1.3, (0.65, 0.7, 0.8)
+        sl.energy, sl.color = 2.2, (0.7, 0.75, 0.85)
     so = bpy.data.objects.new("sun", sl)
     so.rotation_euler = tuple(R(a) for a in sun)
     bpy.context.scene.collection.objects.link(so)

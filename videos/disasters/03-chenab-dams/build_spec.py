@@ -45,17 +45,17 @@ def at(dams, t0, step=0.0):
 
 ALL0 = at(OP + UC + PLAN, 0.0)
 MAP = lambda **a: P("river_map", args=a)  # noqa: E731
-MAP_WIDE = cam((0, -12.5, 14.5), (0, -11.8, 13.8), (0, -0.6, 0), lens=30)
-MAP_UP = cam((0, -10.5, 12.0), (0, -12.5, 15.0), (0, -0.4, 0), lens=30)
-FISH_CAM = cam((-1.6, -7.2, 0.3), (-0.6, -6.8, 0.35), (0.6, 0.6, 0.2), lens=28)
-MUCK_CAM = cam((14, -26, 13), (12, -22, 11.5), (-3, 0, 1.5), lens=26)
+MAP_WIDE = cam((0, -10.8, 12.2), (0, -10.0, 11.4), (0, -0.3, 0), lens=30)
+MAP_UP = cam((0, -9.0, 10.0), (0, -10.8, 12.2), (0, -0.3, 0), lens=30)
+FISH_CAM = cam((-1.0, -6.0, 0.3), (0.0, -5.6, 0.35), (0.8, 0.6, 0.2), lens=28)
+MUCK_CAM = cam((1.0, -19, 11), (0.0, -16, 10), (-6, 0, 2.5), lens=26)
 
 S = ShotList()
 S("One Himalayan river is being turned into a staircase of dams.",
   stage("dark", MAP_WIDE, props=[MAP(dams=at(OP + UC + PLAN, 0.12, 0.07))], env_opts=MAPWORLD),
   label="Chenab river · 8 big dams", sfx=[{"type": "swell", "at": 0.0, "gain": 0.3}])
 S("The Chenab rises in Lahaul, in Himachal Pradesh, and cuts through Jammu and Kashmir into Pakistan.",
-  stage("dark", cam((1.2, 2.5, 8.0), (-1.0, -9.6, 8.0), (1.3, 6.2, 0), target_to=(-1.2, -5.8, 0), lens=30),
+  stage("dark", cam((1.2, 1.0, 10.0), (-1.0, -10.5, 10.0), (1.3, 5.8, 0), target_to=(-1.2, -5.6, 0), lens=30),
         props=[MAP(draw=[0.0, 0.85])], env_opts=MAPWORLD),
   label="Lahaul → J&K → Pakistan")
 S("Salal came first, in 1987. Then Dul Hasti, and Baglihar.",
@@ -72,11 +72,11 @@ S("And in 2025, the biggest of all, Sawalkote, was cleared.",
         props=[MAP(dams=at(OP + UC, 0.0) + at(PLAN, 0.45))], env_opts=MAPWORLD),
   label="Sawalkote · 1,856 MW", sfx=[{"type": "chime", "at": 0.45, "gain": 0.4}])
 S("Together: nearly seven thousand megawatts of clean power, with no coal smoke.",
-  stage("studio", cam((0.4, -7.0, 1.9), (0.2, -6.2, 2.0), (0.4, 0, 1.6), lens=35),
+  stage("studio", cam((0.9, -7.6, 1.9), (0.8, -6.8, 2.0), (0.9, 0, 1.7), lens=35),
         props=[P("mw_bars", args={"grow": [[0.05, 0.25], [0.25, 0.45], [0.45, 0.62]]})],
-        texts=[T("RUNNING 1,980", (1.6, -0.4, 0.42), size=0.24, color=(0.3, 0.95, 0.5), pop=0.2),
-               T("BEING BUILT 3,014", (1.75, -0.4, 1.5), size=0.24, color=(1.0, 0.6, 0.15), pop=0.42),
-               T("CLEARED 1,856", (1.6, -0.4, 2.55), size=0.24, color=(1.0, 0.3, 0.25), pop=0.6),
+        texts=[T("RUNNING 1,980", (1.55, -0.4, 0.42), size=0.21, color=(0.3, 0.95, 0.5), pop=0.2),
+               T("BEING BUILT 3,014", (1.7, -0.4, 1.5), size=0.21, color=(1.0, 0.6, 0.15), pop=0.42),
+               T("CLEARED 1,856", (1.55, -0.4, 2.55), size=0.21, color=(1.0, 0.3, 0.25), pop=0.6),
                T("6,850 MW", (0, -0.4, 3.35), size=0.42, pop=0.72)],
         env_opts=SECTION_ENV | {"focus": [0, 0, 1.6]}),
   label="~6,850 MW in total", sfx=[{"type": "chime", "at": 0.72, "gain": 0.4}])
@@ -92,7 +92,7 @@ S("Fish like the golden mahseer swim upstream to breed. Salal, Baglihar and Dul 
   stage("dark", FISH_CAM, props=[P("fish_run", args={"block": 0.6})], env_opts={"world": [0.01, 0.05, 0.08]}),
   label="Mahseer: route blocked", sfx=[{"type": "thud", "at": 0.6, "gain": 0.35}])
 S("Dams also trap silt. Behind Salal, it has filled much of the reservoir.",
-  stage("studio", cam((-0.3, -6.8, 2.1), (-0.3, -6.3, 2.0), (-0.3, 0, 1.9), lens=30),
+  stage("studio", cam((-0.1, -7.2, 2.1), (-0.1, -6.7, 2.0), (-0.1, 0, 1.9), lens=28),
         props=[P("silt_section", (0, 0, 0.9), args={"fill": [0.1, 0.85]})], env_opts=SECTION_ENV),
   label="Silt piles up behind dams")
 S("In May 2025, Salal and Baglihar were flushed. Mud poured downstream, and the river below ran nearly dry.",
@@ -120,7 +120,7 @@ S("And critics say no one has fully studied what all these dams do together.",
         props=[MAP(dams=ALL0)], env_opts=MAPWORLD),
   label="No basin-wide impact study")
 S("Upstream in Lahaul, villagers are protesting plans for even more.",
-  stage("sky", cam((1.2, -7.5, 2.0), (0.8, -6.5, 1.9), (0, 0, 1.4), lens=30),
+  stage("sky", cam((1.2, -8.0, 2.4), (0.8, -7.0, 2.3), (0, 0, 1.6), lens=30),
         props=[P("protest", args={"raise_at": 0.1})],
         env_opts={"sky": {"horizon": [0.85, 0.88, 0.95], "zenith": [0.2, 0.4, 0.8]}, "floor": [0.3, 0.27, 0.2]}),
   label="Lahaul says no")

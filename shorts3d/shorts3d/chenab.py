@@ -18,7 +18,7 @@ import mathutils
 from mathutils import noise
 
 from . import fx, props
-from .disaster import SKIN_TONES, _dust_burst, _rock_chunk, rock_mat, terrain_mat, worker
+from .disaster import SKIN_TONES, _rock_chunk, rock_mat, terrain_mat, worker
 from .hydro import _prism_x, concrete_mat, water_mat
 from .kit import box, curve_obj, cyl, draw_on, empty, key_frac, mat, sph
 
@@ -142,14 +142,16 @@ def river_map(frames, dams=None, draw=None, trib=True, places=True, border=True,
     lab = mat("map_label", (1.0, 1.0, 1.0), 0.4, emit=2.0)
     sub = mat("map_sub", (1.0, 0.85, 0.35), 0.4, emit=2.0)
     if places:
-        for txt, loc, size in (("LAHAUL", (2.3, 6.9, 0.75), 0.36), ("JAMMU & KASHMIR", (-1.6, 1.6, 0.8), 0.3)):
-            fx.text(txt, lab, loc, size=size, depth=0.02, rotation=(R(20), 0, 0)).parent = root
+        for txt, loc, size in (("LAHAUL", (2.4, 6.9, 1.2), 0.4), ("JAMMU & KASHMIR", (-2.0, -5.4, 1.2), 0.3)):
+            o = fx.text(txt, lab, loc, size=size, depth=0.02, rotation=(R(20), 0, 0))
+            o.parent, o.visible_shadow = root, False
     if border:
         bm = _glow("map_border", (1.0, 0.25, 0.2), 3)
         for k in range(14):
             x = -3.6 + k * 0.55
             box("border_dash", (x, -6.55 + 0.08 * math.sin(k), 0.55), (0.3, 0.05, 0.05), bm, parent=root)
-        fx.text("PAKISTAN", lab, (0.4, -7.15, 0.7), size=0.36, depth=0.02, rotation=(R(20), 0, 0)).parent = root
+        o = fx.text("PAKISTAN", lab, (0.4, -7.15, 1.0), size=0.4, depth=0.02, rotation=(R(20), 0, 0))
+        o.parent, o.visible_shadow = root, False
     conc = mat("map_dam", (0.92, 0.92, 0.9), 0.5)
     lake_m = _glow("map_lake", (0.2, 0.6, 1.0), 1.4)
     for i, d in enumerate(dams or []):
@@ -170,11 +172,11 @@ def river_map(frames, dams=None, draw=None, trib=True, places=True, border=True,
         sph("pin_head", (0, 0, 1.08), 0.11, pin_m, parent=g)
         side = d.get("side", 1 if i % 2 == 0 else -1)
         tx = side * 1.05
-        nm = fx.text(d["name"].upper(), lab, (tx, 0.12, 1.35), size=0.26, depth=0.02, rotation=(R(20), 0, 0))
-        nm.parent = g
+        nm = fx.text(d["name"].upper(), lab, (tx, 0.16, 1.35), size=0.34, depth=0.02, rotation=(R(20), 0, 0))
+        nm.parent, nm.visible_shadow = g, False
         mw = fx.text(f"{d['mw']:,} MW", _glow("mw_" + d["name"], col, 2.5), (tx, -0.2, 1.35), size=0.21, depth=0.02,
                      rotation=(R(20), 0, 0))
-        mw.parent = g
+        mw.parent, mw.visible_shadow = g, False
         fx.pop_in(g, key_frac(frames, d.get("pop", 0.0)), over=6)
     sl = bpy.data.lights.new("map_sun", "SUN")
     sl.energy, sl.color, sl.angle = 3.0, (1.0, 0.92, 0.8), R(3)
@@ -202,8 +204,9 @@ def mw_bars(frames, values=(1980, 3014, 1856), colors=None, grow=None, unit=0.00
         o.data.materials.append(mat(f"mw{i}", c, 0.3, 0.1, emit=0.6))
         o.parent = root
         bpy.ops.object.shade_smooth()
-        props.key(o, 1, scale=(1, 1, 0.0001))
-        props.key(o, key_frac(frames, g[0]), scale=(1, 1, 0.0001))
+        props.key(o, 1, scale=(0, 0, 0))
+        props.key(o, key_frac(frames, g[0]), scale=(0, 0, 0))
+        props.key(o, key_frac(frames, g[0]) + 1, scale=(1, 1, 0.001))
         props.key(o, key_frac(frames, g[1]), scale=(1, 1, h))
         z += h + 0.03
     return root
@@ -311,8 +314,20 @@ def silt_section(frames, fill=(0.15, 0.85), level=1.35, seed=2, labels=True):
     _prism_x("ss_dam", [(-0.3, -0.1), (0.3, -0.1), (0.3, 2.05), (-0.3, 2.05)], 1.8, 2.25, conc, root)
     box("ss_river_out", (2.9, -0.05, -0.08), (1.3, 0.3, 0.06), _glow("ss_out", (0.15, 0.5, 0.9), 1.0), parent=root)
     water = mat("ss_water", (0.15, 0.5, 0.9), 0.1, emit=0.5, alpha=0.55)
-    box("ss_water", (-0.75, -0.05, 0.95), (5.1, 0.32, 1.9), water, parent=root)
-    silt = mat("ss_silt", (0.55, 0.38, 0.2), 0.95, emit=0.15)
+    wpts = [(x, bed(x)) for x in [-3.3 + 5.1 * i / 50 for i in range(51)] if bed(x) < 1.9]
+    wpts = [(wpts[0][0], 1.9)] + wpts + [(1.8, 1.9)]
+    wc = bpy.data.curves.new("ss_water", "CURVE")
+    wc.dimensions, wc.fill_mode, wc.extrude = "2D", "BOTH", 0.16
+    sp = wc.splines.new("POLY")
+    sp.points.add(len(wpts) - 1)
+    for p, (x, z) in zip(sp.points, wpts):
+        p.co = (x, z, 0, 1)
+    sp.use_cyclic_u = True
+    wo = bpy.data.objects.new("ss_water", wc)
+    bpy.context.scene.collection.objects.link(wo)
+    wo.rotation_euler, wo.location, wo.parent = (R(90), 0, 0), (0, -0.05, 0), root
+    wo.data.materials.append(water)
+    silt = mat("ss_silt", (0.45, 0.3, 0.15), 0.95, emit=0.1)
     t0, t1 = key_frac(frames, fill[0]), key_frac(frames, fill[1])
     n = 52
     for i in range(n):
@@ -325,25 +340,25 @@ def silt_section(frames, fill=(0.15, 0.85), level=1.35, seed=2, labels=True):
         hmax = max(0.0, top - zb)
         if hmax <= 0.001:
             continue
-        c = box(f"silt{i}", (x, -0.12, zb), (w, 0.3, 1.0), silt, parent=root)
+        c = box(f"silt{i}", (x, -0.3, zb), (w, 0.3, 1.0), silt, parent=root)
         for v in c.data.vertices:
             v.co.z += 0.5
         start = t0 + int((t1 - t0) * 0.45 * (i / n))
-        props.key(c, 1, scale=(1, 1, 0.0001))
-        props.key(c, start + lag, scale=(1, 1, 0.0001))
-        props.key(c, t1, scale=(1, 1, hmax))
+        props.key(c, 1, scale=(w, 0.3, 0.0001))
+        props.key(c, start + lag, scale=(w, 0.3, 0.0001))
+        props.key(c, t1, scale=(w, 0.3, hmax))
     sm = mat("ss_speck", (0.6, 0.42, 0.22), 0.9, emit=0.4)
     for k in range(40):
         s = sph("speck", (0, 0, 0), rng.uniform(0.02, 0.04), sm, parent=root)
         x0, z0 = rng.uniform(-3.3, -1.5), rng.uniform(0.6, 1.8)
         x1 = x0 + rng.uniform(1.0, 3.0)
-        props.key(s, 1, location=(x0, -0.25, z0))
-        props.key(s, frames, location=(min(x1, 1.6), -0.25, max(bed(min(x1, 1.6)) + 0.05, z0 - rng.uniform(0.4, 1.2))))
+        props.key(s, 1, location=(x0, -0.45, z0))
+        props.key(s, frames, location=(min(x1, 1.6), -0.45, max(bed(min(x1, 1.6)) + 0.05, z0 - rng.uniform(0.4, 1.2))))
     if labels:
         lm = mat("ss_label", (1.0, 1.0, 1.0), 0.4, emit=1.6)
         for txt, loc, size in (("DAM", (2.05, -0.25, 2.3), 0.2), ("RESERVOIR", (-0.9, -0.25, 2.2), 0.22)):
             fx.text(txt, lm, loc, size=size, depth=0.01).parent = root
-        st = fx.text("SILT", mat("ss_silt_label", (1.0, 0.75, 0.4), 0.4, emit=2.0), (-1.9, -0.3, 0.75), size=0.26,
+        st = fx.text("SILT", mat("ss_silt_label", (1.0, 0.75, 0.4), 0.4, emit=2.0), (-0.6, -0.5, 0.75), size=0.26,
                      depth=0.01)
         st.parent = root
         fx.pop_in(st, key_frac(frames, fill[0] + (fill[1] - fill[0]) * 0.5))
@@ -389,43 +404,48 @@ def muck_dump(frames, dump=(0.1, 0.75), flood=None, rain=False, seed=7, truck=Tr
     turns brown and rises over the heap; rain=True adds rain."""
     rng = random.Random(seed)
     root = empty("muck_dump")
-    bank = rock_mat("bank_rock", (0.28, 0.26, 0.22), (0.45, 0.42, 0.36), scale=0.3, bump=0.3)
-    # left bank: slope from road (x -9, z 5) down to the water's edge (x -3, z 0); right bank mirrored, higher
-    _prism_x("lbank", [(-60, -2), (60, -2), (60, 5), (-60, 5)], -40, -9, bank, root)
+    bank = rock_mat("bank_rock", (0.33, 0.28, 0.2), (0.5, 0.44, 0.33), scale=0.3, bump=0.3)
+    grass = mat("bank_grass", (0.16, 0.24, 0.08), 0.95)
+    # left bank: road at z 5 from x -40 to -9, slope down to the water's edge at x -3
+    _prism_x("lbank", [(-60, -2), (60, -2), (60, 5), (-60, 5)], -40, -9, grass, root)
     lb = _prism_x("lslope", [(-60, -2), (60, -2), (60, 5), (-60, 5)], -9, -3, bank, root)
     for v in lb.data.vertices:
         if v.co.x > -4:
             v.co.z = min(v.co.z, 0.0)
-    _prism_x("rbank", [(-60, -2), (60, -2), (60, 12), (-60, 12)], 4, 40, bank, root)
-    rs = _prism_x("rslope", [(-60, -2), (60, -2), (60, 12), (-60, 12)], 3, 4.5, bank, root)
+    # right bank: a steep rocky slope from the water (x 3.5) up to a forested shelf at z 12 (x 11)
+    _prism_x("rbank", [(-60, -2), (60, -2), (60, 12), (-60, 12)], 11, 45, grass, root)
+    rs = _prism_x("rslope", [(-60, -2), (60, -2), (60, 12), (-60, 12)], 3.5, 11, bank, root)
+    for v in rs.data.vertices:
+        if v.co.x < 4:
+            v.co.z = min(v.co.z, 0.0)
     box("riverbed", (0, 0, -1.6), (8, 120, 0.4), rock_mat("bed_rock", (0.2, 0.18, 0.15), (0.32, 0.3, 0.25)), parent=root)
     box("road", (-14, 0, 5.05), (9, 120, 0.1), mat("road", (0.18, 0.17, 0.16), 0.9), parent=root)
     pine = mat("muck_pine", (0.05, 0.12, 0.05), 0.9)
     for k in range(40):
-        x, y = rng.uniform(8, 38), rng.uniform(-55, 55)
+        x, y = rng.uniform(12, 40), rng.uniform(-55, 55)
         s = rng.uniform(0.8, 1.5)
         bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=1.6 * s, radius2=0, depth=6 * s, location=(x, y, 12 + 3 * s))
         c = bpy.context.active_object
         c.data.materials.append(pine)
         c.parent = root
     if flood:
-        col_deep, col_foam = (0.2, 0.13, 0.07), (0.55, 0.42, 0.28)
+        col_deep, col_foam = (0.36, 0.25, 0.13), (0.75, 0.62, 0.45)
     else:
         col_deep, col_foam = (0.03, 0.14, 0.13), (0.7, 0.8, 0.78)
     river = water_mat("muck_river", col_deep, col_foam, flow=(0, -40 if flood else -15), frames=frames, scale=0.15)
     wp = box("water", (0.5, 0, 0.0), (7.5, 120, 0.05), river, parent=root)
     if flood:
         a, b = key_frac(frames, flood[0]), key_frac(frames, flood[1])
-        props.key(wp, 1, location=(0.5, 0, 0.0), scale=(1, 1, 1))
-        props.key(wp, a, location=(0.5, 0, 0.0), scale=(1, 1, 1))
-        props.key(wp, b, location=(0.5, 0, 3.2), scale=(1.6, 1, 1))
+        props.key(wp, 1, location=(0.5, 0, 0.0), scale=(7.5, 120, 0.05))
+        props.key(wp, a, location=(0.5, 0, 0.0), scale=(7.5, 120, 0.05))
+        props.key(wp, b, location=(0.5, 0, 1.4), scale=(11.0, 120, 0.05))
     # the muck heap on the slope and spilling into the channel
     grey = rock_mat("muck", (0.35, 0.33, 0.31), (0.55, 0.53, 0.5), scale=1.2, bump=0.4)
-    heap = _rock_chunk("heap", (-4.5, 0, 0.6), 1.0, grey, seed, root)
+    heap = _rock_chunk("heap", (-3.8, 0, -0.4), 1.0, grey, seed, root)
     a, b = key_frac(frames, dump[0]), key_frac(frames, dump[1])
     props.key(heap, 1, scale=(0.6, 1.6, 0.4))
     props.key(heap, a + (b - a) // 3, scale=(0.6, 1.6, 0.4))
-    props.key(heap, b, scale=(3.6, 4.5, 1.6))
+    props.key(heap, b, scale=(4.2, 5.5, 1.5))
     if truck:
         tr = _truck("truck", root, frames, tip=(dump[0] + (dump[1] - dump[0]) * 0.1, dump[0] + (dump[1] - dump[0]) * 0.45))
         tr.location, tr.rotation_euler = (-14.5, 0, 5.1), (0, 0, 0)
@@ -438,11 +458,10 @@ def muck_dump(frames, dump=(0.1, 0.75), flood=None, rain=False, seed=7, truck=Tr
         props.key(ch, int(t_go), location=(-9.5, y, 6.0), scale=(1, 1, 1))
         props.key(ch, int(t_go) + 6, location=(-6.0, y, 2.5), rotation_euler=(R(90), R(40), 0))
         props.key(ch, int(t_go) + 12, location=(x_end, y + rng.uniform(-0.5, 0.5), 0.25), rotation_euler=(R(200), R(80), 0))
-    _dust_burst(frames, root, (-6.5, 0, 2.5), dump, direction=V((1, 0, 0.6)), n=12, reach=5, size=2.5)
     if rain:
         fx.rain(frames, 12, centre=(-4, -6, 0), count=2600, speed=22, spread=(36, 40)).parent = root
     sl = bpy.data.lights.new("muck_sun", "SUN")
-    sl.energy, sl.color = (1.4, (0.7, 0.75, 0.85)) if rain else (3.5, (1.0, 0.9, 0.75))
+    sl.energy, sl.color = (2.4, (0.75, 0.8, 0.9)) if rain else (3.5, (1.0, 0.9, 0.75))
     so = bpy.data.objects.new("muck_sun", sl)
     so.rotation_euler = (R(50), 0, R(-40))
     bpy.context.scene.collection.objects.link(so)
