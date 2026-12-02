@@ -131,11 +131,13 @@ def _dam_halfwidth(h, seed):
 
 
 def gorge(frames, seed=4, dam=True, dam_height=60.0, reservoir=True, spill=None, trees=380, night=False,
-          lights_off=None, lights_on=None, camp=True, sun=(48, 0, -25)):
+          lights_off=None, lights_on=None, camp=True, sun=(48, 0, -25), muddy=False, dry=None, rain=False):
     """A deep Himalayan river gorge running along Y (river flows toward -Y), with a concrete gravity
     dam across it at y=0, a still green reservoir behind (y>0) and a fast river below. spill=[t0, t1]
     opens white water down the spillway; night=True gives moonlight and work lights on the dam and a
-    small camp, which snap off at lights_off=t (and on at lights_on=t)."""
+    small camp, which snap off at lights_off=t (and on at lights_on=t). muddy=True turns the river and
+    spill silt-brown (a reservoir being flushed); dry=[t0, t1] drains the river below the dam down to
+    a bouldery bed; rain=True adds rain over the dam."""
     rng = random.Random(seed)
     root = empty("gorge")
     xs = [x for x in range(-420, 421, 6)]
@@ -176,8 +178,21 @@ def gorge(frames, seed=4, dam=True, dam_height=60.0, reservoir=True, spill=None,
         o.location, o.scale, o.parent = (x, y, z + 4 * s), (s, s, s), root
         placed += 1
     # river below the dam, reservoir above
-    river = water_mat("river", (0.03, 0.14, 0.13), (0.7, 0.8, 0.78), flow=(0, 30), frames=frames, scale=0.12)
-    _plane("river", (0, -170, 0.6), (120, 300, 1), river, root)
+    if muddy:
+        river = water_mat("river", (0.22, 0.14, 0.07), (0.6, 0.47, 0.32), flow=(0, 45), frames=frames, scale=0.12)
+    else:
+        river = water_mat("river", (0.03, 0.14, 0.13), (0.7, 0.8, 0.78), flow=(0, 30), frames=frames, scale=0.12)
+    rp = _plane("river", (0, -170, 0.6), (120, 300, 1), river, root)
+    if dry:
+        bed_m = rock_mat("dry_bed", (0.3, 0.27, 0.22), (0.55, 0.5, 0.42), scale=0.3, bump=0.3)
+        for k in range(140):
+            y = rng.uniform(-310, -30)
+            x = 22 * math.sin(y / 150.0) + rng.uniform(-7, 7)
+            _rock_chunk("boulder", (x, y, -1.2), rng.uniform(0.5, 1.6), bed_m, 300 + k, root)
+        a, b = key_frac(frames, dry[0]), key_frac(frames, dry[1])
+        props.key(rp, 1, location=(0, -170, 0.6), scale=(120, 300, 1))
+        props.key(rp, a, location=(0, -170, 0.6), scale=(120, 300, 1))
+        props.key(rp, b, location=(0, -170, -1.25), scale=(120, 300, 1))
     top = dam_height
     if reservoir:
         lake = water_mat("reservoir", (0.03, 0.17, 0.16), (0.12, 0.3, 0.28), flow=(0, 2), frames=frames, scale=0.05,
@@ -202,15 +217,19 @@ def gorge(frames, seed=4, dam=True, dam_height=60.0, reservoir=True, spill=None,
         for k in range(4):
             box("hoist", (-19.5 + k * 13, 1, top + 15.2), (4, 3.5, 2.4), mat("hoist", (0.85, 0.6, 0.1), 0.5), parent=root)
         if spill:
-            foam = water_mat("spill", (0.6, 0.72, 0.75), (0.95, 0.98, 1.0), flow=(0, -60), frames=frames, scale=0.3,
-                             rough=0.3)
+            if muddy:
+                foam = water_mat("spill", (0.35, 0.24, 0.13), (0.7, 0.58, 0.42), flow=(0, -60), frames=frames,
+                                 scale=0.3, rough=0.3)
+            else:
+                foam = water_mat("spill", (0.6, 0.72, 0.75), (0.95, 0.98, 1.0), flow=(0, -60), frames=frames,
+                                 scale=0.3, rough=0.3)
             for k in range(4):
                 gx = -19.5 + k * 13
                 sheet = _prism_x("spill", [(0.2, top - 1), (-3, top - 1.2), (-39, -5.0), (-39.5, -3.6), (0.5, top + 0.2)],
                                  gx - 4.5, gx + 4.5, foam, root)
                 fx.pop_in(sheet, key_frac(frames, spill[0]), over=8)
             _dust_burst(frames, root, (0, -40, 2), spill, direction=V((0, -1, 0.4)), n=16, reach=30, size=9,
-                        color=(0.95, 0.97, 1.0))
+                        color=(0.6, 0.48, 0.34) if muddy else (0.95, 0.97, 1.0))
         # intake structure on the left bank, upstream
         box("intake", (xl + 30, 24, top - 2), (14, 10, 16), conc, parent=root)
     if camp:
@@ -220,8 +239,12 @@ def gorge(frames, seed=4, dam=True, dam_height=60.0, reservoir=True, spill=None,
             z = max(_gorge_h(x, y, seed), _gorge_h(x + 4, y, seed)) + 2
             box("hut", (x, y, z), (7, 5, 4), mat("hut", (0.75, 0.72, 0.65), 0.8), parent=root)
             box("hut_roof", (x, y, z + 2.3), (7.6, 5.6, 0.5), roof, parent=root)
+    if rain:
+        fx.rain(frames, 12, centre=(0, -60, 0), count=3000, speed=60, spread=(160, 160)).parent = root
     sl = bpy.data.lights.new("sun", "SUN")
     sl.energy, sl.color, sl.angle = (1.2, (0.55, 0.65, 1.0), R(1)) if night else (3.5, (1.0, 0.88, 0.72), R(2))
+    if rain and not night:
+        sl.energy, sl.color = 1.3, (0.65, 0.7, 0.8)
     so = bpy.data.objects.new("sun", sl)
     so.rotation_euler = tuple(R(a) for a in sun)
     bpy.context.scene.collection.objects.link(so)
