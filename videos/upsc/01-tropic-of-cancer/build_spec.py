@@ -10,7 +10,7 @@ from common_short import STAND, P, ShotList, T, cam, stage, who, write  # noqa: 
 GOLD = (1.0, 0.85, 0.3)
 SAFFRON = (1.0, 0.6, 0.2)
 GLOBE = cam((0, -4.2, 0.3), (0, -3.8, 0.25), (0, 0, -0.3))
-CLASS = cam((-0.3, -5.6, 1.3), (-0.3, -5.3, 1.3), (-0.3, 0, 1.15))
+CLASS = cam((0.0, -6.4, 1.3), (0.0, -6.1, 1.3), (0.0, 0, 1.15))
 TOP = cam((0, -4.8, 4.4), (0.3, -4.4, 4.1), (0, 0, -0.7))
 TEACHER = {"hair": [0.08, 0.06, 0.05], "sleeves": "long",
            "outfit": {"skin": [0.55, 0.38, 0.28], "shirt": [0.95, 0.95, 0.92], "pants": [0.12, 0.12, 0.16], "boots": [0.1, 0.08, 0.06]}}
@@ -47,6 +47,7 @@ write(HERE, {
     "description": "The Tropic of Cancer (23.5°N) crosses 8 Indian states and shapes India's summer and monsoon. "
                    "UPSC GS-1 Geography. #upsc #geography #shorts",
     "music_mood": "wonder",
+    "render": {"width": 540, "height": 960, "samples": 12, "fps": 24},
     "tags": ["upsc", "upsc geography", "tropic of cancer", "gs1", "monsoon", "ncert geography", "shorts"],
     "sources": ["NCERT Class 9 Contemporary India I, Ch. 1 and Ch. 4",
                 "NCERT Class 11 India: Physical Environment, Ch. 4"],
