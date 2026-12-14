@@ -3076,7 +3076,107 @@ def random_walk(frames, radius=1.0, steps=140, draw=(0.05, 0.9), seed=7, shell=T
     return root
 
 
+EARTH_TEX_URL = "https://upload.wikimedia.org/wikipedia/commons/c/cd/Land_ocean_ice_2048.jpg"  # NASA, public domain
+
+
+def _earth_texture():
+    import os
+    import urllib.request
+    path = os.path.expanduser("~/.cache/shorts3d/tex/earth_land_ocean_ice_2048.jpg")
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        req = urllib.request.Request(EARTH_TEX_URL, headers={"User-Agent": "shorts3d/1.0"})
+        with urllib.request.urlopen(req, timeout=120) as r, open(path, "wb") as f:
+            f.write(r.read())
+    return bpy.data.images.load(path, check_existing=True)
+
+
+def _latlon(lat, lon, r):
+    return V((r * math.cos(R(lat)) * math.cos(R(lon)), r * math.cos(R(lat)) * math.sin(R(lon)), r * math.sin(R(lat))))
+
+
+def india_globe(frames, radius=1.0, tilt=23.5, lean=22.0, face=79.0, spin=(-6, 6), axis_line=False,
+                rings=("cancer", "equator"), ring_draw=(0.05, 0.4), marker=True, marker_at=0.0,
+                ring_color=(1.0, 0.55, 0.12)):
+    """A real-texture Earth (NASA Blue Marble, no political borders) for geography explainers.
+
+    tilt: axial tilt drawn sideways (degrees); lean: northern hemisphere leaned toward the camera;
+    face: the longitude turned to the camera mid-shot (79 = India); spin: degrees turned over the shot.
+    rings: any of "cancer", "capricorn", "equator", "arctic"; they draw on over ring_draw.
+    marker: a glowing pin on India (22.5N, 79E), shown from marker_at."""
+    root = empty("india_globe")
+    axis = child(empty("globe_axis"), root)
+    axis.rotation_euler = (R(lean), R(tilt), 0)
+    spinner = child(empty("globe_spin"), axis)
+    base = -90.0 - face
+    props.key(spinner, 1, rotation_euler=(0, 0, R(base + spin[0])))
+    props.key(spinner, frames, rotation_euler=(0, 0, R(base + spin[1])))
+    fx._linear(spinner)
+
+    m = bpy.data.materials.new("earth_tex")
+    m.use_nodes = True
+    nt = m.node_tree
+    p = nt.nodes["Principled BSDF"]
+    p.inputs["Roughness"].default_value = 0.6
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nrm = nt.nodes.new("ShaderNodeVectorMath")
+    nrm.operation = "NORMALIZE"
+    nt.links.new(tc.outputs["Object"], nrm.inputs[0])
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(nrm.outputs["Vector"], sep.inputs[0])
+
+    def op(kind, a, b=None, val=None):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = kind
+        for i, x in enumerate((a, b)):
+            if x is None:
+                continue
+            if isinstance(x, (int, float)):
+                n.inputs[i].default_value = x
+            else:
+                nt.links.new(x, n.inputs[i])
+        return n.outputs[0]
+
+    u = op("ADD", op("DIVIDE", op("ARCTAN2", sep.outputs["Y"], sep.outputs["X"]), 2 * math.pi), 0.5)
+    v = op("ADD", op("DIVIDE", op("ARCSINE", sep.outputs["Z"]), math.pi), 0.5)
+    comb = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(u, comb.inputs["X"])
+    nt.links.new(v, comb.inputs["Y"])
+    img = nt.nodes.new("ShaderNodeTexImage")
+    img.image = _earth_texture()
+    img.extension = "EXTEND"
+    nt.links.new(comb.outputs[0], img.inputs["Vector"])
+    nt.links.new(img.outputs["Color"], p.inputs["Base Color"])
+    # a touch of self-light so the night side never goes fully black
+    p.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+    nt.links.new(img.outputs["Color"], p.inputs["Emission Color"])
+    p.inputs["Emission Strength"].default_value = 0.25
+    child(props.uv_sphere("earth_body", (0, 0, 0), radius, m, segments=128, rings=64), spinner)
+    child(props.uv_sphere("earth_atmo", (0, 0, 0), radius * 1.03, looks.xray("atmo2", (0.3, 0.65, 1.0), 1.2, 0.2),
+                          segments=96, rings=48), axis)
+
+    lats = {"cancer": (23.44, ring_color, 0.011, 9), "capricorn": (-23.44, ring_color, 0.011, 9),
+            "equator": (0.0, (0.9, 0.95, 1.0), 0.006, 4), "arctic": (66.56, (0.6, 0.85, 1.0), 0.008, 5)}
+    for name in rings:
+        lat, col, w, strength = lats[name]
+        pts = [_latlon(lat, a * 360 / 160, radius * 1.012) for a in range(161)]
+        mm, _ = fx.emissive("ring_" + name, col, strength)
+        draw_on(curve_obj("ring_" + name, pts, w * radius, mm, axis), frames, *ring_draw)
+    if axis_line:
+        mm, _ = fx.emissive("axis_line", (1.0, 1.0, 1.0), 4)
+        curve_obj("earth_axis", [V((0, 0, -1.45 * radius)), V((0, 0, 1.45 * radius))], 0.008 * radius, mm, axis)
+    if marker:
+        pin = child(empty("india_pin"), spinner)
+        c = _latlon(22.5, 79.0, radius)
+        mm, _ = fx.emissive("pin", (1.0, 0.85, 0.25), 14)
+        sph("pin_dot", c * 1.012, 0.035 * radius, mm, parent=pin)
+        curve_obj("pin_stem", [c * 1.0, c * 1.18], 0.008 * radius, mm, pin)
+        visible_from(pin, frames, marker_at)
+    return root
+
+
+
 PROPS = {name: fn for name, fn in globals().items()
          if callable(fn) and not name.startswith("_") and fn.__module__ == __name__
          and name not in ("mat", "empty", "child", "box", "cyl", "sph", "curve_obj", "lathe", "key_frac", "draw_on",
-                          "glow_keys", "visible_from", "_linear", "_fuzzy", "_nucleus", "_tree", "hide_keys", "_wing", "propeller", "BASE_COLORS")}
+                          "glow_keys", "visible_from", "_earth_texture", "_latlon", "EARTH_TEX_URL", "_linear", "_fuzzy", "_nucleus", "_tree", "hide_keys", "_wing", "propeller", "BASE_COLORS")}

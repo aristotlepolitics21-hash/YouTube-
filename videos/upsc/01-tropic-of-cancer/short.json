@@ -1,9 +1,9 @@
 {
  "format": "short",
  "render": {
-  "width": 540,
-  "height": 960,
-  "samples": 12,
+  "width": 720,
+  "height": 1280,
+  "samples": 8,
   "fps": 24
  },
  "still_render": {
@@ -49,19 +49,41 @@
     "cast": [],
     "props": [
      {
-      "prop": "earth_globe",
+      "prop": "india_globe",
       "at": [
        0,
        0,
        0
       ],
       "args": {
-       "spin": 30,
-       "tilt": 23.5
+       "rings": [
+        "cancer"
+       ],
+       "ring_draw": [
+        0.45,
+        0.9
+       ],
+       "marker_at": 0.15
       }
      }
     ],
-    "texts": [],
+    "texts": [
+     {
+      "text": "INDIA",
+      "at": [
+       0,
+       -2.0,
+       -0.6
+      ],
+      "size": 0.14,
+      "color": [
+       1.0,
+       0.85,
+       0.3
+      ],
+      "pop": 0.2
+     }
+    ],
     "camera": {
      "from": [
       0,
@@ -91,27 +113,30 @@
     "cast": [],
     "props": [
      {
-      "prop": "earth_globe",
+      "prop": "india_globe",
       "at": [
        0,
        0,
        0
       ],
       "args": {
-       "spin": 10,
-       "tilt": 23.5
+       "axis_line": true,
+       "rings": [
+        "equator"
+       ],
+       "marker": false
       }
      }
     ],
     "texts": [
      {
-      "text": "TILT: 23.5°",
+      "text": "TILT 23.5°",
       "at": [
        0,
        -2.0,
        -0.6
       ],
-      "size": 0.1,
+      "size": 0.15,
       "color": [
        1.0,
        0.85,
@@ -193,15 +218,22 @@
     "cast": [],
     "props": [
      {
-      "prop": "earth_globe",
+      "prop": "india_globe",
       "at": [
        0,
        0,
        0
       ],
       "args": {
-       "spin": 8,
-       "tilt": 23.5
+       "rings": [
+        "cancer",
+        "equator"
+       ],
+       "ring_draw": [
+        0.1,
+        0.5
+       ],
+       "marker": false
       }
      }
     ],
@@ -213,7 +245,7 @@
        -2.0,
        -0.5
       ],
-      "size": 0.07,
+      "size": 0.1,
       "color": [
        1.0,
        0.6,
@@ -226,15 +258,15 @@
       "at": [
        0,
        -2.0,
-       -0.68
+       -0.72
       ],
-      "size": 0.09,
+      "size": 0.14,
       "color": [
        1.0,
        0.85,
        0.3
       ],
-      "pop": 0.5
+      "pop": 0.55
      }
     ],
     "camera": {
@@ -275,15 +307,21 @@
       "scale": 0.5
      },
      {
-      "prop": "earth_globe",
+      "prop": "india_globe",
       "at": [
        0,
        0,
        0
       ],
       "args": {
-       "spin": 8,
-       "tilt": 23.5
+       "rings": [
+        "cancer"
+       ],
+       "ring_draw": [
+        0.0,
+        0.25
+       ],
+       "marker": false
       }
      }
     ],
@@ -293,15 +331,30 @@
       "at": [
        0,
        -2.0,
-       -0.6
+       -0.55
       ],
-      "size": 0.1,
+      "size": 0.15,
       "color": [
        1.0,
        0.85,
        0.3
       ],
-      "pop": 0.4
+      "pop": 0.3
+     },
+     {
+      "text": "SUMMER SOLSTICE",
+      "at": [
+       0,
+       -2.0,
+       -0.75
+      ],
+      "size": 0.09,
+      "color": [
+       1.0,
+       0.6,
+       0.2
+      ],
+      "pop": 0.7
      }
     ],
     "camera": {
@@ -433,15 +486,21 @@
     "cast": [],
     "props": [
      {
-      "prop": "earth_globe",
+      "prop": "india_globe",
       "at": [
        0,
        0,
        0
       ],
       "args": {
-       "spin": 5,
-       "tilt": 23.5
+       "rings": [
+        "cancer"
+       ],
+       "ring_draw": [
+        0.0,
+        0.2
+       ],
+       "marker_at": 0.1
       }
      }
     ],
@@ -453,22 +512,22 @@
        -2.0,
        -0.5
       ],
-      "size": 0.08,
+      "size": 0.12,
       "color": [
        1.0,
        0.6,
        0.2
       ],
-      "pop": 0.35
+      "pop": 0.3
      },
      {
       "text": "= LOW PRESSURE",
       "at": [
        0,
        -2.0,
-       -0.66
+       -0.7
       ],
-      "size": 0.08,
+      "size": 0.1,
       "color": [
        1.0,
        0.6,
@@ -506,19 +565,59 @@
     "cast": [],
     "props": [
      {
-      "prop": "earth_globe",
+      "prop": "india_globe",
       "at": [
        0,
        0,
        0
       ],
       "args": {
-       "spin": 12,
-       "tilt": 23.5
+       "rings": [
+        "cancer"
+       ],
+       "ring_draw": [
+        0.0,
+        0.2
+       ],
+       "spin": [
+        -15,
+        10
+       ]
       }
      }
     ],
-    "texts": [],
+    "texts": [
+     {
+      "text": "SOUTH-WEST",
+      "at": [
+       0,
+       -2.0,
+       -0.5
+      ],
+      "size": 0.12,
+      "color": [
+       0.55,
+       0.85,
+       1.0
+      ],
+      "pop": 0.55
+     },
+     {
+      "text": "MONSOON",
+      "at": [
+       0,
+       -2.0,
+       -0.7
+      ],
+      "size": 0.14,
+      "color": [
+       0.55,
+       0.85,
+       1.0
+      ],
+      "pop": 0.6
+     }
+    ],
     "camera": {
      "from": [
       0,
