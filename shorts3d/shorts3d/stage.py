@@ -22,7 +22,7 @@ import math
 import bpy
 import mathutils
 
-from . import chenab, disaster, fx, hydro, kit, looks, props, space
+from . import chenab, disaster, indus, fx, hydro, kit, looks, props, space
 from .rig import body_pose, load_character, rest
 
 V = mathutils.Vector
@@ -30,6 +30,7 @@ R = math.radians
 kit.PROPS.update(disaster.PROPS)
 kit.PROPS.update(hydro.PROPS)
 kit.PROPS.update(chenab.PROPS)
+kit.PROPS.update(indus.PROPS)
 
 
 # ------------------------------------------------------------ environments

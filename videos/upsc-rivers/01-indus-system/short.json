@@ -1,0 +1,2114 @@
+{
+ "format": "short",
+ "render": {
+  "width": 576,
+  "height": 1024,
+  "samples": 10,
+  "fps": 12
+ },
+ "still_render": {
+  "width": 1080,
+  "height": 1920,
+  "samples": 24
+ },
+ "output_fps": 24,
+ "voice": {
+  "engine": "kokoro",
+  "kokoro_voice": "am_michael",
+  "speed": 1.08,
+  "pronunciations": {
+   "Jhelum": "Jay-lum",
+   "Chenab": "Chen-aab",
+   "Ravi": "Raa-vee",
+   "Beas": "Bee-aas",
+   "Sutlej": "Sut-lej",
+   "Zanskar": "Zun-skar",
+   "Shyok": "Shyoke",
+   "Nimoo Bazgo": "Nee-moo Baaz-go",
+   "Verinag": "Vay-ree-naag",
+   "Wular": "Woo-lar",
+   "Kishanganga": "Kishen-gunga",
+   "Uri": "Oo-ree",
+   "Tandi": "Taan-dee",
+   "Chandra": "Chun-dra",
+   "Bhaga": "Bhaa-ga",
+   "Chamba": "Chum-ba",
+   "Ranjit Sagar": "Run-jeet Saa-gar",
+   "Rohtang": "Roh-taang",
+   "Rakas Tal": "Raa-kus Taal",
+   "Shipki La": "Ship-kee Laa",
+   "Nathpa Jhakri": "Nuth-pa Jhuk-ree",
+   "Bhakra": "Bhaa-kra",
+   "Gobind Sagar": "Go-bind Saa-gar",
+   "Harike": "Ha-ree-kay",
+   "Panjnad": "Punj-nud",
+   "Mithankot": "Mith-un-kote",
+   "Mansarovar": "Maan-sa-ro-var",
+   "Pahalgam": "Puh-hul-gaam",
+   "Dul Hasti": "Dull Husty",
+   "Salal": "Sa-laal",
+   "Baglihar": "Bug-lee-har",
+   "Himachal": "Hi-maa-chal",
+   "Karachi": "Ka-raa-chee",
+   "1960": "nineteen sixty",
+   "2025": "twenty twenty-five"
+  }
+ },
+ "music_mood": "tension",
+ "music_gain": 0.16,
+ "whisper_model": "small.en",
+ "gap_seconds": 0.1,
+ "lead_seconds": 0.2,
+ "burn_captions": true,
+ "caption_style": "story",
+ "caption_font": "Inter ExtraBold",
+ "slug": "upsc-indus-river-system",
+ "title": "Indus River System in 90 Seconds: Tributaries & Dams | UPSC Geography #shorts",
+ "description": "The Indus river system for UPSC prelims and mains in one map: origin near Mansarovar, Zanskar, Shyok, Gilgit and Kabul, the Jhelum, Chenab, Ravi, Beas and Sutlej, the Panjnad, and the dams India built on them: Nimoo Bazgo, Uri, Kishanganga, Salal, Baglihar, Dul Hasti, Ranjit Sagar, Pong, Nathpa Jhakri and Bhakra. Plus the Indus Waters Treaty of 1960 and its abeyance in 2025. Map is schematic, not to scale. #shorts #upsc #geography #indus #rivers #ias #upscprelims",
+ "tags": [
+  "indus river system",
+  "upsc geography",
+  "indian rivers",
+  "tributaries of indus",
+  "jhelum",
+  "chenab",
+  "ravi",
+  "beas",
+  "sutlej",
+  "panjnad",
+  "bhakra nangal",
+  "pong dam",
+  "indus waters treaty",
+  "upsc prelims",
+  "ias",
+  "ncert geography",
+  "shorts"
+ ],
+ "sources": [
+  "https://ncert.nic.in/textbook/pdf/kegy103.pdf",
+  "https://en.wikipedia.org/wiki/Indus_River",
+  "https://en.wikipedia.org/wiki/Indus_Waters_Treaty",
+  "https://en.wikipedia.org/wiki/Nimoo_Bazgo_Power_Project",
+  "https://en.wikipedia.org/wiki/Kishanganga_Hydroelectric_Plant",
+  "https://en.wikipedia.org/wiki/Uri_Hydroelectric_Plant",
+  "https://en.wikipedia.org/wiki/Ranjit_Sagar_Dam",
+  "https://en.wikipedia.org/wiki/Pong_Dam",
+  "https://en.wikipedia.org/wiki/Nathpa_Jhakri_Dam",
+  "https://en.wikipedia.org/wiki/Bhakra_Dam",
+  "https://en.wikipedia.org/wiki/Harike_Wetland",
+  "https://en.wikipedia.org/wiki/Panjnad_River"
+ ],
+ "shots": [
+  {
+   "id": "s001",
+   "line": "The Indus river system, in about ninety seconds: six rivers, and the dams India has built on them.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "dams": [
+        {
+         "name": "Nimoo Bazgo",
+         "pop": 0.25,
+         "side": 1
+        },
+        {
+         "name": "Kishanganga",
+         "pop": 0.3,
+         "side": 1
+        },
+        {
+         "name": "Uri",
+         "pop": 0.35,
+         "side": -1
+        },
+        {
+         "name": "Dul Hasti",
+         "pop": 0.4,
+         "side": 1
+        },
+        {
+         "name": "Baglihar",
+         "pop": 0.45,
+         "side": -1
+        },
+        {
+         "name": "Salal",
+         "pop": 0.5,
+         "side": -1
+        },
+        {
+         "name": "Ranjit Sagar",
+         "pop": 0.55,
+         "side": 1
+        },
+        {
+         "name": "Pong",
+         "pop": 0.6000000000000001,
+         "side": -1
+        },
+        {
+         "name": "Nathpa Jhakri",
+         "pop": 0.65,
+         "side": 1
+        },
+        {
+         "name": "Bhakra",
+         "pop": 0.7,
+         "side": -1
+        }
+       ],
+       "river_labels": [
+        {
+         "name": "Indus",
+         "at": [
+          79.6,
+          33.3
+         ]
+        },
+        {
+         "name": "Jhelum",
+         "at": [
+          73.0,
+          32.6
+         ]
+        },
+        {
+         "name": "Chenab",
+         "at": [
+          73.3,
+          31.2
+         ]
+        },
+        {
+         "name": "Ravi",
+         "at": [
+          74.0,
+          31.95
+         ]
+        },
+        {
+         "name": "Beas",
+         "at": [
+          76.4,
+          32.15
+         ]
+        },
+        {
+         "name": "Sutlej",
+         "at": [
+          74.0,
+          30.25
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.6,
+      -11.49,
+      14.725
+     ],
+     "to": [
+      0.6,
+      -10.7646,
+      13.841499999999998
+     ],
+     "target": [
+      0.6,
+      0.6,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      0.6,
+      0.6,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "UPSC · Indus River System",
+   "sfx": [
+    {
+     "type": "swell",
+     "at": 0.0,
+     "gain": 0.3
+    },
+    {
+     "type": "pop",
+     "at": 0.25,
+     "gain": 0.2
+    },
+    {
+     "type": "pop",
+     "at": 0.3,
+     "gain": 0.2
+    },
+    {
+     "type": "pop",
+     "at": 0.35,
+     "gain": 0.2
+    },
+    {
+     "type": "pop",
+     "at": 0.4,
+     "gain": 0.2
+    },
+    {
+     "type": "pop",
+     "at": 0.45,
+     "gain": 0.2
+    },
+    {
+     "type": "pop",
+     "at": 0.5,
+     "gain": 0.2
+    },
+    {
+     "type": "pop",
+     "at": 0.55,
+     "gain": 0.2
+    },
+    {
+     "type": "pop",
+     "at": 0.6000000000000001,
+     "gain": 0.2
+    },
+    {
+     "type": "pop",
+     "at": 0.65,
+     "gain": 0.2
+    },
+    {
+     "type": "pop",
+     "at": 0.7,
+     "gain": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s002",
+   "line": "The Indus rises in Tibet, near Lake Mansarovar.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "show": [
+        "Indus"
+       ],
+       "draw": {
+        "Indus": [
+         0.1,
+         1.6
+        ]
+       },
+       "flow": false,
+       "places": true,
+       "pools": [
+        {
+         "at": [
+          81.45,
+          30.65
+         ],
+         "r": 0.25
+        }
+       ],
+       "river_labels": [
+        {
+         "name": "Indus",
+         "at": [
+          80.3,
+          32.6
+         ],
+         "pop": 0.3
+        }
+       ],
+       "notes": [
+        {
+         "text": "MANSAROVAR",
+         "at": [
+          6.9,
+          -0.1,
+          0.9
+         ],
+         "size": 0.3,
+         "pop": 0.15,
+         "color": [
+          0.6,
+          0.9,
+          1.0
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      6.0,
+      -2.88,
+      5.699999999999999
+     ],
+     "to": [
+      5.0,
+      -1.5056000000000003,
+      5.244
+     ],
+     "target": [
+      6.0,
+      1.8,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      5.0,
+      2.8,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Origin: Tibet, near Mansarovar"
+  },
+  {
+   "id": "s003",
+   "line": "It flows northwest through Ladakh. The Zanskar joins from the left; the Shyok, Gilgit and Kabul from the right.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "show": [
+        "Indus",
+        "Zanskar",
+        "Shyok",
+        "Gilgit",
+        "Kabul"
+       ],
+       "draw": {
+        "Zanskar": [
+         0.12,
+         0.3
+        ],
+        "Shyok": [
+         0.4,
+         0.58
+        ],
+        "Gilgit": [
+         0.6,
+         0.75
+        ],
+        "Kabul": [
+         0.74,
+         0.9
+        ]
+       },
+       "river_labels": [
+        {
+         "name": "Zanskar",
+         "text": "ZANSKAR (L)",
+         "at": [
+          76.6,
+          33.6
+         ],
+         "pop": 0.15
+        },
+        {
+         "name": "Shyok",
+         "text": "SHYOK (R)",
+         "at": [
+          77.0,
+          35.4
+         ],
+         "pop": 0.45
+        },
+        {
+         "name": "Gilgit",
+         "text": "GILGIT (R)",
+         "at": [
+          73.6,
+          36.55
+         ],
+         "pop": 0.62
+        },
+        {
+         "name": "Kabul",
+         "text": "KABUL (R)",
+         "at": [
+          70.9,
+          34.9
+         ],
+         "pop": 0.78
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      3.0,
+      0.33000000000000007,
+      6.175
+     ],
+     "to": [
+      -0.4,
+      1.2355999999999998,
+      5.681
+     ],
+     "target": [
+      3.0,
+      5.4,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      -0.4,
+      5.9,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Left: Zanskar · Right: Shyok, Gilgit, Kabul"
+  },
+  {
+   "id": "s004",
+   "line": "Then it turns south through Pakistan, and reaches the Arabian Sea near Karachi. About two thousand eight hundred and eighty kilometres in all.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Indus"
+       ],
+       "notes": [
+        {
+         "text": "KARACHI",
+         "at": [
+          -5.0,
+          -5.9,
+          0.6
+         ],
+         "size": 0.32,
+         "pop": 0.55
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      -1.6,
+      -2.63,
+      8.075
+     ],
+     "to": [
+      -3.6,
+      -10.43,
+      8.075
+     ],
+     "target": [
+      -1.6,
+      4.0,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      -3.6,
+      -3.8,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Length ≈ 2,880 km"
+  },
+  {
+   "id": "s005",
+   "line": "In Ladakh, India's Nimoo Bazgo project sits on the Indus itself.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Indus"
+       ],
+       "dams": [
+        {
+         "name": "Nimoo Bazgo",
+         "pop": 0.25,
+         "side": 1
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      2.8,
+      2.2239999999999998,
+      3.9899999999999998
+     ],
+     "to": [
+      2.8,
+      2.48608,
+      3.6708
+     ],
+     "target": [
+      2.8,
+      5.5,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      2.8,
+      5.5,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Nimoo Bazgo · Indus",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": 0.25,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s006",
+   "line": "The Jhelum rises at Verinag spring, and flows through Srinagar into Wular Lake.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Jhelum",
+        "Kishanganga"
+       ],
+       "draw": {
+        "Jhelum": [
+         0.05,
+         0.95
+        ]
+       },
+       "pools": [
+        {
+         "at": [
+          74.6,
+          34.36
+         ],
+         "r": 0.2
+        }
+       ],
+       "river_labels": [
+        {
+         "name": "Jhelum",
+         "at": [
+          75.75,
+          33.55
+         ],
+         "pop": 0.05
+        }
+       ],
+       "notes": [
+        {
+         "text": "VERINAG",
+         "at": [
+          1.3,
+          4.15,
+          0.6
+         ],
+         "size": 0.24,
+         "pop": 0.12
+        },
+        {
+         "text": "SRINAGAR",
+         "at": [
+          1.05,
+          5.25,
+          0.6
+         ],
+         "size": 0.24,
+         "pop": 0.45
+        },
+        {
+         "text": "WULAR",
+         "at": [
+          -0.1,
+          6.15,
+          0.6
+         ],
+         "size": 0.24,
+         "pop": 0.7
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.2,
+      1.0999999999999996,
+      4.75
+     ],
+     "to": [
+      0.2,
+      1.4119999999999995,
+      4.37
+     ],
+     "target": [
+      0.2,
+      5.0,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      0.2,
+      5.0,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Jhelum: Verinag → Wular Lake"
+  },
+  {
+   "id": "s007",
+   "line": "On it and its tributary, the Kishanganga, stand the Uri and Kishanganga projects.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Jhelum",
+        "Kishanganga"
+       ],
+       "pools": [
+        {
+         "at": [
+          74.6,
+          34.36
+         ],
+         "r": 0.2
+        }
+       ],
+       "dams": [
+        {
+         "name": "Uri",
+         "pop": 0.3,
+         "side": -1
+        },
+        {
+         "name": "Kishanganga",
+         "pop": 0.6,
+         "side": 1
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.0,
+      1.8120000000000007,
+      4.369999999999999
+     ],
+     "to": [
+      0.0,
+      2.0990400000000005,
+      4.0203999999999995
+     ],
+     "target": [
+      0.0,
+      5.4,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      0.0,
+      5.4,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Uri · Kishanganga",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": 0.3,
+     "gain": 0.35
+    },
+    {
+     "type": "pop",
+     "at": 0.6,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s008",
+   "line": "The Chenab begins at Tandi in Himachal, where the Chandra and Bhaga meet. It is the Indus's largest tributary.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Chenab",
+        "Chandra",
+        "Bhaga"
+       ],
+       "draw": {
+        "Chandra": [
+         0.02,
+         0.2
+        ],
+        "Bhaga": [
+         0.02,
+         0.2
+        ],
+        "Chenab": [
+         0.22,
+         0.85
+        ]
+       },
+       "river_labels": [
+        {
+         "name": "Chandra",
+         "at": [
+          77.9,
+          32.0
+         ],
+         "pop": 0.05
+        },
+        {
+         "name": "Bhaga",
+         "at": [
+          77.6,
+          33.1
+         ],
+         "pop": 0.08
+        },
+        {
+         "name": "Chenab",
+         "at": [
+          75.9,
+          33.75
+         ],
+         "pop": 0.4
+        }
+       ],
+       "notes": [
+        {
+         "text": "TANDI",
+         "at": [
+          2.75,
+          2.6,
+          0.6
+         ],
+         "size": 0.24,
+         "pop": 0.2
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      1.8,
+      -0.45599999999999996,
+      4.9399999999999995
+     ],
+     "to": [
+      1.2,
+      -0.33152000000000026,
+      4.5447999999999995
+     ],
+     "target": [
+      1.8,
+      3.6,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      1.2,
+      3.4,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Chandra + Bhaga = Chenab"
+  },
+  {
+   "id": "s009",
+   "line": "Salal, Baglihar and Dul Hasti run on it, and four more are being built.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Chenab",
+        "Chandra",
+        "Bhaga"
+       ],
+       "dams": [
+        {
+         "name": "Salal",
+         "pop": 0.1,
+         "side": -1
+        },
+        {
+         "name": "Baglihar",
+         "pop": 0.3,
+         "side": -1
+        },
+        {
+         "name": "Dul Hasti",
+         "pop": 0.5,
+         "side": 1
+        }
+       ],
+       "notes": [
+        {
+         "text": "+4 BEING BUILT",
+         "at": [
+          1.6,
+          3.3,
+          1.5
+         ],
+         "size": 0.3,
+         "pop": 0.72,
+         "color": [
+          1.0,
+          0.6,
+          0.15
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.9,
+      0.41200000000000037,
+      4.369999999999999
+     ],
+     "to": [
+      0.9,
+      0.6990400000000001,
+      4.0203999999999995
+     ],
+     "target": [
+      0.9,
+      4.0,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      0.9,
+      4.0,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Salal · Baglihar · Dul Hasti",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": 0.1,
+     "gain": 0.35
+    },
+    {
+     "type": "pop",
+     "at": 0.30000000000000004,
+     "gain": 0.35
+    },
+    {
+     "type": "pop",
+     "at": 0.5,
+     "gain": 0.35
+    },
+    {
+     "type": "chime",
+     "at": 0.72,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s010",
+   "line": "The Ravi flows through the Chamba valley. The Ranjit Sagar dam stands where Punjab meets Jammu and Kashmir.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Ravi"
+       ],
+       "draw": {
+        "Ravi": [
+         0.02,
+         0.6
+        ]
+       },
+       "dams": [
+        {
+         "name": "Ranjit Sagar",
+         "pop": 0.6,
+         "side": 1
+        }
+       ],
+       "river_labels": [
+        {
+         "name": "Ravi",
+         "at": [
+          76.6,
+          32.75
+         ],
+         "pop": 0.05
+        }
+       ],
+       "notes": [
+        {
+         "text": "CHAMBA",
+         "at": [
+          1.6,
+          3.15,
+          0.6
+         ],
+         "size": 0.22,
+         "pop": 0.25
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      1.1,
+      -1.1879999999999997,
+      4.369999999999999
+     ],
+     "to": [
+      1.1,
+      -0.90096,
+      4.0203999999999995
+     ],
+     "target": [
+      1.1,
+      2.4,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      1.1,
+      2.4,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Ravi · Ranjit Sagar (Thein) dam",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": 0.6,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s011",
+   "line": "The Beas rises near Rohtang Pass, and flows only through India. The Pong dam holds it back.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Beas"
+       ],
+       "draw": {
+        "Beas": [
+         0.02,
+         0.6
+        ]
+       },
+       "dams": [
+        {
+         "name": "Pong",
+         "pop": 0.66,
+         "side": -1
+        }
+       ],
+       "river_labels": [
+        {
+         "name": "Beas",
+         "at": [
+          77.75,
+          32.25
+         ],
+         "pop": 0.05
+        }
+       ],
+       "notes": [
+        {
+         "text": "ROHTANG",
+         "at": [
+          2.75,
+          3.0,
+          0.6
+         ],
+         "size": 0.22,
+         "pop": 0.12
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      1.7,
+      -1.6879999999999997,
+      4.369999999999999
+     ],
+     "to": [
+      1.7,
+      -1.40096,
+      4.0203999999999995
+     ],
+     "target": [
+      1.7,
+      1.9,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      1.7,
+      1.9,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Beas · Pong dam",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": 0.66,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s012",
+   "line": "The Sutlej rises at Rakas Tal in Tibet, and enters India through Shipki La.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Sutlej"
+       ],
+       "draw": {
+        "Sutlej": [
+         0.02,
+         1.4
+        ]
+       },
+       "pools": [
+        {
+         "at": [
+          81.2,
+          30.65
+         ],
+         "r": 0.2
+        }
+       ],
+       "river_labels": [
+        {
+         "name": "Sutlej",
+         "at": [
+          80.0,
+          31.75
+         ],
+         "pop": 0.05
+        }
+       ],
+       "notes": [
+        {
+         "text": "RAKAS TAL",
+         "at": [
+          6.5,
+          -0.15,
+          0.6
+         ],
+         "size": 0.26,
+         "pop": 0.1
+        },
+        {
+         "text": "SHIPKI LA",
+         "at": [
+          4.2,
+          2.55,
+          0.9
+         ],
+         "size": 0.26,
+         "pop": 0.6,
+         "color": [
+          1.0,
+          0.85,
+          0.35
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      6.0,
+      -3.4679999999999995,
+      5.319999999999999
+     ],
+     "to": [
+      3.6,
+      -2.9679999999999995,
+      5.319999999999999
+     ],
+     "target": [
+      6.0,
+      0.9,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      3.6,
+      1.4,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Sutlej: Rakas Tal → Shipki La"
+  },
+  {
+   "id": "s013",
+   "line": "It powers Nathpa Jhakri, and Bhakra, one of India's tallest dams, with Gobind Sagar lake behind it.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Sutlej"
+       ],
+       "dams": [
+        {
+         "name": "Nathpa Jhakri",
+         "pop": 0.15,
+         "side": 1
+        },
+        {
+         "name": "Bhakra",
+         "pop": 0.5,
+         "side": -1
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      2.6,
+      -2.444,
+      4.56
+     ],
+     "to": [
+      2.6,
+      -2.1444799999999997,
+      4.1952
+     ],
+     "target": [
+      2.6,
+      1.3,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      2.6,
+      1.3,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Nathpa Jhakri · Bhakra",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": 0.15,
+     "gain": 0.35
+    },
+    {
+     "type": "pop",
+     "at": 0.5,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s014",
+   "line": "At Harike, the Beas joins the Sutlej. The Indira Gandhi Canal starts here.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Sutlej",
+        "Beas"
+       ],
+       "canal": [
+        0.5,
+        0.95
+       ],
+       "notes": [
+        {
+         "text": "HARIKE",
+         "at": [
+          1.05,
+          0.55,
+          0.6
+         ],
+         "size": 0.26,
+         "pop": 0.1
+        },
+        {
+         "text": "INDIRA GANDHI CANAL",
+         "at": [
+          0.1,
+          -2.6,
+          0.7
+         ],
+         "size": 0.26,
+         "pop": 0.6,
+         "color": [
+          0.3,
+          1.0,
+          0.8
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.3,
+      -4.4799999999999995,
+      5.699999999999999
+     ],
+     "to": [
+      -0.4,
+      -5.3056,
+      5.244
+     ],
+     "target": [
+      0.3,
+      0.2,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      -0.4,
+      -1.0,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Harike: Beas meets Sutlej"
+  },
+  {
+   "id": "s015",
+   "line": "In Pakistan, the five rivers merge as the Panjnad, and join the Indus near Mithankot.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Jhelum",
+        "Chenab",
+        "Ravi",
+        "Beas",
+        "Sutlej",
+        "Panjnad",
+        "Indus"
+       ],
+       "draw": {
+        "Panjnad": [
+         0.35,
+         0.6
+        ]
+       },
+       "river_labels": [
+        {
+         "name": "Panjnad",
+         "at": [
+          71.6,
+          28.75
+         ],
+         "pop": 0.4,
+         "size": 0.32
+        }
+       ],
+       "notes": [
+        {
+         "text": "MITHANKOT",
+         "at": [
+          -4.6,
+          -2.4,
+          0.6
+         ],
+         "size": 0.26,
+         "pop": 0.65
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      -2.2,
+      -4.86,
+      6.6499999999999995
+     ],
+     "to": [
+      -2.9,
+      -6.0232,
+      6.117999999999999
+     ],
+     "target": [
+      -2.2,
+      0.6,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      -2.9,
+      -1.0,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Panjnad → Indus at Mithankot"
+  },
+  {
+   "id": "s016",
+   "line": "Under the Indus Waters Treaty of 1960, India got the eastern rivers: Ravi, Beas and Sutlej. Pakistan got the western ones: Indus, Jhelum and Chenab.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Ravi",
+        "Beas",
+        "Sutlej",
+        "Indus",
+        "Jhelum",
+        "Chenab",
+        "Panjnad"
+       ],
+       "tint": {
+        "Ravi": [
+         0.3,
+         1.0,
+         0.45
+        ],
+        "Beas": [
+         0.3,
+         1.0,
+         0.45
+        ],
+        "Sutlej": [
+         0.3,
+         1.0,
+         0.45
+        ],
+        "Indus": [
+         1.0,
+         0.6,
+         0.15
+        ],
+        "Jhelum": [
+         1.0,
+         0.6,
+         0.15
+        ],
+        "Chenab": [
+         1.0,
+         0.6,
+         0.15
+        ],
+        "Panjnad": [
+         1.0,
+         0.6,
+         0.15
+        ]
+       },
+       "river_labels": [
+        {
+         "name": "Indus",
+         "at": [
+          79.6,
+          33.3
+         ]
+        },
+        {
+         "name": "Jhelum",
+         "at": [
+          73.0,
+          32.6
+         ]
+        },
+        {
+         "name": "Chenab",
+         "at": [
+          73.3,
+          31.2
+         ]
+        },
+        {
+         "name": "Ravi",
+         "at": [
+          74.0,
+          31.95
+         ]
+        },
+        {
+         "name": "Beas",
+         "at": [
+          76.4,
+          32.15
+         ]
+        },
+        {
+         "name": "Sutlej",
+         "at": [
+          74.0,
+          30.25
+         ]
+        }
+       ],
+       "notes": [
+        {
+         "text": "EAST → INDIA",
+         "at": [
+          3.2,
+          -1.2,
+          1.2
+         ],
+         "size": 0.42,
+         "pop": 0.15,
+         "color": [
+          0.3,
+          1.0,
+          0.45
+         ]
+        },
+        {
+         "text": "WEST → PAKISTAN",
+         "at": [
+          -2.6,
+          2.4,
+          1.6
+         ],
+         "size": 0.42,
+         "pop": 0.55,
+         "color": [
+          1.0,
+          0.6,
+          0.15
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.3,
+      -10.8,
+      14.25
+     ],
+     "to": [
+      0.3,
+      -10.332,
+      13.68
+     ],
+     "target": [
+      0.3,
+      0.9,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      0.3,
+      0.9,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Indus Waters Treaty · 1960",
+   "sfx": [
+    {
+     "type": "chime",
+     "at": 0.15,
+     "gain": 0.3
+    },
+    {
+     "type": "chime",
+     "at": 0.55,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s017",
+   "line": "In April 2025, after the Pahalgam attack, India put the treaty in abeyance.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "focus": [
+        "Ravi",
+        "Beas",
+        "Sutlej",
+        "Indus",
+        "Jhelum",
+        "Chenab",
+        "Panjnad"
+       ],
+       "tint": {
+        "Ravi": [
+         0.3,
+         1.0,
+         0.45
+        ],
+        "Beas": [
+         0.3,
+         1.0,
+         0.45
+        ],
+        "Sutlej": [
+         0.3,
+         1.0,
+         0.45
+        ],
+        "Indus": [
+         1.0,
+         0.6,
+         0.15
+        ],
+        "Jhelum": [
+         1.0,
+         0.6,
+         0.15
+        ],
+        "Chenab": [
+         1.0,
+         0.6,
+         0.15
+        ],
+        "Panjnad": [
+         1.0,
+         0.6,
+         0.15
+        ]
+       },
+       "notes": [
+        {
+         "text": "IN ABEYANCE",
+         "at": [
+          0.3,
+          -0.2,
+          2.2
+         ],
+         "size": 0.95,
+         "pop": 0.35,
+         "color": [
+          1.0,
+          0.2,
+          0.2
+         ],
+         "tilt": 45
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.3,
+      -9.63,
+      12.825
+     ],
+     "to": [
+      0.3,
+      -9.1035,
+      12.183749999999998
+     ],
+     "target": [
+      0.3,
+      0.9,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      0.3,
+      0.9,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Treaty in abeyance · April 2025",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": 0.35,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s018",
+   "line": "Save this map for your revision.",
+   "visual": {
+    "type": "stage",
+    "env": "dark",
+    "cast": [],
+    "props": [
+     {
+      "prop": "basin_map",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "args": {
+       "dams": [
+        {
+         "name": "Nimoo Bazgo",
+         "pop": 0.0,
+         "side": 1
+        },
+        {
+         "name": "Kishanganga",
+         "pop": 0.0,
+         "side": 1
+        },
+        {
+         "name": "Uri",
+         "pop": 0.0,
+         "side": -1
+        },
+        {
+         "name": "Dul Hasti",
+         "pop": 0.0,
+         "side": 1
+        },
+        {
+         "name": "Baglihar",
+         "pop": 0.0,
+         "side": -1
+        },
+        {
+         "name": "Salal",
+         "pop": 0.0,
+         "side": -1
+        },
+        {
+         "name": "Ranjit Sagar",
+         "pop": 0.0,
+         "side": 1
+        },
+        {
+         "name": "Pong",
+         "pop": 0.0,
+         "side": -1
+        },
+        {
+         "name": "Nathpa Jhakri",
+         "pop": 0.0,
+         "side": 1
+        },
+        {
+         "name": "Bhakra",
+         "pop": 0.0,
+         "side": -1
+        }
+       ],
+       "river_labels": [
+        {
+         "name": "Indus",
+         "at": [
+          79.6,
+          33.3
+         ]
+        },
+        {
+         "name": "Jhelum",
+         "at": [
+          73.0,
+          32.6
+         ]
+        },
+        {
+         "name": "Chenab",
+         "at": [
+          73.3,
+          31.2
+         ]
+        },
+        {
+         "name": "Ravi",
+         "at": [
+          74.0,
+          31.95
+         ]
+        },
+        {
+         "name": "Beas",
+         "at": [
+          76.4,
+          32.15
+         ]
+        },
+        {
+         "name": "Sutlej",
+         "at": [
+          74.0,
+          30.25
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "camera": {
+     "from": [
+      0.6,
+      -11.49,
+      14.725
+     ],
+     "to": [
+      0.6,
+      -12.4572,
+      15.903
+     ],
+     "target": [
+      0.6,
+      0.6,
+      0
+     ],
+     "lens": 30,
+     "target_to": [
+      0.6,
+      0.6,
+      0
+     ]
+    },
+    "env_opts": {
+     "world": [
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "label": "Quick revision ✓"
+  }
+ ]
+}
