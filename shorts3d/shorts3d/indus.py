@@ -116,10 +116,19 @@ def _smooth(e0, e1, v):
     return t * t * (3 - 2 * t)
 
 
-def _lab(body, material, loc, size, parent, tilt=22):
-    o = fx.text(body, material, loc, size=size, depth=0.02, rotation=(R(tilt), 0, 0))
-    o.parent, o.visible_shadow = parent, False
-    return o
+def _hex(c):
+    return "".join(f"{max(0, min(255, int(round(v * 255)))):02X}" for v in c[:3])
+
+
+def _lab(body, color, loc, size, parent, kind="note", sub=None, subcolor=None, align="center", **_):
+    """A map label drawn later as a crisp 2D overlay (see render_shot / make_short), anchored at loc."""
+    e = empty("lab_" + body)
+    e.parent, e.location = parent, loc
+    e["ovl_text"], e["ovl_color"], e["ovl_size"], e["ovl_kind"], e["ovl_align"] = \
+        body, _hex(color), float(size), kind, align
+    if sub:
+        e["ovl_sub"], e["ovl_subcolor"] = sub, _hex(subcolor or color)
+    return e
 
 
 def basin_map(frames, show=None, draw=None, focus=None, tint=None, dams=None, river_labels=None, places=True,
@@ -215,26 +224,24 @@ def basin_map(frames, show=None, draw=None, focus=None, tint=None, dams=None, ri
                     pos, _ = path.at(u)
                     props.key(s, f, location=(pos.x, pos.y, 0.05), scale=(1, 1, 1))
     # ---- labels
-    white = mat("map_label", (1.0, 1.0, 1.0), 0.4, emit=2.0)
-    grey = mat("map_place", (0.8, 0.82, 0.86), 0.4, emit=0.9)
+    grey = (0.88, 0.9, 0.94)
     if places:
         for txt, (ll, size) in PLACES.items():
             x, y = proj(*ll)
             m = _smooth(-0.1, 1.4, _front_side(x, y, F))
-            _lab(txt, grey, (x, y, 0.35 + 0.95 * m), size * (0.75 + 0.25 * m), root)
+            _lab(txt, grey, (x, y, 0.35 + 0.95 * m), size * (0.75 + 0.25 * m), root, kind="place")
     for rl in river_labels or []:
         x, y = proj(*rl["at"])
         col = tint.get(rl["name"], (0.55, 0.85, 1.0))
         g = empty("rl_" + rl["name"])
         g.parent, g.location = root, (x, y, 0.95)
-        _lab(rl.get("text", rl["name"].upper()), mat("rl_" + rl["name"], col, 0.4, emit=2.6), (0, 0, 0),
-             rl.get("size", 0.36), g)
+        _lab(rl.get("text", rl["name"].upper()), tuple(min(1, 0.35 + c) for c in col), (0, 0, 0),
+             rl.get("size", 0.36), g, kind="river")
         fx.pop_in(g, key_frac(frames, rl.get("pop", 0.0)), over=6)
     for i, nt in enumerate(notes or []):
         g = empty(f"note{i}")
         g.parent, g.location = root, tuple(nt["at"])
-        _lab(nt["text"], mat(f"note{i}", tuple(nt.get("color", (1, 1, 1))), 0.4, emit=3.0), (0, 0, 0),
-             nt.get("size", 0.5), g, tilt=nt.get("tilt", 40))
+        _lab(nt["text"], tuple(nt.get("color", (1, 1, 1))), (0, 0, 0), nt.get("size", 0.5), g, kind="note")
         fx.pop_in(g, key_frac(frames, nt.get("pop", 0.0)), over=6)
     # ---- dams
     conc = mat("map_dam", (0.92, 0.92, 0.9), 0.5)
@@ -260,10 +267,8 @@ def basin_map(frames, show=None, draw=None, focus=None, tint=None, dams=None, ri
         cyl("pin_pole", (0, 0, 0.5), 0.016, 0.9, pole, parent=g)
         sph("pin_head", (0, 0, 0.98), 0.1, mat("pin_" + d["name"], col, 0.35, emit=3.5), parent=g)
         side = d.get("side", 1)
-        tx = side * (0.18 + 0.09 * len(d["name"]))
-        lz = 1.2 + d.get("lift", 0.0)
-        _lab(d["name"].upper(), white, (tx, 0.12, lz), 0.27, g)
-        _lab(fact, mat("fact_" + d["name"], col, 0.4, emit=2.4), (tx, -0.2, lz), 0.19, g)
+        _lab(d["name"].upper(), (1, 1, 1), (0, 0, 0.98 + d.get("lift", 0.0)), 0.27, g, kind="dam",
+             sub=fact, subcolor=tuple(min(1, 0.3 + c) for c in col), align="left" if side > 0 else "right")
         fx.pop_in(g, key_frac(frames, d.get("pop", 0.0)), over=6)
     sl = bpy.data.lights.new("map_sun", "SUN")
     sl.energy, sl.color, sl.angle = 3.0, (1.0, 0.92, 0.8), R(3)

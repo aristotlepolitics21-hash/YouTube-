@@ -67,7 +67,7 @@ WIDE = look(0.9, 1.4, 13.0, push=0.06, steep=0.42)
 WIDE_T = look(0.6, 1.2, 12.5, push=0.04, steep=0.42)
 
 S = ShotList()
-S("The Indus river system, in about ninety seconds: six rivers, and the dams India has built on them.",
+S("The Indus river system, in two minutes: six rivers, and the dams India has built on them.",
   stage("dark", WIDE, props=[MAP(dams=dams(*INDIA_DAMS, t0=0.25, step=0.05, side=SIDES), river_labels=RL_ALL)],
         env_opts=MAPWORLD),
   label="UPSC · Indus River System", sfx=[{"type": "swell", "at": 0.0, "gain": 0.3}] + pops(0.25, 0.05, 10, 0.2))
@@ -214,20 +214,16 @@ write(HERE, {
     "tags": ["indus river system", "upsc geography", "indian rivers", "tributaries of indus", "jhelum", "chenab",
              "ravi", "beas", "sutlej", "panjnad", "bhakra nangal", "pong dam", "indus waters treaty", "upsc prelims",
              "ias", "ncert geography", "shorts"],
-    "voice": {"engine": "kokoro", "kokoro_voice": "am_michael", "speed": 1.08,
-              "pronunciations": {"Jhelum": "Jay-lum", "Chenab": "Chen-aab", "Ravi": "Raa-vee", "Beas": "Bee-aas",
-                                 "Sutlej": "Sut-lej", "Zanskar": "Zun-skar", "Shyok": "Shyoke",
-                                 "Nimoo Bazgo": "Nee-moo Baaz-go", "Verinag": "Vay-ree-naag", "Wular": "Woo-lar",
-                                 "Kishanganga": "Kishen-gunga", "Uri": "Oo-ree", "Tandi": "Taan-dee",
-                                 "Chandra": "Chun-dra", "Bhaga": "Bhaa-ga", "Chamba": "Chum-ba",
-                                 "Ranjit Sagar": "Run-jeet Saa-gar", "Rohtang": "Roh-taang",
-                                 "Rakas Tal": "Raa-kus Taal", "Shipki La": "Ship-kee Laa",
-                                 "Nathpa Jhakri": "Nuth-pa Jhuk-ree", "Bhakra": "Bhaa-kra",
-                                 "Gobind Sagar": "Go-bind Saa-gar", "Harike": "Ha-ree-kay", "Panjnad": "Punj-nud",
-                                 "Mithankot": "Mith-un-kote", "Mansarovar": "Maan-sa-ro-var",
-                                 "Pahalgam": "Puh-hul-gaam", "Dul Hasti": "Dull Husty", "Salal": "Sa-laal",
-                                 "Baglihar": "Bug-lee-har", "Himachal": "Hi-maa-chal", "Karachi": "Ka-raa-chee",
+    # bm_george at 0.92 scored best in a Whisper clarity test; plain spellings beat hyphenated respellings,
+    # so only names Kokoro gets clearly wrong are respelled (checked against its phonemes).
+    "voice": {"engine": "kokoro", "kokoro_voice": "bm_george", "speed": 0.92,
+              "pronunciations": {"Beas": "Bee-aas", "Uri": "Ooree", "Harike": "Hurrikay", "Chamba": "Chumba",
+                                 "Panjnad": "Punjnud", "Dul Hasti": "Dul Husty", "Salal": "Saalaal",
+                                 "Mithankot": "Mitankot", "Nathpa Jhakri": "Natpa Jaakree",
+                                 "Gobind Sagar": "Gobind Saagar", "Verinag": "Verinaag",
+                                 "Nimoo Bazgo": "Nimmoo Baazgo", "Mansarovar": "Maansarovar",
                                  "1960": "nineteen sixty", "2025": "twenty twenty-five"}},
+    "render": {"width": 576, "height": 1024, "samples": 10, "fps": 12, "labels": "overlay"},
     "sources": ["https://ncert.nic.in/textbook/pdf/kegy103.pdf",
                 "https://en.wikipedia.org/wiki/Indus_River", "https://en.wikipedia.org/wiki/Indus_Waters_Treaty",
                 "https://en.wikipedia.org/wiki/Nimoo_Bazgo_Power_Project",

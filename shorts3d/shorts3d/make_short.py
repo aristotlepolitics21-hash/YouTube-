@@ -500,8 +500,165 @@ def _key_word(group: list[dict]) -> int:
 STORY_COLOURS = ("&H3FD2FF&", "&H80DE4A&", "&H6D4DFF&", "&HF8BD38&")  # yellow, green, red, sky blue (BGR)
 
 
+# Map labels drawn as crisp 2D text over the render, following 3D anchors (render_shot.write_overlay).
+OVERLAY_FS = {"place": (38, 62), "river": (46, 76), "note": (46, 80), "dam": (42, 62)}
+
+
+def _bgr(hexrgb: str) -> str:
+    return f"&H{hexrgb[4:6]}{hexrgb[2:4]}{hexrgb[0:2]}&"
+
+
+def _label_tags(lab: dict, pt: list, W: int, H: int) -> tuple[str, float, float] | None:
+    """(override tags + text, x, y) for one label at one frame, or None when it should not show."""
+    x, y, h, sc = pt
+    if not (-0.02 < x < 1.02 and 0.03 < y < 0.97):
+        return None
+    lo, hi = OVERLAY_FS.get(lab["kind"], (44, 72))
+    fs = max(lo, min(hi, h * H * 1.45))
+    px, py = x * W, y * H
+    text = lab["text"]
+    width = len(text) * fs * 0.62
+    body = text
+    if lab.get("sub"):
+        sfs = max(30, fs * 0.7)
+        width = max(width, len(lab["sub"]) * sfs * 0.56)
+        body = f"{text}\\N{{\\fs{sfs:.0f}\\c{_bgr(lab['subcolor'])}}}{lab['sub']}"
+    align = lab.get("align", "center")
+    if align == "left" and px + 24 + width > W - 20:
+        align = "right"
+    elif align == "right" and px - 24 - width < 20:
+        align = "left"
+    if align == "left":
+        an, px = 4, px + 24
+    elif align == "right":
+        an, px = 6, px - 24
+    else:
+        an = 5
+        px = max(20 + width / 2, min(W - 20 - width / 2, px))
+    tags = f"\\an{an}\\fs{fs:.0f}\\c{_bgr(lab['color'])}\\fscx{sc * 100:.0f}\\fscy{sc * 100:.0f}"
+    return tags + "}" + body, px, py
+
+
+PRIORITY = {"note": 0, "dam": 1, "river": 2, "place": 3}
+
+
+def _box(lab: dict, r: tuple, sc: float) -> tuple[float, float, float, float]:
+    tags, x, y = r
+    fs = float(tags.split("\\fs", 1)[1].split("\\", 1)[0])
+    w = len(lab["text"]) * fs * 0.62 * sc
+    h = fs * (2.0 if lab.get("sub") else 1.15) * sc
+    if lab.get("sub"):
+        w = max(w, len(lab["sub"]) * fs * 0.7 * 0.56 * sc)
+    an = tags.split("\\an", 1)[1][0]
+    x0 = x - w / 2 if an == "5" else x if an == "4" else x - w
+    return x0, y - h / 2, x0 + w, y + h / 2
+
+
+def layout(labs: list[dict], W: int, H: int) -> list[list]:
+    """Per label, per frame: (tags, x, y) or None, with collisions resolved once per shot (no flicker).
+    Labels that pop in during the shot are its subject: they are placed first and, if they collide,
+    nudged up or down to a free spot, never dropped. Static place names give way to everything else."""
+    n = max((len(l["track"]) for l in labs), default=0)
+    raw = [[(_label_tags(l, pt, W, H) if pt else None) for pt in l["track"]] for l in labs]
+
+    def popped(l):
+        t = l["track"]
+        return t[0] is None or t[0][3] < 0.9
+    rank = lambda i: (0 if popped(labs[i]) and labs[i]["kind"] != "place" else 1, PRIORITY.get(labs[i]["kind"], 2))
+    order = sorted(range(len(labs)), key=rank)
+    placed: dict[int, list] = {}
+
+    def clashes(i, track):
+        seen = hit = 0
+        for f in range(n):
+            r = track[f] if f < len(track) else None
+            if not r:
+                continue
+            seen += 1
+            a = _box(labs[i], r, labs[i]["track"][f][3])
+            for j, tj in placed.items():
+                q = tj[f] if f < len(tj) else None
+                if not q:
+                    continue
+                b = _box(labs[j], q, labs[j]["track"][f][3])
+                if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
+                    hit += 1
+                    break
+        return hit / seen if seen else 1.0
+
+    for i in order:
+        if not any(raw[i]):
+            continue
+        if rank(i)[0] == 1:  # background labels: keep only if they fit where they are
+            if clashes(i, raw[i]) <= 0.25:
+                placed[i] = raw[i]
+            continue
+        first = next(r for r in raw[i] if r)
+        x0, y0, x1, y1 = _box(labs[i], first, 1.0)
+        h = (y1 - y0) * 0.8
+        best = None
+        for dy in (0, -h, h, -2 * h, 2 * h, -3 * h, 3 * h):
+            t = [(r[0], r[1], r[2] + dy) if r else None for r in raw[i]]
+            c = clashes(i, t)
+            if best is None or c < best[0]:
+                best = (c, t)
+            if c <= 0.1:
+                break
+        placed[i] = best[1]
+    return [placed.get(i, [None] * len(raw[i])) for i in range(len(labs))]
+
+
+def overlay_events(plan: list[dict], fps: int, W: int, H: int) -> list[str]:
+    def ts(t):
+        t = max(0.0, t)
+        return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+    out = []
+    for p in plan:
+        src = Path(p.get("frames_dir", "")) / "labels.json"
+        if not src.exists():
+            continue
+        labs = json.loads(src.read_text())
+        for lab, tr in zip(labs, layout(labs, W, H)):
+            for i, r in enumerate(tr):
+                if r is None:
+                    continue
+                tags, x0, y0 = r
+                r1 = tr[i + 1] if i + 1 < len(tr) else None
+                x1, y1 = x0, y0
+                if r1:
+                    x1, y1 = r1[1], r1[2]
+                pos = f"\\move({x0:.0f},{y0:.0f},{x1:.0f},{y1:.0f})" if (round(x0), round(y0)) != (round(x1), round(y1)) \
+                    else f"\\pos({x0:.0f},{y0:.0f})"
+                a = p["start"] + i / fps
+                out.append(f"Dialogue: 2,{ts(a)},{ts(a + 1 / fps)},Map,{{{pos}{tags}")
+    return out
+
+
+def preview_overlays(plan: list[dict], work: Path, font: str, W: int, H: int) -> None:
+    """Burn the overlay labels into the preview frames (build/preview/<shot>_<frame>.png) for checking."""
+    dest = work / "preview"
+    dest.mkdir(exist_ok=True)
+    for p in plan:
+        src = Path(p.get("frames_dir", ""))
+        if not (src / "labels.json").exists():
+            continue
+        labs = json.loads((src / "labels.json").read_text())
+        lay = layout(labs, W, H)
+        for png in sorted(src.glob("*.png")):
+            f = int(png.stem)
+            ev = []
+            for tr in lay:
+                r = tr[f - 1] if f - 1 < len(tr) else None
+                if r:
+                    ev.append(f"Dialogue: 2,0:00:00.00,0:00:10.00,Map,{{\\pos({r[1]:.0f},{r[2]:.0f}){r[0]}")
+            ass = dest / "one.ass"
+            write_ass([], ass, font, style="story", overlay=ev)
+            media.run(["-i", str(png), "-vf", f"scale={W}:{H}:flags=lanczos,ass={ass}", "-frames:v", "1",
+                       str(dest / f"{p['id']}_{f:05d}.png")])
+
+
 def write_ass(words: list[dict], path: Path, font: str = "Inter Display", per_cue: int = 2, style: str = "classic",
-              labels: list[tuple[float, float, str]] | None = None) -> None:
+              labels: list[tuple[float, float, str]] | None = None, overlay: list[str] | None = None) -> None:
     """Burned-in captions, two words at a time with a pop-in.
     classic: big and centred, the spoken word in yellow.
     story:   'disaster explained' look - smaller, lower third, the spoken word in a rotating accent colour,
@@ -516,8 +673,9 @@ def write_ass(words: list[dict], path: Path, font: str = "Inter Display", per_cu
                if style == "classic" else
                f"Style: Cap,{font},84,&H00FFFFFF,&H0000E5FF,&H00000000,&H78000000,1,2,6,3,60,60,0\n"
                f"Style: Label,{font},46,&H003FC8F5,&H003FC8F5,&H00000000,&H78000000,1,8,4,2,60,60,235\n")
+            + f"Style: Map,{font},50,&H00FFFFFF,&H00FFFFFF,&H00141414,&H96000000,1,5,5,2,0,0,0\n"
             + "\n[Events]\nFormat: Layer, Start, End, Style, Text\n")
-    lines = []
+    lines = list(overlay or [])
     for a, b, text in labels or []:
         if text:
             lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Label,{{\\fad(120,80)}}{text.upper()}")
@@ -595,6 +753,8 @@ def make(spec_path: Path, preview: bool = False, only: set[str] | None = None) -
     print(f"{len(plan)} shots, {total:.1f}s, {sum(p['frames'] for p in plan)} frames", flush=True)
     render_shots(spec_path, spec, plan, work, bundle, preview, only or set())
     (work / "plan.json").write_text(json.dumps(plan, indent=1, default=str))
+    if preview:
+        preview_overlays(plan, work, spec.get("caption_font", "Inter Display"), *out_size(spec))
     if preview or only:  # a partial render: assemble once every shot is done
         return None
     picture = encode_shots(spec, plan, work)
@@ -610,8 +770,9 @@ def make(spec_path: Path, preview: bool = False, only: set[str] | None = None) -
     if burn:
         ass = work / "captions.ass"
         labels = [(p["start"], p["end"], s.get("label")) for p, s in zip(plan, spec["shots"])]
+        W, H = out_size(spec)
         write_ass(words, ass, spec.get("caption_font", "Inter Display"), style=spec.get("caption_style", "classic"),
-                  labels=labels)
+                  labels=labels, overlay=overlay_events(plan, spec.get("render", {}).get("fps", 24), W, H))
         vf = ["-vf", f"ass={ass}"]
         v_codec = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p"]
     else:
