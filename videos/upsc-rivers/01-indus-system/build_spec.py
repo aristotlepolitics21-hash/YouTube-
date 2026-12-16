@@ -204,7 +204,7 @@ S("Save this map for your revision.",
 
 write(HERE, {
     "slug": "upsc-indus-river-system",
-    "title": "Indus River System in 90 Seconds: Tributaries & Dams | UPSC Geography #shorts",
+    "title": "Indus River System in 2 Minutes: Tributaries & Dams | UPSC Geography #shorts",
     "description": "The Indus river system for UPSC prelims and mains in one map: origin near Mansarovar, "
                    "Zanskar, Shyok, Gilgit and Kabul, the Jhelum, Chenab, Ravi, Beas and Sutlej, the Panjnad, "
                    "and the dams India built on them: Nimoo Bazgo, Uri, Kishanganga, Salal, Baglihar, Dul Hasti, "
