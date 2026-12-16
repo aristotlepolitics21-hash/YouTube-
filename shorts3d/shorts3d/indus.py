@@ -107,7 +107,7 @@ def _front_side(x, y, F):
         d = math.hypot(x - px, y - py)
         if d < best:
             best = d
-            sgn = 1.0 if (dx * (y - ay) - dy * (x - ax)) < 0 else -1.0
+            sgn = 1.0 if (dx * (y - ay) - dy * (x - ax)) > 0 else -1.0
     return best * sgn
 
 
@@ -220,7 +220,8 @@ def basin_map(frames, show=None, draw=None, focus=None, tint=None, dams=None, ri
     if places:
         for txt, (ll, size) in PLACES.items():
             x, y = proj(*ll)
-            _lab(txt, grey, (x, y, 1.25), size, root)
+            m = _smooth(-0.1, 1.4, _front_side(x, y, F))
+            _lab(txt, grey, (x, y, 0.35 + 0.95 * m), size * (0.75 + 0.25 * m), root)
     for rl in river_labels or []:
         x, y = proj(*rl["at"])
         col = tint.get(rl["name"], (0.55, 0.85, 1.0))
@@ -260,8 +261,9 @@ def basin_map(frames, show=None, draw=None, focus=None, tint=None, dams=None, ri
         sph("pin_head", (0, 0, 0.98), 0.1, mat("pin_" + d["name"], col, 0.35, emit=3.5), parent=g)
         side = d.get("side", 1)
         tx = side * (0.18 + 0.09 * len(d["name"]))
-        _lab(d["name"].upper(), white, (tx, 0.12, 1.2), 0.27, g)
-        _lab(fact, mat("fact_" + d["name"], col, 0.4, emit=2.4), (tx, -0.2, 1.2), 0.19, g)
+        lz = 1.2 + d.get("lift", 0.0)
+        _lab(d["name"].upper(), white, (tx, 0.12, lz), 0.27, g)
+        _lab(fact, mat("fact_" + d["name"], col, 0.4, emit=2.4), (tx, -0.2, lz), 0.19, g)
         fx.pop_in(g, key_frac(frames, d.get("pop", 0.0)), over=6)
     sl = bpy.data.lights.new("map_sun", "SUN")
     sl.energy, sl.color, sl.angle = 3.0, (1.0, 0.92, 0.8), R(3)

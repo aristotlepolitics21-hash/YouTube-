@@ -29,11 +29,12 @@ MAPWORLD = {"world": [0.02, 0.025, 0.04]}
 EAST, WEST = (0.3, 1.0, 0.45), (1.0, 0.6, 0.15)
 
 
-def look(cx, cy, d, push=0.08, lens=30, to=None):
+def look(cx, cy, d, push=0.08, lens=30, to=None, steep=0.78):
     """Camera looking down at (cx, cy) from distance d, slowly pushing in (or panning to `to`)."""
     tx, ty = to or (cx, cy)
+    d = d * 1.3 if d < 10 else d
     k = 1 - push
-    return cam((cx, cy - 0.78 * d, 0.95 * d), (tx, ty - 0.78 * d * k, 0.95 * d * k), (cx, cy, 0),
+    return cam((cx, cy - steep * d, 0.95 * d), (tx, ty - steep * d * k, 0.95 * d * k), (cx, cy, 0),
                target_to=(tx, ty, 0), lens=lens)
 
 
@@ -41,9 +42,13 @@ def MAP(**a):
     return P("basin_map", args=a)
 
 
+LIFT = {"Baglihar": 0.6, "Nathpa Jhakri": 0.55, "Kishanganga": 0.35}
+
+
 def dams(*names, t0=0.0, step=0.0, side=None):
     side = side or {}
-    return [{"name": n, "pop": t0 + step * i, "side": side.get(n, 1)} for i, n in enumerate(names)]
+    return [{"name": n, "pop": t0 + step * i, "side": side.get(n, 1), "lift": LIFT.get(n, 0.0)}
+            for i, n in enumerate(names)]
 
 
 def pops(t0, step, n, gain=0.35):
@@ -52,14 +57,14 @@ def pops(t0, step, n, gain=0.35):
 
 INDIA_DAMS = ("Nimoo Bazgo", "Kishanganga", "Uri", "Dul Hasti", "Baglihar", "Salal", "Ranjit Sagar", "Pong",
               "Nathpa Jhakri", "Bhakra")
-SIDES = {"Uri": -1, "Kishanganga": 1, "Salal": -1, "Baglihar": -1, "Dul Hasti": 1, "Ranjit Sagar": 1, "Pong": -1,
-         "Bhakra": -1, "Nathpa Jhakri": 1, "Nimoo Bazgo": 1}
+SIDES = {"Uri": -1, "Kishanganga": 1, "Salal": -1, "Baglihar": -1, "Dul Hasti": 1, "Ranjit Sagar": -1, "Pong": -1,
+         "Bhakra": -1, "Nathpa Jhakri": -1, "Nimoo Bazgo": -1}
 ALL_DAMS = dams(*INDIA_DAMS, side=SIDES)
 RL_ALL = [{"name": "Indus", "at": (79.6, 33.3)}, {"name": "Jhelum", "at": (73.0, 32.6)},
           {"name": "Chenab", "at": (73.3, 31.2)}, {"name": "Ravi", "at": (74.0, 31.95)},
           {"name": "Beas", "at": (76.4, 32.15)}, {"name": "Sutlej", "at": (74.0, 30.25)}]
-WIDE = look(0.6, 0.6, 15.5, push=0.06)
-WIDE_T = look(0.3, 0.9, 15.0, push=0.04)
+WIDE = look(0.9, 1.4, 13.0, push=0.06, steep=0.42)
+WIDE_T = look(0.6, 1.2, 12.5, push=0.04, steep=0.42)
 
 S = ShotList()
 S("The Indus river system, in about ninety seconds: six rivers, and the dams India has built on them.",
@@ -67,7 +72,7 @@ S("The Indus river system, in about ninety seconds: six rivers, and the dams Ind
         env_opts=MAPWORLD),
   label="UPSC · Indus River System", sfx=[{"type": "swell", "at": 0.0, "gain": 0.3}] + pops(0.25, 0.05, 10, 0.2))
 S("The Indus rises in Tibet, near Lake Mansarovar.",
-  stage("dark", look(6.0, 1.8, 6.0, to=(5.0, 2.8)),
+  stage("dark", look(6.6, 1.4, 6.0, to=(5.6, 2.4)),
         props=[MAP(show=["Indus"], draw={"Indus": [0.1, 1.6]}, flow=False, places=True,
                    pools=[{"at": (81.45, 30.65), "r": 0.25}],
                    river_labels=[{"name": "Indus", "at": (80.3, 32.6), "pop": 0.3}],
@@ -76,7 +81,7 @@ S("The Indus rises in Tibet, near Lake Mansarovar.",
         env_opts=MAPWORLD),
   label="Origin: Tibet, near Mansarovar")
 S("It flows northwest through Ladakh. The Zanskar joins from the left; the Shyok, Gilgit and Kabul from the right.",
-  stage("dark", look(3.0, 5.4, 6.5, to=(-0.4, 5.9)),
+  stage("dark", look(2.6, 5.6, 7.6, to=(-0.2, 6.0)),
         props=[MAP(show=["Indus", "Zanskar", "Shyok", "Gilgit", "Kabul"],
                    draw={"Zanskar": [0.12, 0.3], "Shyok": [0.4, 0.58], "Gilgit": [0.6, 0.75], "Kabul": [0.74, 0.9]},
                    river_labels=[{"name": "Zanskar", "text": "ZANSKAR (L)", "at": (76.6, 33.6), "pop": 0.15},
@@ -92,54 +97,54 @@ S("Then it turns south through Pakistan, and reaches the Arabian Sea near Karach
         env_opts=MAPWORLD),
   label="Length ≈ 2,880 km")
 S("In Ladakh, India's Nimoo Bazgo project sits on the Indus itself.",
-  stage("dark", look(2.8, 5.5, 4.2),
+  stage("dark", look(2.4, 5.3, 5.0),
         props=[MAP(focus=["Indus"], dams=dams("Nimoo Bazgo", t0=0.25))], env_opts=MAPWORLD),
   label="Nimoo Bazgo · Indus", sfx=pops(0.25, 0, 1))
 S("The Jhelum rises at Verinag spring, and flows through Srinagar into Wular Lake.",
   stage("dark", look(0.2, 5.0, 5.0),
         props=[MAP(focus=["Jhelum", "Kishanganga"], draw={"Jhelum": [0.05, 0.95]},
                    pools=[{"at": (74.6, 34.36), "r": 0.2}],
-                   river_labels=[{"name": "Jhelum", "at": (75.75, 33.55), "pop": 0.05}],
+                   river_labels=[{"name": "Jhelum", "at": (73.9, 33.55), "pop": 0.05}],
                    notes=[{"text": "VERINAG", "at": (1.3, 4.15, 0.6), "size": 0.24, "pop": 0.12},
-                          {"text": "SRINAGAR", "at": (1.05, 5.25, 0.6), "size": 0.24, "pop": 0.45},
+                          {"text": "SRINAGAR", "at": (0.8, 5.0, 0.6), "size": 0.24, "pop": 0.45},
                           {"text": "WULAR", "at": (-0.1, 6.15, 0.6), "size": 0.24, "pop": 0.7}])],
         env_opts=MAPWORLD),
   label="Jhelum: Verinag → Wular Lake")
 S("On it and its tributary, the Kishanganga, stand the Uri and Kishanganga projects.",
-  stage("dark", look(0.0, 5.4, 4.6),
+  stage("dark", look(0.3, 5.5, 5.4),
         props=[MAP(focus=["Jhelum", "Kishanganga"], pools=[{"at": (74.6, 34.36), "r": 0.2}],
                    dams=dams("Uri", "Kishanganga", t0=0.3, step=0.3, side=SIDES))], env_opts=MAPWORLD),
   label="Uri · Kishanganga", sfx=pops(0.3, 0.3, 2))
 S("The Chenab begins at Tandi in Himachal, where the Chandra and Bhaga meet. It is the Indus's largest tributary.",
-  stage("dark", look(1.8, 3.6, 5.2, to=(1.2, 3.4)),
+  stage("dark", look(2.1, 3.5, 5.6, to=(1.5, 3.5)),
         props=[MAP(focus=["Chenab", "Chandra", "Bhaga"],
                    draw={"Chandra": [0.02, 0.2], "Bhaga": [0.02, 0.2], "Chenab": [0.22, 0.85]},
-                   river_labels=[{"name": "Chandra", "at": (77.9, 32.0), "pop": 0.05},
+                   river_labels=[{"name": "Chandra", "at": (76.8, 32.2), "pop": 0.05},
                                  {"name": "Bhaga", "at": (77.6, 33.1), "pop": 0.08},
                                  {"name": "Chenab", "at": (75.9, 33.75), "pop": 0.4}],
-                   notes=[{"text": "TANDI", "at": (2.75, 2.6, 0.6), "size": 0.24, "pop": 0.2}])],
+                   notes=[{"text": "TANDI", "at": (2.55, 3.45, 0.9), "size": 0.24, "pop": 0.2}])],
         env_opts=MAPWORLD),
   label="Chandra + Bhaga = Chenab")
 S("Salal, Baglihar and Dul Hasti run on it, and four more are being built.",
-  stage("dark", look(0.9, 4.0, 4.6),
+  stage("dark", look(1.2, 4.1, 5.0),
         props=[MAP(focus=["Chenab", "Chandra", "Bhaga"],
                    dams=[d | {"pop": t} for d, t in zip(dams("Salal", "Baglihar", "Dul Hasti", side=SIDES),
                                                          (0.1, 0.3, 0.5))],
-                   notes=[{"text": "+4 BEING BUILT", "at": (1.6, 3.3, 1.5), "size": 0.3, "pop": 0.72,
+                   notes=[{"text": "+4 BEING BUILT", "at": (2.3, 4.9, 1.6), "size": 0.3, "pop": 0.72,
                            "color": (1.0, 0.6, 0.15)}])],
         env_opts=MAPWORLD),
   label="Salal · Baglihar · Dul Hasti", sfx=pops(0.1, 0.2, 3) + [{"type": "chime", "at": 0.72, "gain": 0.3}])
 S("The Ravi flows through the Chamba valley. The Ranjit Sagar dam stands where Punjab meets Jammu and Kashmir.",
   stage("dark", look(1.1, 2.4, 4.6),
         props=[MAP(focus=["Ravi"], draw={"Ravi": [0.02, 0.6]}, dams=dams("Ranjit Sagar", t0=0.6, side=SIDES),
-                   river_labels=[{"name": "Ravi", "at": (76.6, 32.75), "pop": 0.05}],
+                   river_labels=[{"name": "Ravi", "at": (76.75, 32.05), "pop": 0.05}],
                    notes=[{"text": "CHAMBA", "at": (1.6, 3.15, 0.6), "size": 0.22, "pop": 0.25}])],
         env_opts=MAPWORLD),
   label="Ravi · Ranjit Sagar (Thein) dam", sfx=pops(0.6, 0, 1))
 S("The Beas rises near Rohtang Pass, and flows only through India. The Pong dam holds it back.",
   stage("dark", look(1.7, 1.9, 4.6),
         props=[MAP(focus=["Beas"], draw={"Beas": [0.02, 0.6]}, dams=dams("Pong", t0=0.66, side=SIDES),
-                   river_labels=[{"name": "Beas", "at": (77.75, 32.25), "pop": 0.05}],
+                   river_labels=[{"name": "Beas", "at": (76.65, 31.5), "pop": 0.05}],
                    notes=[{"text": "ROHTANG", "at": (2.75, 3.0, 0.6), "size": 0.22, "pop": 0.12}])],
         env_opts=MAPWORLD),
   label="Beas · Pong dam", sfx=pops(0.66, 0, 1))
@@ -153,7 +158,7 @@ S("The Sutlej rises at Rakas Tal in Tibet, and enters India through Shipki La.",
         env_opts=MAPWORLD),
   label="Sutlej: Rakas Tal → Shipki La")
 S("It powers Nathpa Jhakri, and Bhakra, one of India's tallest dams, with Gobind Sagar lake behind it.",
-  stage("dark", look(2.6, 1.3, 4.8),
+  stage("dark", look(2.7, 1.5, 5.2),
         props=[MAP(focus=["Sutlej"], dams=dams("Nathpa Jhakri", "Bhakra", t0=0.15, step=0.35, side=SIDES))],
         env_opts=MAPWORLD),
   label="Nathpa Jhakri · Bhakra", sfx=pops(0.15, 0.35, 2))
@@ -179,21 +184,21 @@ S("Under the Indus Waters Treaty of 1960, India got the eastern rivers: Ravi, Be
   "the western ones: Indus, Jhelum and Chenab.",
   stage("dark", WIDE_T,
         props=[MAP(focus=list(TREATY_TINT), tint=TREATY_TINT, river_labels=RL_ALL,
-                   notes=[{"text": "EAST → INDIA", "at": (3.2, -1.2, 1.2), "size": 0.42, "pop": 0.15, "color": EAST},
-                          {"text": "WEST → PAKISTAN", "at": (-2.6, 2.4, 1.6), "size": 0.42, "pop": 0.55,
+                   notes=[{"text": "EAST → INDIA", "at": (2.4, -1.2, 1.2), "size": 0.42, "pop": 0.15, "color": EAST},
+                          {"text": "WEST → PAKISTAN", "at": (-1.2, 2.4, 1.6), "size": 0.42, "pop": 0.55,
                            "color": WEST}])],
         env_opts=MAPWORLD),
   label="Indus Waters Treaty · 1960", sfx=[{"type": "chime", "at": 0.15, "gain": 0.3},
                                             {"type": "chime", "at": 0.55, "gain": 0.3}])
 S("In April 2025, after the Pahalgam attack, India put the treaty in abeyance.",
-  stage("dark", look(0.3, 0.9, 13.5, push=0.05),
+  stage("dark", look(0.6, 1.2, 12.0, push=0.05, steep=0.42),
         props=[MAP(focus=list(TREATY_TINT), tint=TREATY_TINT,
                    notes=[{"text": "IN ABEYANCE", "at": (0.3, -0.2, 2.2), "size": 0.95, "pop": 0.35,
                            "color": (1.0, 0.2, 0.2), "tilt": 45}])],
         env_opts=MAPWORLD),
   label="Treaty in abeyance · April 2025", sfx=[{"type": "thud", "at": 0.35, "gain": 0.5}])
 S("Save this map for your revision.",
-  stage("dark", look(0.6, 0.6, 15.5, push=-0.08), props=[MAP(dams=ALL_DAMS, river_labels=RL_ALL)],
+  stage("dark", look(0.9, 1.4, 12.0, push=-0.08, steep=0.42), props=[MAP(dams=ALL_DAMS, river_labels=RL_ALL)],
         env_opts=MAPWORLD),
   label="Quick revision ✓")
 
