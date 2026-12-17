@@ -11,14 +11,15 @@ _last = [0.0]
 def _api(params):
     url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(params, format="json"))
     for a in range(5):
-        wait = 1.1 - (time.time() - _last[0])
+        wait = 2.0 - (time.time() - _last[0])
         if wait > 0:
             time.sleep(wait)
         _last[0] = time.time()
         try:
             return json.loads(http_get(url))
-        except Exception:
-            time.sleep(5 + 5 * a)
+        except Exception as e:
+            print("wiki api error", e, flush=True)
+            time.sleep(30 * (a + 1) if "429" in str(e) else 5 + 5 * a)
     return {}
 
 
@@ -38,6 +39,8 @@ def find_photos(query, n=1, minw=1600):
             return res[:n]
     data = _api({"action": "query", "generator": "search", "gsrsearch": f"filetype:bitmap {query}", "gsrnamespace": 6, "gsrlimit": 40,
                  "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1920})
+    if "query" not in data and "batchcomplete" not in data:
+        return []  # API failure or rate limit: do not cache
     pages = sorted((data.get("query", {}).get("pages", {}) or {}).values(), key=lambda p: p.get("index", 999))
     out = []
     for p in pages:
@@ -71,10 +74,18 @@ def wb(indicator, codes, y0=1960, y1=2025):
     key = os.path.join(ASSETS, "wb", f"{indicator}_{'_'.join(sorted(codes))}.json")
     os.makedirs(os.path.dirname(key), exist_ok=True)
     if not os.path.exists(key):
-        d = json.loads(http_get(f"https://api.worldbank.org/v2/country/{';'.join(codes)}/indicator/{indicator}?format=json&date={y0}:{y1}&per_page=5000"))
         r = {}
-        for x in (d[1] if len(d) > 1 and d[1] else []):
-            if x["value"] is not None:
-                r.setdefault(x["countryiso3code"], {})[str(x["date"])] = x["value"]
+        for c in codes:
+            for a in range(6):
+                try:
+                    d = json.loads(http_get(f"https://api.worldbank.org/v2/country/{c}/indicator/{indicator}?format=json&per_page=200"))
+                    break
+                except Exception:
+                    time.sleep(5 + 5 * a)
+            else:
+                raise RuntimeError(f"World Bank API failed for {c} {indicator}")
+            for x in (d[1] if len(d) > 1 and d[1] else []):
+                if x["value"] is not None:
+                    r.setdefault(x["countryiso3code"] or c, {})[str(x["date"])] = x["value"]
         json.dump(r, open(key, "w"))
-    return {c: {int(k): v for k, v in s.items()} for c, s in json.load(open(key)).items()}
+    return {c: {int(k): v for k, v in s.items() if y0 <= int(k) <= y1} for c, s in json.load(open(key)).items()}

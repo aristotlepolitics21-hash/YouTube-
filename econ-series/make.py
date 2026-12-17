@@ -33,7 +33,13 @@ def fname(m):
 
 def tts(epdir, m):
     import edge_tts, edge_tts.communicate as c
-    c._SSL_CTX = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
+    ctx = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
+    c._SSL_CTX = c.SSL_CTX = ctx
+    try:
+        import edge_tts.network as n
+        n.SSL_CTX = ctx
+    except ImportError:
+        pass
     d = os.path.join(epdir, "tts"); os.makedirs(d, exist_ok=True)
     sem = asyncio.Semaphore(6)
 
@@ -252,5 +258,3 @@ if __name__ == "__main__":
         print(thumb(epdir, m))
     if stage in ("package", "all"):
         print(package(epdir, m))
-    if stage == "all":
-        cleanup(epdir)

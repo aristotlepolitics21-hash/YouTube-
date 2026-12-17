@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from core import *
 
 ASSETS = os.path.join(HERE, "assets")
-UA = "EconGeoVideoBot/1.0"
+UA = "EconGeoVideoBot/1.0 (https://github.com/aristotlepolitics21-hash/YouTube-; educational documentary research) python-urllib"
 CA = "/root/.ccr/ca-bundle.crt"
 _CTX = ssl.create_default_context(cafile=CA)
 for k, v in {"GDAL_HTTP_MERGE_CONSECUTIVE_RANGES": "YES", "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif",
@@ -74,15 +74,23 @@ def s2_mosaic(lon0, lon1, lat0, lat1, w, h, max_cloud=5):
     try:
         c = pystac_client.Client.open("https://earth-search.aws.element84.com/v1")
         items = list(c.search(collections=["sentinel-2-c1-l2a"], bbox=[lon0, lat0, lon1, lat1], query={"eo:cloud_cover": {"lt": max_cloud}},
-                              max_items=60, sortby=[{"field": "properties.eo:cloud_cover", "direction": "asc"}]).items())
+                              max_items=300, sortby=[{"field": "properties.eo:cloud_cover", "direction": "asc"}]).items())
+        # best scene per MGRS tile first, then the rest as gap fillers
+        tile = lambda it: it.properties.get("grid:code") or it.id.split("_")[1]
+        seen, first, rest = set(), [], []
+        for it in items:
+            (rest if tile(it) in seen else first).append(it)
+            seen.add(tile(it))
+        items = first + rest
     except Exception:
         return None
     # prefer summer-ish, low-cloud scenes; one best scene per MGRS tile first
     out = np.zeros((3, h, w), np.float32)
     have = np.zeros((h, w), bool)
     tr = from_bounds(lon0, lat0, lon1, lat1, w, h)
-    for it in items:
-        if have.mean() > 0.998:
+    nfirst = len(first)
+    for k, it in enumerate(items):
+        if have.mean() > 0.998 or k >= nfirst + 6 or k >= 24:
             break
         a = it.assets.get("visual")
         if a is None:
@@ -93,20 +101,23 @@ def s2_mosaic(lon0, lon1, lat0, lat1, w, h, max_cloud=5):
                     arr = v.read().astype(np.float32)
         except Exception:
             continue
-        m = (arr.min(0) > 2) & ~have
+        m = (arr.max(0) > 0) & ~have
         if m.sum() < 0.002 * w * h:
             continue
         out[:, m] = arr[:, m]
         have |= m
-    if have.mean() < 0.6:
+    if have.mean() < 0.3:
         return None
     img = out.transpose(1, 2, 0)
     if not have.all():  # fill gaps (e.g. open sea) from Blue Marble
         fill = np.asarray(bm_crop(lon0, lon1, lat0, lat1, w, h), np.float32)
         img = np.where(have[..., None], img, fill)
-    # gentle tone curve: S2 visual is dark/flat
-    img = 255 * (np.clip(img / 255, 0, 1) ** 0.85)
-    im = Image.fromarray(np.clip(img * 1.12, 0, 255).astype(np.uint8))
+    # exposure: map the 99.5th percentile of brightness to ~228, then a gentle gamma
+    lum = img.mean(axis=2)
+    pct = float(np.percentile(lum[have], 99.5)) if have.any() else 200.0
+    img = np.clip(img * (228.0 / max(pct, 120.0)), 0, 255)
+    img = 255 * (np.clip(img / 255, 0, 1) ** 0.92)
+    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
     im.save(p, quality=93)
     return im
 
@@ -248,10 +259,10 @@ class Terrain3D:
             col_ = np.asarray(img.resize((gw, gh), Image.LANCZOS), np.float32)
         hs = hillshade(E, self.cell * 1000, (hkm / gh) * 1000, az=sun_az, alt=sun_alt, exag=exag)
         land = (E > 1)[..., None]
-        shade = (0.5 + 0.85 * hs)[..., None]
+        shade = np.clip(0.62 + 0.6 * hs, 0.45, 1.12)[..., None]
         col_ = np.where(land, col_ * shade, col_ * 0.95)
         self.E = (E * exag / 1000.0).astype(np.float32)
-        self.C = np.clip(col_ * 1.05, 0, 255).astype(np.float32)
+        self.C = np.clip(col_, 0, 255).astype(np.float32)
         self.sun_az = sun_az
 
     def xy(self, lon, lat):
