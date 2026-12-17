@@ -1,0 +1,12 @@
+assets/
+geo/
+*/tts/
+*/audio/
+*/clips/
+*/preview/
+*/timing.json
+*.wav
+*.mp4
+__pycache__/
+*.log
+*.txt
