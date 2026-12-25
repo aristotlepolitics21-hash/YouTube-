@@ -49,7 +49,8 @@ if __name__=='__main__':
     for n in n.split(','):
         s=conf(sc,cam,n); a,b=round(s['a']*30),round(s['b']*30); fr=[k for k in range(a,b) if (k-a)%s['step']==0]
         arg=sys.argv[5] if len(sys.argv)>5 else '0/1'
-        if '/' in arg: i,m=map(int,arg.split('/')); fr=fr[i::m]
+        if arg[0]=='@': fl,pt=arg[1:].split(':'); i,m=map(int,pt.split('/')); fr=json.load(open(fl)).get(n,[])[i::m]
+        elif '/' in arg: i,m=map(int,arg.split('/')); fr=fr[i::m]
         else: fr=[round(float(x)*30) for x in arg.split(',')] if arg!='mid' else [round((a+b)/2)]
         for k in fr:
             p=os.path.abspath(f'{out}/{k:05d}.jpg') if w<400 else os.path.abspath(f'{out}/{k:05d}.png')

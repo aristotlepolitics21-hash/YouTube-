@@ -9,7 +9,7 @@ FIX={'mile':'mile','4':'4'}
 words=json.load(open('work/words.json')); caps=[]; cur=[]
 def flush():
     global cur
-    if cur: caps.append([' '.join(w[0] for w in cur).strip(',.?').lower().replace(' i ',' I '),cur[0][1],cur[-1][2]]); cur=[]
+    if cur: caps.append([' '.join(w[0] for w in cur).strip(',.?').lower().replace(' i ',' I ').replace(' .','.'),cur[0][1],cur[-1][2]]); cur=[]
 for i,w in enumerate(words):
     if cur and (len(cur)>=3 or sum(len(x[0])+1 for x in cur)+len(w[0])>15 or w[1]-cur[-1][2]>.25 or cur[-1][0][-1] in ',.?'): flush()
     cur.append(w)

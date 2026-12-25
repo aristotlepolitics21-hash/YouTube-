@@ -8,11 +8,12 @@ _c={}
 def rd(p):
     if p not in _c:
         if len(_c)>4: _c.clear()
-        x=cv2.imread(p); _c[p]=hairfix.fix(x) if round(shots.S['s05']['a']*30)<=int(p[-9:-4])<round(shots.S['s05']['b']*30) else x
+        x=cv2.imread(p); q=int(p[-9:-4]); on=lambda n:round(shots.S[n]['a']*30)<=q<round(shots.S[n]['b']*30); _c[p]=hairfix.fix(x) if on('s05') else hairfix.lights(x) if on('s13') else x
     return _c[p]
 def base(k):
     t=k/30
     n=[n for n,s in shots.S.items() if round(s['a']*30)<=k<round(s['b']*30)][0]; s=shots.S[n]; a=round(s['a']*30); b=round(s['b']*30); st=s['step']
+    if os.path.exists(f'work/full/{k:05d}.png'): return rd(f'work/full/{k:05d}.png')
     i=a+(k-a)//st*st; j=i+st; A=rd(f'work/full/{i:05d}.png')
     if i==k: return A
     if j>=b: return A
@@ -27,7 +28,7 @@ def frame(k):
     im.alpha_composite(ov.overlay(k/30)); return im.convert('RGB').tobytes()
 if __name__=='__main__':
     out=sys.argv[1]; t0,t1=(float(x) for x in sys.argv[2:4]) if len(sys.argv)>3 else (0,121.0); a,b=round(t0*30),round(t1*30)
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-ss',str(t0),'-t',str((b-a)/30),'-i',SRC,'-map','0:v','-map','1:a','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-ss',str(t0),'-t',str((b-a)/30),'-i',SRC,'-map','0:v','-map','1:a','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',out],stdin=subprocess.PIPE)
     with Pool(4) as q:
         for x in q.imap(frame,range(a,b),chunksize=6): p.stdin.write(x)
     p.stdin.close(); sys.exit(p.wait())

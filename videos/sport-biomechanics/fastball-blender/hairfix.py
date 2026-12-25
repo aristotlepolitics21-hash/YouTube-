@@ -12,3 +12,13 @@ def fix(bgr):
     g=im.mean(2,keepdims=True); tgt=(g*.72+im*.10)*np.array([.93,.98,1.06],np.float32)
     return np.clip(im*(1-m)+tgt*m,0,255).astype(np.uint8)
 MAXY=350
+
+def lights(bgr):
+    """s13: paint the floodlight bank out of the sky, it sits behind the title"""
+    top=bgr[:250]; mn=top.min(2); m=cv2.dilate((mn>70).astype(np.uint8),np.ones((9,9),np.uint8))
+    n,lab,st,_=cv2.connectedComponentsWithStats(m); keep=np.zeros_like(m)
+    for i in range(1,n):
+        if st[i,1]+st[i,3]<235: keep[lab==i]=1
+    sky=np.median(np.where(keep[...,None]>0,np.nan,top.astype(np.float32)),axis=1) if not keep.any() else np.nanmedian(np.where(keep[...,None]>0,np.nan,top.astype(np.float32)),axis=1)
+    a=cv2.GaussianBlur(keep.astype(np.float32),(0,0),1.5)[...,None]; out=bgr.copy()
+    out[:250]=np.clip(top*(1-a)+sky[:,None]*a,0,255); return out
