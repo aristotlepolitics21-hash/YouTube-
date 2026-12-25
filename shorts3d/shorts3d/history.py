@@ -1,8 +1,8 @@
-"""History shots: a relief map built from real elevation data, a miniature battlefield and a revision card.
+"""History shots: a satellite relief map built from real elevation data, a battlefield and revision cards.
 
 visual.type:
   "map"     relief map of Central Asia and North India. Keys: places, route, realms, texts, camera.
-  "battle"  toy-soldier battlefield. Keys: babur, lodi, carts, guns, fire, sweep, texts, camera.
+  "battle"  battlefield with realistic figures (realism.py). Keys: babur, lodi, carts, guns, fire, sweep, texts, camera.
   "slabs"   stone slabs with dates and names popping in one by one (revision cards).
 Times are fractions of the shot. Map positions are [lon, lat]. On the battlefield Babur's army looks
 along +Y and Ibrahim Lodi's along -Y."""
@@ -20,19 +20,21 @@ import bpy
 import mathutils
 import numpy as np
 
-from . import fx, kit, looks, props
+from . import fx, kit, looks, props, realism
 
 V = mathutils.Vector
 M = mathutils.Matrix
 R = math.radians
 CACHE = Path("~/.cache/shorts3d").expanduser()
 TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/{x}/{y}.png"
+IMAGERY = ("https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1"
+           "&LAYERS=BlueMarble_NextGeneration&SRS=EPSG:4326&BBOX=62,12.5,90,42.8&WIDTH=4096&HEIGHT=4432&FORMAT=image/jpeg")
 RIVERS = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
           "ne_50m_rivers_lake_centerlines.geojson")
 
 GOLD = (1.0, 0.72, 0.22)
-TEAL = (0.02, 0.42, 0.5)
-RED = (0.62, 0.05, 0.04)
+TEAL = (0.010, 0.055, 0.095)
+RED = (0.20, 0.014, 0.011)
 
 
 # ------------------------------------------------------------------ common
@@ -44,10 +46,24 @@ def _begin(frames, ctx):
     return scene
 
 
-def _grade(scene):
-    """Plain sRGB output: AgX washes out the flat toy colours and the title text."""
-    scene.view_settings.view_transform = "Standard"
-    scene.view_settings.look = "None"
+def _grade(scene, exposure=0.35):
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Medium High Contrast"
+    scene.view_settings.exposure = exposure
+
+
+def _sky(scene, name, strength=1.0, turn=0):
+    w = bpy.data.worlds.new("sky")
+    scene.world = w
+    w.use_nodes = True
+    n, l = w.node_tree.nodes, w.node_tree.links
+    tc, mp, e = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeMapping"), n.new("ShaderNodeTexEnvironment")
+    mp.inputs["Rotation"].default_value = (0, 0, R(turn))
+    e.image = bpy.data.images.load(realism.hdri(name))
+    l.new(tc.outputs["Generated"], mp.inputs["Vector"])
+    l.new(mp.outputs[0], e.inputs["Vector"])
+    l.new(e.outputs[0], n["Background"].inputs["Color"])
+    n["Background"].inputs["Strength"].default_value = strength
 
 
 def _type(o, size):
@@ -89,27 +105,10 @@ def _label(cam, text, loc, size, color, frames, pop=None, glow=0.9):
     return o
 
 
-def _screen_texts(scene, cam, texts, frames):
-    """Titles fixed to the camera: at = [x, y] in half-frame units (-1..1), size relative to the frame width."""
-    bpy.context.view_layer.update()
-    d = 1.0
-    sx = d * 36 / cam.data.lens / 2 * scene.render.resolution_x / scene.render.resolution_y
-    sy = d * 36 / cam.data.lens / 2
-    for t in texts:
-        col = tuple(t.get("color", GOLD))
-        m = looks.principled("title", (0, 0, 0), 0.9, emit=col, emit_strength=0.85)
-        o = fx.text(t["text"], m, (t["at"][0] * sx, t["at"][1] * sy, -d), size=t["size"] * sx, depth=0.004, rotation=(0, 0, 0))
-        _type(o, t["size"] * sx)
-        o.parent = cam
-        o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
-        if t.get("pop") is not None:
-            fx.pop_in(o, kit.key_frac(frames, t["pop"]))
-
-
 # --------------------------------------------------------------------- map
 LON0, LON1, LAT0, LAT1 = 62.0, 90.0, 12.5, 42.8
 KX = math.cos(R(31.5))
-ZS = 0.95 / 6000.0
+ZS = 0.8 / 6000.0
 _DEM: dict = {}
 
 
@@ -145,7 +144,11 @@ def elevation(lon, lat):
     px = (lon + 180) / 360 * 64 * 256 - d["x0"] * 256
     py = (1 - np.log(np.tan(lat) + 1 / np.cos(lat)) / math.pi) / 2 * 64 * 256 - d["y0"] * 256
     h, w = d["z"].shape
-    return d["z"][np.clip(py.astype(int), 0, h - 1), np.clip(px.astype(int), 0, w - 1)]
+    px, py = np.clip(px - 0.5, 0, w - 2), np.clip(py - 0.5, 0, h - 2)
+    x, y = px.astype(int), py.astype(int)
+    fx_, fy = px - x, py - y
+    z = d["z"]
+    return (z[y, x] * (1 - fx_) + z[y, x + 1] * fx_) * (1 - fy) + (z[y + 1, x] * (1 - fx_) + z[y + 1, x + 1] * fx_) * fy
 
 
 def geo(lon, lat, lift=0.0):
@@ -168,7 +171,7 @@ REALMS = {
 
 
 def _terrain(frames, realms):
-    nx, ny = 520, 660
+    nx, ny = 760, 960
     lon, lat = np.meshgrid(np.linspace(LON0, LON1, nx), np.linspace(LAT0, LAT1, ny))
     e = elevation(lon, lat)
     sea = e <= 0
@@ -179,13 +182,11 @@ def _terrain(frames, realms):
     me = bpy.data.meshes.new("terrain")
     me.from_pydata(co.tolist(), [], faces.tolist())
     me.shade_smooth()
-    stops = [0, 150, 500, 1500, 3000, 4600, 5600]
-    cols = np.array([(0.20, 0.27, 0.10), (0.33, 0.33, 0.13), (0.42, 0.31, 0.15), (0.36, 0.23, 0.12), (0.30, 0.20, 0.13),
-                     (0.45, 0.38, 0.32), (0.92, 0.93, 0.96)])
-    rgb = np.stack([np.interp(e, stops, cols[:, k]) for k in range(3)], -1)
-    rgb[sea] = (0.02, 0.10, 0.17)
-    ca = me.color_attributes.new("base", "FLOAT_COLOR", "POINT")
-    ca.data.foreach_set("color", np.concatenate([rgb, np.ones((ny, nx, 1))], -1).reshape(-1).astype(np.float32))
+    uv = me.uv_layers.new(name="geo")
+    vi = np.empty(len(me.loops), int)
+    me.loops.foreach_get("vertex_index", vi)
+    flat = np.stack([(lon - LON0) / (LON1 - LON0), (lat - LAT0) / (LAT1 - LAT0)], -1).reshape(-1, 2)
+    uv.data.foreach_set("uv", flat[vi].reshape(-1).astype(np.float32))
     o = bpy.data.objects.new("terrain", me)
     bpy.context.scene.collection.objects.link(o)
     m = bpy.data.materials.new("terrain")
@@ -193,17 +194,20 @@ def _terrain(frames, realms):
     nt = m.node_tree
     p = nt.nodes["Principled BSDF"]
     p.inputs["Roughness"].default_value = 0.85
-    at = nt.nodes.new("ShaderNodeAttribute")
-    at.attribute_name = "base"
-    out = at.outputs["Color"]
-    blur = np.ones(9) / 9
+    at = nt.nodes.new("ShaderNodeTexImage")  # NASA Blue Marble, public domain
+    at.image = bpy.data.images.load(str(_fetch(IMAGERY, CACHE / "bluemarble.jpg")))
+    hs = nt.nodes.new("ShaderNodeHueSaturation")
+    hs.inputs["Saturation"].default_value, hs.inputs["Value"].default_value = 1.05, 1.5
+    nt.links.new(at.outputs["Color"], hs.inputs["Color"])
+    out = hs.outputs[0]
+    blur = np.ones(11) / 11
     for name, r in realms.items():
         mask = _inside(REALMS[name], lon, lat).astype(np.float32)
         for ax in (0, 1):
             mask = np.apply_along_axis(lambda v: np.convolve(v, blur, "same"), ax, mask)
         edge = np.clip(1 - np.abs(mask - 0.5) * 2.6, 0, 1)
         a = me.attributes.new("realm_" + name, "FLOAT", "POINT")
-        a.data.foreach_set("value", (mask * 0.5 + edge * 0.5).reshape(-1).astype(np.float32))
+        a.data.foreach_set("value", (mask * 0.30 + edge * 0.62).reshape(-1).astype(np.float32))
         an = nt.nodes.new("ShaderNodeAttribute")
         an.attribute_name = "realm_" + name
         mul = nt.nodes.new("ShaderNodeMath")
@@ -234,13 +238,13 @@ def _rivers():
         for line in ([g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]):
             pts = [geo(c[0], c[1], 0.012) for c in line if LON0 < c[0] < LON1 and LAT0 < c[1] < LAT1]
             if len(pts) > 2:
-                kit.curve_obj("river", pts, 0.02, m)
+                kit.curve_obj("river", pts, 0.012, m)
 
 
 def build_map(spec, frames, ctx):
     scene = _begin(frames, ctx)
-    fx.gradient_world(scene, horizon=(0.03, 0.07, 0.13), zenith=(0.3, 0.36, 0.5), strength=0.9)
-    _sun(scene, (0.75, -0.45, -0.55), 4.2, (1.0, 0.86, 0.68))
+    fx.gradient_world(scene, horizon=(0.10, 0.17, 0.27), zenith=(0.3, 0.38, 0.5), strength=0.8)
+    _sun(scene, (0.75, -0.45, -0.5), 4.6, (1.0, 0.9, 0.76), 1)
     _terrain(frames, spec.get("realms", {}))
     _rivers()
     cs = spec["camera"]
@@ -273,122 +277,30 @@ def build_map(spec, frames, ctx):
             fx.pop_in(root, kit.key_frac(frames, p["pop"]))
         dx, dy = p.get("off", (0, 0))
         _label(cam, p["name"], g + V((dx, dy, 0.7 * s + 0.62 * s)), s, col, frames, p.get("pop"))
-    _screen_texts(scene, cam, spec.get("texts", []), frames)
     _grade(scene)
     return scene
 
 
-# --------------------------------------------------------------- miniatures
-def _ell(bm, loc, scale, rot=(0, 0, 0), mi=0, seg=16):
-    mx = M.Translation(loc) @ mathutils.Euler([R(a) for a in rot]).to_matrix().to_4x4() @ M.Diagonal((*scale, 1))
-    vs = bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=max(6, seg // 2), radius=1, matrix=mx)["verts"]
-    _slot(vs, mi)
-
-
-def _limb(bm, a, b, r1, r2, mi=0, seg=10):
-    a, b = V(a), V(b)
-    d = b - a
-    mx = M.Translation((a + b) / 2) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4()
-    vs = bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r1, radius2=r2, depth=d.length, matrix=mx)["verts"]
-    _slot(vs, mi)
-
-
-def _cube(bm, loc, size, mi=0, rot=(0, 0, 0)):
-    mx = M.Translation(loc) @ mathutils.Euler([R(a) for a in rot]).to_matrix().to_4x4() @ M.Diagonal((*size, 1))
-    _slot(bmesh.ops.create_cube(bm, size=1, matrix=mx)["verts"], mi)
-
-
-def _slot(vs, mi):
-    for f in {f for v in vs for f in v.link_faces}:
-        f.material_index = mi
-        f.smooth = True
-
-
-def _mesh(name, build, mats):
-    bm = bmesh.new()
-    build(bm)
-    me = bpy.data.meshes.new(name)
-    bm.to_mesh(me)
-    bm.free()
-    for m in mats:
-        me.materials.append(m)
-    return me
-
-
-def _fused(name, build, material, voxel):
-    """Join overlapping primitives into one smooth clay-like skin."""
-    me = _mesh(name + "_raw", build, [material])
-    o = bpy.data.objects.new(name, me)
-    bpy.context.scene.collection.objects.link(o)
-    r = o.modifiers.new("remesh", "REMESH")
-    r.mode, r.voxel_size, r.use_smooth_shade = "VOXEL", voxel, True
-    s = o.modifiers.new("smooth", "SMOOTH")
-    s.factor, s.iterations = 0.5, 6
-    bpy.context.view_layer.update()
-    out = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-    bpy.data.objects.remove(o)
-    return out
-
-
+# ----------------------------------------------------------------- figures
 class Kit:
-    """Shared meshes for one side. Everything faces +Y and stands on z = 0; 1 unit is about a metre."""
+    """One side's figures, sharing meshes. Everything faces +Y, stands on z = 0 and is in metres."""
 
-    def __init__(self, coat, accent, turban):
-        self.m = [kit.mat("coat", coat, 0.7), kit.mat("skin", (0.42, 0.24, 0.14), 0.6), kit.mat("turban", turban, 0.7),
-                  kit.mat("steel", (0.65, 0.67, 0.7), 0.3, 0.9), kit.mat("wood", (0.22, 0.11, 0.05), 0.7),
-                  kit.mat("accent", accent, 0.6), kit.mat("leather", (0.09, 0.05, 0.03), 0.6)]
-        self.foot = _mesh("foot", self._foot, self.m)
-        self.gunner = _mesh("gunner", self._gunner, self.m)
-        self.rider = _mesh("rider", self._rider, self.m)
+    def __init__(self, bundle, side, coat, sash, turban, trappings, kulah):
+        self.lib = realism.library(bundle)
+        self.people = realism.people_materials(coat, sash, turban, kulah)
+        self.trappings = trappings
         self._c = {}
+        d = lambda n: self._dress(n, self.people)
+        if side == "mughal":
+            self.ranks, self.gunner, self.rider = [d("mughal_spear"), d("mughal_spear"), d("mughal_bow")], d("mughal_gun"), d("mughal_ride")
+        else:
+            self.ranks, self.rider = [d("afghan_spear"), d("afghan_spear"), d("afghan_mail")], d("afghan_ride")
 
-    def _man(self, bm, z=0.0, legs=True):
-        if legs:
-            for x in (-0.11, 0.11):
-                _limb(bm, (x, 0, z), (x, 0, z + 0.6), 0.07, 0.1, 6)
-                _ell(bm, (x, 0.07, z + 0.05), (0.08, 0.16, 0.06), mi=6, seg=8)
-        _limb(bm, (0, 0, z + 0.42), (0, 0, z + 0.95), 0.32, 0.19, 0, 14)
-        _ell(bm, (0, 0, z + 1.15), (0.25, 0.17, 0.32), mi=0)
-        _limb(bm, (0, 0, z + 0.9), (0, 0, z + 0.99), 0.215, 0.205, 5, 14)
-        _limb(bm, (0, 0, z + 1.4), (0, 0, z + 1.55), 0.07, 0.07, 1)
-        _ell(bm, (0, 0.01, z + 1.65), (0.125, 0.14, 0.16), mi=1)
-        _ell(bm, (0, 0.07, z + 1.56), (0.09, 0.09, 0.09), mi=6, seg=8)
-        _ell(bm, (0, -0.01, z + 1.76), (0.185, 0.19, 0.11), mi=2)
-        _ell(bm, (0, 0, z + 1.85), (0.1, 0.1, 0.1), mi=2, seg=8)
-
-    def _arm(self, bm, sh, el, ha):
-        _limb(bm, sh, el, 0.08, 0.065, 0)
-        _limb(bm, el, ha, 0.06, 0.045, 0)
-        _ell(bm, ha, (0.055, 0.055, 0.055), mi=1, seg=8)
-
-    def _foot(self, bm):
-        self._man(bm)
-        self._arm(bm, (0.26, 0, 1.32), (0.36, 0.12, 1.08), (0.33, 0.34, 1.12))
-        self._arm(bm, (-0.26, 0, 1.32), (-0.36, 0.1, 1.05), (-0.22, 0.3, 1.0))
-        _limb(bm, (0.33, 0.34, 0.05), (0.33, 0.34, 2.5), 0.02, 0.018, 4, 6)
-        _limb(bm, (0.33, 0.34, 2.5), (0.33, 0.34, 2.8), 0.05, 0.0, 3, 6)
-        _ell(bm, (-0.22, 0.38, 1.05), (0.3, 0.05, 0.3), mi=5)
-        _ell(bm, (-0.22, 0.43, 1.05), (0.08, 0.05, 0.08), mi=3, seg=8)
-
-    def _gunner(self, bm):
-        self._man(bm)
-        self._arm(bm, (0.26, 0, 1.32), (0.3, 0.2, 1.12), (0.14, 0.32, 1.36))
-        self._arm(bm, (-0.26, 0, 1.32), (-0.2, 0.32, 1.18), (0.08, 0.62, 1.38))
-        _limb(bm, (0.13, 0.05, 1.38), (0.1, 0.5, 1.42), 0.05, 0.035, 4, 6)
-        _limb(bm, (0.12, 0.3, 1.45), (0.06, 1.35, 1.48), 0.03, 0.026, 3, 8)
-
-    def _rider(self, bm):
-        z = 0.72
-        self._man(bm, z, legs=False)
-        for s in (-1, 1):
-            _limb(bm, (s * 0.16, 0.0, z + 0.55), (s * 0.36, 0.22, z + 0.35), 0.13, 0.09, 6)
-            _limb(bm, (s * 0.36, 0.22, z + 0.35), (s * 0.36, 0.08, z - 0.08), 0.085, 0.06, 6)
-        self._arm(bm, (-0.26, 0, z + 1.32), (-0.38, 0.3, z + 1.2), (-0.12, 0.72, z + 1.3))
-        self._arm(bm, (0.26, 0, z + 1.32), (0.42, 0.0, z + 1.2), (0.12, 0.16, z + 1.32))
-        pts = [(-0.12 , 0.72 - 0.2 * abs(k) ** 2, z + 1.3 + 0.55 * k) for k in (-1, -0.6, -0.2, 0.2, 0.6, 1)]
-        for a, b in zip(pts, pts[1:]):
-            _limb(bm, a, b, 0.022, 0.022, 4, 6)
-        _limb(bm, (0.0, 0.1, z + 1.32), (-0.12, 0.95, z + 1.31), 0.012, 0.01, 4, 5)
+    def _dress(self, name, mats):
+        me = self.lib[name].copy()
+        for i, m in enumerate(mats):
+            me.materials[i] = m
+        return me
 
     def put(self, mesh, at, turn=0, scale=1.0, parent=None):
         o = bpy.data.objects.new(mesh.name, mesh)
@@ -398,144 +310,103 @@ class Kit:
             o.parent = parent
         return o
 
-    def horse(self, coat=(0.16, 0.07, 0.03), phase=0):
-        key = ("horse", coat, phase)
-        if key not in self._c:
-            hide = kit.mat("hide", coat, 0.5)
+    def horse(self, coat):
+        if coat not in self._c:
+            self._c[coat] = self._dress("horse", realism.horse_materials(coat, self.trappings))
+        return self._c[coat]
 
-            def body(bm):
-                _ell(bm, (0, 0, 1.12), (0.27, 0.62, 0.3))
-                _ell(bm, (0, 0.45, 1.15), (0.25, 0.3, 0.32))
-                _ell(bm, (0, -0.48, 1.16), (0.27, 0.32, 0.32))
-                _limb(bm, (0, 0.55, 1.25), (0, 0.98, 1.72), 0.23, 0.13)
-                _ell(bm, (0, 1.02, 1.74), (0.12, 0.17, 0.15))
-                _limb(bm, (0, 1.02, 1.75), (0, 1.36, 1.48), 0.12, 0.075)
-                _ell(bm, (0, 1.36, 1.48), (0.08, 0.09, 0.085))
-                for s in (-1, 1):
-                    _limb(bm, (s * 0.07, 0.95, 1.83), (s * 0.08, 0.95, 2.0), 0.05, 0.015)
-                g = ((0.45, 0.75), (0.15, -0.25), (-0.2, -0.55), (0.5, 0.1)) if phase == 0 else \
-                    ((-0.1, -0.35), (0.35, 0.7), (0.35, 0.05), (-0.3, -0.65))
-                for (x, y0), (k, f) in zip(((0.15, 0.5), (-0.15, 0.5), (0.16, -0.55), (-0.16, -0.55)), g):
-                    kn = (x, y0 + k * 0.45, 0.62)
-                    _limb(bm, (x, y0, 1.05), kn, 0.15, 0.08)
-                    _limb(bm, kn, (x, y0 + f * 0.62, 0.12), 0.075, 0.05)
-                    _ell(bm, (x, y0 + f * 0.62, 0.09), (0.065, 0.085, 0.08))
+    def mounted(self, coat, at, turn=0, parent=None):
+        h = self.put(self.horse(coat), at, turn, 1.0, parent)
+        self.put(self.rider, tuple(self.lib["horse"]["seat"]), 0, 1.0, h)
+        return h
 
-            fused = _fused("horse", body, hide, 0.035)
-
-            def full(bm):
-                bm.from_mesh(fused)
-                for f in bm.faces:
-                    f.smooth = True
-                for k in range(7):  # mane and tail
-                    t = k / 6
-                    _ell(bm, (0, 0.58 + 0.36 * t, 1.5 + 0.42 * t), (0.035, 0.11, 0.13), mi=1, seg=8)
-                _limb(bm, (0, -0.76, 1.3), (0, -1.05, 1.05), 0.05, 0.08, 1)
-                _limb(bm, (0, -1.05, 1.05), (0, -1.15, 0.6), 0.08, 0.02, 1)
-                _ell(bm, (0, -0.02, 1.32), (0.3, 0.38, 0.16), mi=2)
-            self._c[key] = _mesh("horse", full, [hide, self.m[6], self.m[5]])
-        return self._c[key]
-
-    def elephant(self):
+    def elephant(self, at, turn=0, scale=1.0, parent=None):
         if "ele" not in self._c:
-            grey = kit.mat("elephant", (0.17, 0.155, 0.15), 0.75)
-
-            def body(bm):
-                _ell(bm, (0, -0.1, 2.0), (0.88, 1.35, 0.95))
-                _ell(bm, (0, 0.7, 2.15), (0.75, 0.7, 0.8))
-                _ell(bm, (0, 1.6, 2.55), (0.58, 0.6, 0.66))
-                _ell(bm, (0, 1.65, 2.95), (0.42, 0.42, 0.3))
-                tr = [(0, 2.05, 2.4), (0, 2.4, 1.95), (0, 2.52, 1.4), (0, 2.5, 0.9), (0, 2.68, 0.55), (0, 2.95, 0.55)]
-                rad = [0.3, 0.24, 0.19, 0.15, 0.12, 0.1]
-                for a, b, r1, r2 in zip(tr, tr[1:], rad, rad[1:]):
-                    _limb(bm, a, b, r1, r2)
-                    _ell(bm, b, (r2, r2, r2))
-                for x, y in ((0.5, 0.85), (-0.5, 0.7), (0.5, -0.95), (-0.5, -0.8)):
-                    _limb(bm, (x, y, 0.0), (x, y, 1.6), 0.29, 0.36)
-                for s in (-1, 1):
-                    _ell(bm, (s * 0.88, 1.32, 2.45), (0.5, 0.09, 0.68), (0, 0, s * -28))
-                _limb(bm, (0, -1.4, 2.2), (0, -1.6, 1.2), 0.07, 0.05)
-
-            fused = _fused("elephant", body, grey, 0.06)
-            steel, wood, acc = self.m[3], self.m[4], self.m[5]
-
-            def full(bm):
-                bm.from_mesh(fused)
-                for f in bm.faces:
-                    f.smooth = True
-                for s in (-1, 1):
-                    _limb(bm, (s * 0.3, 2.05, 2.15), (s * 0.38, 2.6, 1.85), 0.09, 0.07, 1)
-                    _limb(bm, (s * 0.38, 2.6, 1.85), (s * 0.34, 3.05, 2.0), 0.07, 0.015, 1)
-                    _ell(bm, (s * 0.46, 2.0, 2.65), (0.05, 0.06, 0.06), mi=4, seg=8)
-                _ell(bm, (0, -0.1, 2.08), (0.93, 0.95, 0.95), mi=3, seg=24)          # caparison
-                _ell(bm, (0, 1.95, 2.95), (0.3, 0.2, 0.26), mi=3)
-                _cube(bm, (0, -0.1, 3.12), (1.15, 1.2, 0.16), 2)
-                for x in (-0.55, 0.55):
-                    _cube(bm, (x, -0.1, 3.4), (0.07, 1.2, 0.45), 2)
-                for y in (-0.68, 0.48):
-                    _cube(bm, (0, y, 3.4), (1.15, 0.07, 0.45), 2)
-            self._c["ele"] = _mesh("elephant", full, [grey, kit.mat("tusk", (0.85, 0.78, 0.62), 0.35), wood, acc,
-                                                      kit.mat("eye", (0.01, 0.01, 0.01), 0.1)])
-        return self._c["ele"]
+            self._c["ele"] = self._dress("elephant", realism.elephant_materials(self.trappings))
+        e = self.put(self._c["ele"], at, turn, scale, parent)
+        x, y, z = self.lib["elephant"]["deck"]
+        for dx, dy, me in ((-0.24, 0.28, self.ranks[-1]), (0.24, -0.25, self.ranks[0])):
+            self.put(me, (x + dx, y + dy, z), 0, 0.92, e)
+        return e
 
     def cannon(self):
+        L, C = realism.limb, realism.cube
+
         def full(bm):
-            _limb(bm, (0, -0.8, 0.82), (0, 1.35, 1.05), 0.24, 0.16, 0, 24)
-            _limb(bm, (0, 1.25, 1.04), (0, 1.42, 1.058), 0.21, 0.21, 0, 24)
-            _limb(bm, (0, 1.36, 1.05), (0, 1.43, 1.06), 0.115, 0.115, 2, 20)
-            for t in (0.12, 0.45, 0.75):
-                y = -0.8 + 2.15 * t
-                z = 0.82 + 0.23 * t
-                _limb(bm, (0, y - 0.05, z), (0, y + 0.05, z + 0.01), 0.27 - 0.07 * t, 0.27 - 0.07 * t, 0, 24)
-            _ell(bm, (0, -0.86, 0.81), (0.2, 0.14, 0.2), mi=0)
+            prof = [(-0.86, 0.2), (-0.8, 0.27), (-0.72, 0.27), (-0.7, 0.24), (-0.2, 0.225), (-0.18, 0.25), (-0.1, 0.25), (-0.08, 0.21),
+                    (0.5, 0.19), (0.52, 0.215), (0.6, 0.215), (0.62, 0.18), (1.2, 0.16), (1.26, 0.2), (1.4, 0.215), (1.42, 0.2)]
+            for (y0, r0), (y1, r1) in zip(prof, prof[1:]):
+                L(bm, (0, y0, 0.82 + 0.107 * (y0 + 0.8)), (0, y1, 0.82 + 0.107 * (y1 + 0.8)), r0, r1, 0, 32)
+            L(bm, (0, 1.36, 1.051), (0, 1.426, 1.058), 0.11, 0.11, 2, 24)
+            realism.ell(bm, (0, -0.95, 0.8), (0.085, 0.09, 0.085), mi=0)
             for s in (-1, 1):
-                _cube(bm, (s * 0.3, -0.45, 0.6), (0.12, 1.9, 0.28), 1, (12, 0, 0))
-                _wheel(bm, (s * 0.52, 0.1, 0.55), 0.55, 1, 2)
-            _limb(bm, (-0.6, 0.1, 0.55), (0.6, 0.1, 0.55), 0.06, 0.06, 2)
-        return _mesh("cannon", full, [kit.mat("bronze", (0.5, 0.27, 0.09), 0.32, 0.95), self.m[4], self.m[6]])
+                C(bm, (s * 0.31, -0.55, 0.56), (0.12, 2.1, 0.26), 1, (13, 0, 0))
+                _wheel(bm, (s * 0.56, 0.1, 0.6), 0.6, 1, 2)
+                for y in (-0.9, -0.2, 0.3):
+                    C(bm, (s * 0.31, y, 0.56 + 0.23 * (y + 0.55)), (0.135, 0.06, 0.28), 2, (13, 0, 0))
+            for y in (-1.3, -0.6, 0.2):
+                C(bm, (0, y, 0.5 + 0.23 * (y + 0.55)), (0.55, 0.12, 0.1), 1)
+            L(bm, (-0.66, 0.1, 0.6), (0.66, 0.1, 0.6), 0.055, 0.055, 2)
+        return realism.mesh_from("cannon", full, [
+            realism.noisy("bronze", (0.13, 0.075, 0.03), (0.34, 0.2, 0.08), 7, 0.36, 1.0, 0.12), _planks(0.8),
+            realism.noisy("iron", (0.03, 0.028, 0.026), (0.1, 0.085, 0.075), 16, 0.55, 0.8, 0.2)])
 
     def cart(self):
+        L, C = realism.limb, realism.cube
+        rng = random.Random(9)
+
         def full(bm):
-            _cube(bm, (0, 0, 0.8), (1.9, 1.1, 0.12), 0)
-            for k in range(6):  # tall front boards act as a shield
-                _cube(bm, (-0.8 + 0.32 * k, 0.55, 1.3), (0.29, 0.09, 1.05 + 0.08 * (k % 2)), 0)
-            _cube(bm, (0, 0.61, 1.1), (1.9, 0.05, 0.1), 1)
-            _cube(bm, (0, 0.61, 1.55), (1.9, 0.05, 0.1), 1)
+            for k in range(5):
+                C(bm, (0, -0.44 + 0.22 * k, 0.86), (2.0, 0.21, 0.06), 0)
+            for y in (-0.45, 0.45):
+                C(bm, (0, y, 0.77), (2.0, 0.1, 0.12), 0)
+            for k in range(9):  # tall front boards act as a shield
+                h = 1.15 + rng.uniform(-0.09, 0.09)
+                C(bm, (-0.9 + 0.225 * k, 0.57 + rng.uniform(-0.01, 0.01), 0.72 + h / 2), (0.21, 0.055, h), 0, (0, rng.uniform(-1.5, 1.5), 0))
+            for z in (1.05, 1.6):
+                C(bm, (0, 0.62, z), (2.0, 0.05, 0.09), 1)
             for s in (-1, 1):
-                _wheel(bm, (s * 1.03, 0, 0.6), 0.6, 0, 1)
-            _limb(bm, (0, -0.5, 0.75), (0, -1.7, 0.2), 0.06, 0.05, 0)
-        return _mesh("cart", full, [kit.mat("cartwood", (0.33, 0.17, 0.07), 0.75), self.m[6]])
+                _wheel(bm, (s * 1.12, 0, 0.66), 0.66, 0, 1)
+                L(bm, (s * 0.35, -0.5, 0.8), (s * 0.12, -2.3, 0.12), 0.05, 0.04, 0)
+            L(bm, (-1.2, 0, 0.66), (1.2, 0, 0.66), 0.05, 0.05, 1)
+        return realism.mesh_from("cart", full, [_planks(0.9), realism.noisy("cartiron", (0.03, 0.028, 0.026), (0.1, 0.085, 0.075), 16, 0.55, 0.8, 0.2)])
+
+
+def _planks(scale):
+    return realism.noisy("planks", (0.085, 0.045, 0.02), (0.24, 0.15, 0.08), 2.2 * scale, 0.75, bump=0.5, detail=9, stretch=(14, 14, 1.6))
 
 
 def _wheel(bm, c, r, wood, iron):
-    n = 20
-    for k in range(n):
-        a, b = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
-        _limb(bm, (c[0], c[1] + r * math.cos(a), c[2] + r * math.sin(a)), (c[0], c[1] + r * math.cos(b), c[2] + r * math.sin(b)),
-              0.055, 0.055, wood, 8)
-    for k in range(8):
-        a = 2 * math.pi * k / 8
-        _limb(bm, c, (c[0], c[1] + r * math.cos(a), c[2] + r * math.sin(a)), 0.035, 0.03, wood, 6)
-    _limb(bm, (c[0] - 0.1, c[1], c[2]), (c[0] + 0.1, c[1], c[2]), 0.11, 0.11, iron, 12)
+    c = V(c)
+    pt = lambda a, q: c + V((0, q * math.cos(a), q * math.sin(a)))
+    n = 48
+    for q, w, mi in ((r - 0.06, 0.055, wood), (r - 0.005, 0.03, iron)):
+        realism.tube(bm, [pt(2 * math.pi * k / n, q) for k in range(n)], w, mi, 8, True, 1.0 if mi == wood else 0.5)
+    for k in range(10):
+        a = 2 * math.pi * k / 10
+        realism.limb(bm, c, pt(a, r - 0.07), 0.036, 0.026, wood, 8)
+    realism.limb(bm, c - V((0.13, 0, 0)), c + V((0.13, 0, 0)), 0.1, 0.1, wood, 20)
+    for s in (-1, 1):
+        realism.limb(bm, c + V((s * 0.09, 0, 0)), c + V((s * 0.13, 0, 0)), 0.108, 0.108, iron, 20)
 
 
 def _flag(at, height, color, parent=None, turn=0):
     root = kit.empty("flag")
     root.location, root.rotation_euler = at, (0, 0, R(turn))
     kit.cyl("pole", (0, 0, height / 2), 0.035, height, kit.mat("pole", (0.25, 0.13, 0.06), 0.6), parent=root, verts=8)
-    n = 12
+    n = 28
     vs, fs = [], []
     for i in range(n + 1):
         t = i / n
         h = 1.15 * (1 - t)
-        y = math.sin(t * 7) * 0.12 * t
+        y = math.sin(t * 7 + at[0]) * 0.2 * t
         vs += [(t * 1.9, y, height - 0.05 - 0.55 + h / 2), (t * 1.9, y, height - 0.05 - 0.55 - h / 2)]
     for i in range(n):
         fs.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
     me = bpy.data.meshes.new("cloth")
     me.from_pydata(vs, [], fs)
     me.shade_smooth()
-    me.materials.append(kit.mat("cloth", color, 0.7, emit=0.15))
+    me.materials.append(realism.pbr("cloth", "denim_fabric", 1.2, color, 0.95))
     o = bpy.data.objects.new("cloth", me)
     bpy.context.scene.collection.objects.link(o)
     o.parent = root
@@ -544,28 +415,71 @@ def _flag(at, height, color, parent=None, turn=0):
     return root
 
 
-def _smoke_mat(color=(0.75, 0.7, 0.64), density=0.5):
+def _smoke_mat(color=(0.7, 0.68, 0.65), density=0.42):
+    """Ragged, noise-shaped smoke for the camera-facing cards made by _puff."""
     m = bpy.data.materials.new("smoke")
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.clear()
-    lw = nt.nodes.new("ShaderNodeLayerWeight")
-    lw.inputs["Blend"].default_value = 0.35
-    mr = nt.nodes.new("ShaderNodeMapRange")
-    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.0, 0.6
-    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = density, 0.0
-    d = nt.nodes.new("ShaderNodeBsdfDiffuse")
-    d.inputs["Color"].default_value = (*color, 1)
-    t = nt.nodes.new("ShaderNodeBsdfTransparent")
-    mx = nt.nodes.new("ShaderNodeMixShader")
-    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    n, l = nt.nodes, nt.links
+
+    def math_(op, a, b):
+        x = n.new("ShaderNodeMath")
+        x.operation = op
+        for k, v in enumerate((a, b)):
+            if isinstance(v, (int, float)):
+                x.inputs[k].default_value = v
+            else:
+                l.new(v, x.inputs[k])
+        return x.outputs[0]
+    tc, oi, ns, ln = (n.new("ShaderNode" + k) for k in ("TexCoord", "ObjectInfo", "TexNoise", "VectorMath"))
+    ns.noise_dimensions = "4D"
+    ns.inputs["Scale"].default_value, ns.inputs["Detail"].default_value, ns.inputs["Roughness"].default_value = 1.5, 7, 0.62
+    l.new(tc.outputs["Object"], ns.inputs["Vector"])
+    l.new(math_("MULTIPLY", oi.outputs["Random"], 50.0), ns.inputs["W"])
+    ln.operation = "LENGTH"
+    l.new(tc.outputs["Object"], ln.inputs[0])
+    body = math_("SUBTRACT", math_("ADD", 0.72, math_("MULTIPLY", math_("SUBTRACT", ns.outputs[0], 0.5), 2.2)), ln.outputs["Value"])
+    mr = n.new("ShaderNodeMapRange")
     mr.interpolation_type = "SMOOTHERSTEP"
-    nt.links.new(lw.outputs["Facing"], mr.inputs["Value"])
-    nt.links.new(mr.outputs[0], mx.inputs[0])
-    nt.links.new(t.outputs[0], mx.inputs[1])
-    nt.links.new(d.outputs[0], mx.inputs[2])
-    nt.links.new(mx.outputs[0], out.inputs[0])
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.0, 0.75
+    mr.inputs["To Max"].default_value = density
+    l.new(body, mr.inputs["Value"])
+    fade = n.new("ShaderNodeMapRange")  # nothing may reach the edge of the card
+    fade.inputs["From Min"].default_value, fade.inputs["From Max"].default_value = 0.99, 0.75
+    l.new(ln.outputs["Value"], fade.inputs["Value"])
+    bp, d, tl, ad, t, mx, out = (n.new("ShaderNode" + k) for k in ("Bump", "BsdfDiffuse", "BsdfTranslucent", "MixShader", "BsdfTransparent", "MixShader", "OutputMaterial"))
+    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.7, 0.5
+    l.new(body, bp.inputs["Height"])
+    for q in (d, tl):
+        q.inputs["Color"].default_value = (*color, 1)
+        l.new(bp.outputs[0], q.inputs["Normal"])
+    l.new(d.outputs[0], ad.inputs[1])
+    l.new(tl.outputs[0], ad.inputs[2])
+    l.new(math_("MULTIPLY", mr.outputs[0], fade.outputs[0]), mx.inputs[0])
+    l.new(t.outputs[0], mx.inputs[1])
+    l.new(ad.outputs[0], mx.inputs[2])
+    l.new(mx.outputs[0], out.inputs[0])
     return m
+
+
+def _puff(name, at, m, scale=(1, 1, 1)):
+    """A smoke card that always faces the camera."""
+    me = bpy.data.meshes.get("puff_card")
+    if not me:
+        me = bpy.data.meshes.new("puff_card")
+        me.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)])
+    o = bpy.data.objects.new(name, me)
+    if not me.materials:
+        me.materials.append(None)
+    o.material_slots[0].link = "OBJECT"
+    o.material_slots[0].material = m
+    o.location, o.scale = at, scale
+    o.visible_shadow = False
+    bpy.context.scene.collection.objects.link(o)
+    c = o.constraints.new("COPY_ROTATION")
+    c.target = bpy.context.scene.camera
+    return o
 
 
 def _shot_fired(at, frames, t, smoke, flash, seed):
@@ -584,36 +498,59 @@ def _shot_fired(at, frames, t, smoke, flash, seed):
         l.energy = e
         l.keyframe_insert("energy", frame=max(1, f))
     for k in range(16):
-        o = kit.sph("puff", at, 1.0, smoke)
+        o = _puff("puff", at, smoke)
         d = V((rng.uniform(-1.1, 1.1), rng.uniform(0.5, 4.2), rng.uniform(-0.3, 1.1)))
-        r = rng.uniform(0.35, 0.8)
+        r = rng.uniform(0.6, 1.3)
         props.key(o, 1, scale=(0, 0, 0), location=at)
         props.key(o, max(1, f0 - 1), scale=(0, 0, 0), location=at)
         props.key(o, f0 + 5, scale=(r * 0.7,) * 3, location=V(at) + d * 0.6)
         props.key(o, f0 + 40, scale=(r * 1.5,) * 3, location=V(at) + d * 1.3 + V((0, 0, 0.7)))
 
 
-def _ground():
-    m = bpy.data.materials.new("plain")
-    m.use_nodes = True
+def _ground(grass_at=(0, 0), n=420, seed=2):
+    """Dry April farmland with haze toward the horizon and scattered tufts near the camera."""
+    m = realism.pbr("plain", "dry_mud_field_001", 0.22, (0.27, 0.175, 0.085), 0.85, 0.1, res="2k")
     nt = m.node_tree
-    p = nt.nodes["Principled BSDF"]
-    p.inputs["Roughness"].default_value = 0.95
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    n = nt.nodes.new("ShaderNodeTexNoise")
-    n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = 0.35, 8
-    nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.35, 0.68
-    ramp.color_ramp.elements[0].color = (0.27, 0.19, 0.08, 1)
-    ramp.color_ramp.elements[1].color = (0.47, 0.33, 0.17, 1)
-    nt.links.new(n.outputs["Fac"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], p.inputs["Base Color"])
-    b = nt.nodes.new("ShaderNodeBump")
-    b.inputs["Strength"].default_value = 0.35
-    nt.links.new(n.outputs["Fac"], b.inputs["Height"])
-    nt.links.new(b.outputs[0], p.inputs["Normal"])
-    props.floor(m, size=600)
+    nd, l = nt.nodes, nt.links
+    out = nd["Material Output"]
+    cd = nd.new("ShaderNodeCameraData")
+    mr = nd.new("ShaderNodeMapRange")
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 45, 420
+    mr.inputs["To Max"].default_value = 0.92
+    l.new(cd.outputs["View Distance"], mr.inputs["Value"])
+    em = nd.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (0.60, 0.55, 0.47, 1)
+    mx = nd.new("ShaderNodeMixShader")
+    l.new(mr.outputs[0], mx.inputs[0])
+    l.new(nd["Principled BSDF"].outputs[0], mx.inputs[1])
+    l.new(em.outputs[0], mx.inputs[2])
+    l.new(mx.outputs[0], out.inputs["Surface"])
+    props.floor(m, size=3000)
+    if not n:
+        return
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=realism.model("grass_medium_01"))
+    new = [o for o in bpy.data.objects if o not in before]
+    tufts = [o.data for o in new if o.type == "MESH"]
+    for o in new:
+        bpy.data.objects.remove(o)
+    for mt in {mt for t in tufts for mt in t.materials if mt}:  # straw rather than lawn
+        p = mt.node_tree.nodes.get("Principled BSDF")
+        lk = p.inputs["Base Color"].links
+        if lk:
+            hs = mt.node_tree.nodes.new("ShaderNodeHueSaturation")
+            hs.inputs["Hue"].default_value, hs.inputs["Saturation"].default_value, hs.inputs["Value"].default_value = 0.44, 0.75, 1.9
+            src = lk[0].from_socket
+            mt.node_tree.links.new(src, hs.inputs["Color"])
+            mt.node_tree.links.new(hs.outputs[0], p.inputs["Base Color"])
+    rng = random.Random(seed)
+    for _ in range(n):
+        a, d = rng.uniform(0, 2 * math.pi), 24 * rng.random() ** 0.7
+        o = bpy.data.objects.new("tuft", rng.choice(tufts))
+        o.location = (grass_at[0] + d * math.cos(a), grass_at[1] + d * math.sin(a), 0)
+        o.rotation_euler, o.scale = (0, 0, rng.uniform(0, 6)), (rng.uniform(0.5, 1.1),) * 3
+        bpy.context.scene.collection.objects.link(o)
 
 
 def _along(path, t):
@@ -636,42 +573,43 @@ def _smooth(path, n=4):
     return path
 
 
-COATS = ((0.16, 0.07, 0.03), (0.05, 0.035, 0.03), (0.45, 0.4, 0.35))
+COATS = ((0.10, 0.04, 0.018), (0.022, 0.016, 0.013), (0.30, 0.27, 0.24), (0.16, 0.08, 0.035))
 
 
 def build_battle(spec, frames, ctx):
     scene = _begin(frames, ctx)
-    fx.gradient_world(scene, **{"horizon": (1.0, 0.62, 0.34), "zenith": (0.16, 0.3, 0.55), "strength": 0.75, **spec.get("sky", {})})
-    _sun(scene, spec.get("sun", (0.7, 0.35, -0.42)), spec.get("sun_energy", 4.0), (1.0, 0.8, 0.58), 2)
-    _ground()
-    A = Kit(TEAL, GOLD, (0.85, 0.82, 0.74))
-    B = Kit(RED, (0.75, 0.45, 0.06), (0.16, 0.05, 0.04))
+    _sky(scene, spec.get("sky", "farm_field_puresky"), spec.get("sky_strength", 0.9), spec.get("sky_turn", 0))
+    _sun(scene, spec.get("sun", (0.7, 0.35, -0.42)), spec.get("sun_energy", 3.6), (1.0, 0.82, 0.62), 1)
+    cam = _camera(scene, spec["camera"], frames)  # before the smoke cards, which turn toward it
+    scene.cycles.transparent_max_bounces = 40
+    c0 = spec["camera"]["from"]
+    _ground((c0[0], c0[1] + 9), spec.get("grass", 420))
+    A = Kit(ctx["bundle"], "mughal", TEAL, (0.42, 0.13, 0.02), (0.62, 0.57, 0.47), (0.02, 0.09, 0.13), (0.25, 0.02, 0.015))
+    B = Kit(ctx["bundle"], "afghan", RED, (0.36, 0.2, 0.03), (0.42, 0.33, 0.2), (0.30, 0.02, 0.018), (0.05, 0.05, 0.03))
     rng = random.Random(spec.get("seed", 4))
     jit = lambda s=0.18: rng.uniform(-s, s)
     smoke = _smoke_mat()
     flash = kit.mat("flash", (1, 0.65, 0.25), 1, emit=30)
 
     def cavalry(K, root, x, y, turn=0):
-        h = K.put(K.horse(rng.choice(COATS), rng.randint(0, 1)), (x, y, 0), turn, 1.0, root)
-        K.put(K.rider, (0, -0.02, 0), 0, 1.0, h)
-        return h
+        return K.mounted(rng.choice(COATS), (x, y, 0), turn, root)
 
     carts = spec.get("carts")
     if carts:  # wagons lashed together across the front, guns in the gaps
         n, gap, y = carts.get("n", 6), carts.get("gap", 4.6), carts.get("y", 0)
         cm, gm = A.cart(), A.cannon()
-        chain = kit.mat("chain", (0.12, 0.1, 0.09), 0.4, 0.6)
+        chain = realism.noisy("hide_rope", (0.12, 0.075, 0.04), (0.22, 0.15, 0.09), 30, 0.85)
         fire = carts.get("fire", [])
         for i in range(n):
             x = (i - (n - 1) / 2) * gap
             A.put(cm, (x, y, 0), jit(3))
             if i < n - 1:
                 pts = [(x + 1.0 + (gap - 2.0) * k / 10, y + 0.55, 1.15 - 0.45 * math.sin(math.pi * k / 10)) for k in range(11)]
-                kit.curve_obj("rope", pts, 0.055, chain)
+                kit.curve_obj("rope", pts, 0.035, chain)
                 gx = x + gap / 2
                 A.put(gm, (gx, y - 0.9, 0), 0, 0.95)
                 for dx, dy in ((-0.95, -1.9), (0.95, -2.1)):
-                    A.put(A.foot if carts.get("spears") else A.gunner, (gx + dx, y + dy, 0), jit(8))
+                    A.put(A.gunner, (gx + dx, y + dy, 0), jit(8))
                 if i < len(fire) and fire[i] is not None:
                     _shot_fired((gx, y + 0.75, 1.05), frames, fire[i], smoke, flash, i)
             for dx in (-0.55, 0.45):
@@ -688,11 +626,9 @@ def build_battle(spec, frames, ctx):
                     if blk["kind"] == "horse":
                         cavalry(K, root, p[0], p[1], turn + jit(5))
                     elif blk["kind"] == "elephant":
-                        e = K.put(K.elephant(), p, turn + jit(7), blk.get("scale", 1.0), root)
-                        for dx, dy in ((-0.25, 0.1), (0.28, -0.3)):
-                            K.put(K.foot, (dx, dy, 2.75), 0, 0.85, e)
+                        K.elephant(p, turn + jit(7), blk.get("scale", 1.0), root)
                     else:
-                        K.put(K.foot, p, turn + jit(6), 1.0, root)
+                        K.put(rng.choice(K.ranks), p, turn + jit(9), rng.uniform(0.95, 1.05), root)
             for k in range(blk.get("flags", 0)):
                 _flag(((k + 0.5) / blk["flags"] * nx * sp - nx * sp / 2, 0.4, 0), blk.get("flag_h", 4.2), GOLD if K is A else RED, root,
                       jit(15))
@@ -729,15 +665,13 @@ def build_battle(spec, frames, ctx):
     for d in spec.get("dust", []):
         for k in range(d.get("n", 10)):
             r = rng.uniform(0.8, 2.0) * d.get("size", 1)
-            o = kit.sph("dust", (d["at"][0] + rng.uniform(-1, 1) * d["spread"][0], d["at"][1] + rng.uniform(-1, 1) * d["spread"][1],
-                                 r * 0.25), r, dust_mat(), scale=(1.5, 1, 0.7))
+            o = _puff("dust", (d["at"][0] + rng.uniform(-1, 1) * d["spread"][0], d["at"][1] + rng.uniform(-1, 1) * d["spread"][1],
+                                 r * 0.25), dust_mat(), scale=(2.2 * r, 1.1 * r, 1))
             x, y, z = o.location
             props.key(o, 1, location=(x, y, z))
             props.key(o, frames, location=(x + rng.uniform(0.3, 1.6), y, z + 0.3))
-    cam = _camera(scene, spec["camera"], frames)
     for t in spec.get("labels", []):
         _label(cam, t["text"], V(t["at"]), t["size"], tuple(t.get("color", GOLD)), frames, t.get("pop"))
-    _screen_texts(scene, cam, spec.get("texts", []), frames)
     _grade(scene)
     return scene
 
@@ -747,7 +681,7 @@ def dust_mat():
 
 
 def _dust():
-    m = _smoke_mat((0.72, 0.52, 0.32), 0.35)
+    m = _smoke_mat((0.55, 0.43, 0.31), 0.22)
     m.name = "dust_cloud"
     return m
 
@@ -758,10 +692,10 @@ def build_slabs(spec, frames, ctx):
     fx.gradient_world(scene, horizon=(0.05, 0.16, 0.2), zenith=(0.01, 0.03, 0.06), strength=0.9)
     looks.area_light(scene, "key", (-3, -5, 5), (0, 0, 0), 650, 3, (1, 0.88, 0.7))
     looks.area_light(scene, "rim", (4, 2, 4), (0, 0, 0), 700, 2, (0.4, 0.8, 1.0))
-    wall = props.floor(kit.mat("wall", (0.025, 0.06, 0.075), 0.7), size=40)
+    wall = props.floor(realism.pbr("wall", "large_sandstone_blocks_01", 0.16, bright=0.32), size=40)
     wall.rotation_euler, wall.location = (R(90), 0, 0), (0, 0.6, 0)
-    stone = kit.mat("stone", tuple(spec.get("slab_color", (0.42, 0.13, 0.07))), 0.65)
-    trim = kit.mat("trim", GOLD, 0.3, 0.9)
+    stone = realism.pbr("stone", "old_sandstone_02", 0.35, tuple(spec.get("slab_color", (0.26, 0.07, 0.04))), 0.8)
+    trim = realism.noisy("trim", (0.3, 0.17, 0.045), (0.62, 0.38, 0.11), 6, 0.32, 1.0, 0.1)
     for s in spec["slabs"]:
         root = kit.empty("slab")
         root.location = (s.get("x", 0), 0, s["z"])
@@ -778,7 +712,6 @@ def build_slabs(spec, frames, ctx):
         if s.get("pop") is not None:
             fx.pop_in(root, kit.key_frac(frames, s["pop"]))
     cam = _camera(scene, spec.get("camera", {"from": [0.5, -9.2, 0.2], "to": [-0.4, -8.7, 0.2], "target": [0, 0, 0]}), frames)
-    _screen_texts(scene, cam, spec.get("texts", []), frames)
     _grade(scene)
     return scene
 

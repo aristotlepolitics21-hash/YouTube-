@@ -69,6 +69,14 @@ def narrate(spec: dict, work: Path) -> list[dict]:
     tts = None
     out = []
     for shot in spec["shots"]:
+        if shot.get("audio"):  # recorded narration, relative to the spec
+            dest = (work.parent / shot["audio"]).resolve()
+            conv = work / "voice" / f"{shot['id']}_{hashlib.sha1(dest.read_bytes()).hexdigest()[:10]}.wav"
+            if not conv.exists():
+                conv.parent.mkdir(parents=True, exist_ok=True)
+                media.run(["-i", str(dest), "-ac", "1", "-ar", str(RATE), "-c:a", "pcm_s16le", str(conv)])
+            out.append({"id": shot["id"], "wav": conv, "seconds": wav_seconds(conv)})
+            continue
         text = shot["line"]
         key = hashlib.sha1(repr((text, v)).encode()).hexdigest()[:10]
         dest = work / "voice" / f"{shot['id']}_{key}.wav"
@@ -427,7 +435,25 @@ def word_timings(spec: dict, plan: list[dict]) -> list[dict]:
     return words
 
 
-def write_ass(words: list[dict], path: Path, font: str = "Inter Display", per_cue: int = 2) -> None:
+def title_events(spec: dict, plan: list[dict], font: str) -> list[str]:
+    """Overlay titles from visual.texts of the history shots: at = [x, y] in -1..1, size relative to half the width."""
+    def ts(t):
+        return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+    out = []
+    for shot, p in zip(spec["shots"], plan):
+        v = shot["visual"]
+        if v.get("type") not in ("map", "battle", "slabs"):
+            continue
+        for t in v.get("texts", []):
+            rgb = [round(255 * max(0, min(1, c)) ** (1 / 2.2)) for c in t.get("color", (1, 0.55, 0.06))]
+            a = p["start"] + (p["end"] - p["start"]) * (t.get("pop") or 0)
+            pop = "\\fad(80,0)\\fscx125\\fscy125\\t(0,160,\\fscx100\\fscy100)" if t.get("pop") else ""
+            out.append(f"Dialogue: 1,{ts(a)},{ts(p['end'])},Cap,{{\\an5\\pos({540 + 540 * t['at'][0]:.0f},{960 - 960 * t['at'][1]:.0f})"
+                       f"\\fs{min(t['size'] * 648, 1550 / len(t['text'])):.0f}\\bord5\\shad4\\c&H{rgb[2]:02X}{rgb[1]:02X}{rgb[0]:02X}&{pop}}}{t['text']}")
+    return out
+
+
+def write_ass(words: list[dict], path: Path, font: str = "Inter Display", per_cue: int = 2, extra: list[str] = ()) -> None:
     """Big centred captions, two words at a time, the spoken word in yellow with a pop-in."""
     def ts(t):
         t = max(0.0, t)
@@ -460,7 +486,7 @@ def write_ass(words: list[dict], path: Path, font: str = "Inter Display", per_cu
                 parts.append("{\\c&H00E5FF&}" + txt + "{\\c&HFFFFFF&}" if j == k else txt)
             pop = "{\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}" if k == 0 else ""
             lines.append(f"Dialogue: 0,{ts(start)},{ts(end)},Cap,{{\\pos(540,1240)}}{pop}{' '.join(parts)}")
-    path.write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
+    path.write_text(head + "\n".join([*extra, *lines]) + "\n", encoding="utf-8")
 
 
 def write_srt(words: list[dict], path: Path) -> None:
@@ -512,7 +538,8 @@ def make(spec_path: Path, preview: bool = False, only: set[str] | None = None) -
     vf = []
     if burn:
         ass = work / "captions.ass"
-        write_ass(words, ass, spec.get("caption_font", "Inter Display"))
+        font = spec.get("caption_font", "Inter Display")
+        write_ass(words, ass, font, extra=title_events(spec, plan, font))
         vf = ["-vf", f"ass={ass}"]
         v_codec = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p"]
     else:

@@ -65,7 +65,7 @@ shots = [
                 "texts": [T("ARABA", 0.74, 0.5, GOLD, 0.6), T("CARTS + CANNON", 0.57, 0.23, WHITE, 0.68)]}},
     {"id": "s06", "line": "Then his cavalry swung around both flanks. This is the Tulughma.",
      "sfx": [{"type": "rumble", "at": 0.05, "gain": 0.4}],
-     "visual": {"type": "battle", "sun": [0.55, 0.3, -0.8], "carts": {"n": 5, "gap": 4.6, "y": 0},
+     "visual": {"type": "battle", "sun": [0.55, 0.3, -0.7], "grass": 0, "carts": {"n": 5, "gap": 4.6, "y": 0},
                 "babur": [{"kind": "foot", "at": [0, -5], "cols": 12, "rows": 3, "gap": 1.4}],
                 "lodi": [{"kind": "elephant", "at": [0, 11], "cols": 4, "rows": 1, "gap": 4.2},
                          {"kind": "foot", "at": [0, 17], "cols": 13, "rows": 5, "gap": 1.4}],
@@ -85,24 +85,27 @@ shots = [
                 "texts": [T("MUGHAL RULE", 0.74, 0.32, GOLD, 0.68), T("BEGINS", 0.6, 0.32, GOLD, 0.72)]}},
     {"id": "s08", "line": "Three more victories followed. Khanwa in 1527, against Rana Sanga. Chanderi in 1528, against Medini Rai. "
                           "And Ghaghra in 1529, against the Afghans.",
-     "sfx": [{"type": "pop", "at": 0.2}, {"type": "pop", "at": 0.5}, {"type": "pop", "at": 0.78}],
+     "sfx": [{"type": "pop", "at": 0.16}, {"type": "pop", "at": 0.44}, {"type": "pop", "at": 0.71}],
      "visual": {"type": "map", "realms": {"lodi": {"color": BLUE}},
                 "places": [{"name": "PANIPAT 1526", "at": PANIPAT, "size": 0.48, "color": WHITE},
-                           {"name": "KHANWA 1527", "at": [77.54, 27.03], "size": 0.52, "pop": 0.2, "color": GOLD, "off": [-0.5, 0]},
-                           {"name": "CHANDERI 1528", "at": [78.13, 24.71], "size": 0.52, "pop": 0.5, "color": GOLD},
-                           {"name": "GHAGHRA 1529", "at": [84.3, 26.0], "size": 0.52, "pop": 0.78, "color": GOLD, "off": [-0.5, 0.2]}],
+                           {"name": "KHANWA 1527", "at": [77.54, 27.03], "size": 0.52, "pop": 0.16, "color": GOLD, "off": [-0.5, 0]},
+                           {"name": "CHANDERI 1528", "at": [78.13, 24.71], "size": 0.52, "pop": 0.44, "color": GOLD},
+                           {"name": "GHAGHRA 1529", "at": [84.3, 26.0], "size": 0.52, "pop": 0.71, "color": GOLD, "off": [-0.5, 0.2]}],
                 "camera": {"from": [80.3, 13.6, 14.6], "to": [80.7, 14.0, 14.0], "target": [80.4, 25.6], "lens": 42}}},
     {"id": "s09", "line": "Remember the order. Panipat. Khanwa. Chanderi. Ghaghra.",
-     "sfx": [{"type": "pop", "at": a} for a in (0.38, 0.53, 0.68, 0.83)],
+     "sfx": [{"type": "pop", "at": a} for a in (0.25, 0.44, 0.63, 0.84)],
      "visual": {"type": "slabs", "texts": [T("BABUR'S 4 BATTLES", 0.8, 0.2, WHITE)],
-                "slabs": [slab(2.55, "1526", "PANIPAT", "vs Ibrahim Lodi", 0.36), slab(1.5, "1527", "KHANWA", "vs Rana Sanga", 0.51),
-                          slab(0.45, "1528", "CHANDERI", "vs Medini Rai", 0.66), slab(-0.6, "1529", "GHAGHRA", "vs Afghans", 0.81)]}},
+                "slabs": [slab(2.55, "1526", "PANIPAT", "vs Ibrahim Lodi", 0.24), slab(1.5, "1527", "KHANWA", "vs Rana Sanga", 0.43),
+                          slab(0.45, "1528", "CHANDERI", "vs Medini Rai", 0.62), slab(-0.6, "1529", "GHAGHRA", "vs Afghans", 0.83)]}},
     {"id": "s10", "line": "Quick question. In which language did Babur write his memoirs? The answer: Chagatai Turkish.",
      "hold": 0.8, "sfx": [{"type": "chime", "at": 0.7}],
-     "visual": {"type": "slabs", "slab_color": [0.03, 0.2, 0.25], "texts": [T("EXAM QUESTION", 0.8, 0.24, GOLD)],
+     "visual": {"type": "slabs", "slab_color": [0.03, 0.09, 0.10], "texts": [T("EXAM QUESTION", 0.8, 0.24, GOLD)],
                 "slabs": [{"z": 2.0, "h": 1.5, "pop": 0.05, "text": [{"t": "BABURNAMA", "z": 0.3, "size": 0.5}, {"t": "Original language?", "z": -0.3, "size": 0.3, "color": [1, 0.8, 0.55]}]},
                           {"z": 0.2, "h": 1.3, "pop": 0.7, "text": [{"t": "CHAGATAI", "z": 0.24, "size": 0.46, "color": GOLD}, {"t": "TURKISH", "z": -0.26, "size": 0.46, "color": GOLD}]}]}},
 ]
+
+for s in shots:  # Speko: Azure en-IN Dhruv (MAI-Voice-2.1)
+    s["audio"] = f"voice/{s['id']}.wav"
 
 spec = {
     "title": "Babur's Invasion of India in 60 Seconds | First Battle of Panipat 1526", "slug": "babur-invasion",

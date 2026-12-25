@@ -36,9 +36,11 @@ Output: `videos/shorts/<name>/final/<slug>.mp4` (1080×1920) plus `<slug>.srt`.
 | `compare` | A lightning icon vs a sun, with bars growing to a ratio and a label such as "5×". | `ratio` |
 | `crowd` | Rows of simple coloured figures. After a lightning flash, one greys out and topples. | `count`, `cols`, `flash_at`, `victim` |
 | `count` | A big gold number, with lightning icons popping in one by one. | `count`, `text`, `span` |
-| `map` | Relief map of Central Asia and North India from real elevation data, with routes, realms and place pins (`history.py`). | `places`, `routes`, `realms`, `camera` |
-| `battle` | Miniature battlefield: infantry, cavalry, elephants, carts and cannon (`history.py`). | `babur`, `lodi`, `carts`, `sweeps`, `dust`, `texts`, `camera` |
+| `map` | Relief map of Central Asia and North India from real elevation data and NASA Blue Marble imagery, with routes, realms and place pins (`history.py`). | `places`, `routes`, `realms`, `camera` |
+| `battle` | Battlefield about 1526 with realistic Mughal and Afghan soldiers, horses, elephants, carts and cannon (`history.py`, `realism.py`; Poly Haven CC0 assets, downloaded once). Titles in `texts` are drawn as an overlay. | `babur`, `lodi`, `carts`, `sweeps`, `dust`, `texts`, `camera` |
 | `slabs` | Revision cards: stone slabs with dates and names. | `slabs`, `texts` |
+
+A shot may carry `"audio": "voice/s01.wav"` (relative to the spec) to use recorded narration instead of the built-in voice.
 
 **Extra `character` options** (all in `fx.py`):
 
