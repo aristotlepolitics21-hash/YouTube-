@@ -83,7 +83,7 @@ def overlay(t):
     for y in range(560): d.line([(0,y),(W,y)],fill=(0,4,14,int(150*(1-y/560)**.8)))
     for y in range(1250,1920): d.line([(0,y),(W,y)],fill=(0,4,10,int(80*min(1,(y-1250)/250))))
     o=lambda y,s,z,c,w=5:d.text((W/2,y),s,font=ft(z),fill=c,anchor='mm',stroke_width=w,stroke_fill=(0,0,0,210))
-    d.text((60,172),'Physics Explained',font=ft(32,'Inter-Medium.otf'),fill=(255,255,255,215),anchor='lm',stroke_width=2,stroke_fill=(0,0,0,150)); o(296,'HITTING A 95 mph FASTBALL',58,WH); o(382,'YOU HAVE 0.4 SECONDS',66,OR)
+    o(296,'HITTING A 95 mph FASTBALL',58,WH); o(382,'YOU HAVE 0.4 SECONDS',66,OR)
     tl=lambda n:shots.S[n]['tl'](t)
     if .9<=t<6.4:
         ms=min(413,max(0,(t-.9)/3.4*413)); card(im,t,.9,'TIME SINCE RELEASE',f'{ms:.0f} ms',OR if ms>=412 else WH)
