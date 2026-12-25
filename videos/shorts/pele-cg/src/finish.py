@@ -16,7 +16,8 @@ ass = '/root/work/cap.ass'
 with open(ass, 'w') as h:
     h.write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n'
             'Style: C,Open Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,6,2,5,60,60,0,1\n\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n')
-    for a, b, t in CAP: h.write(f'Dialogue: 0,{ts(a)},{ts(b)},C,,0,0,0,,{{\\pos(540,1480)\\fscx82\\fscy82\\t(0,70,\\fscx104\\fscy104)\\t(70,120,\\fscx100\\fscy100)}}{t}\n')
+    # the 1962/1970 captions sit higher, clear of the gold year signs
+    for a, b, t in CAP: h.write(f'Dialogue: 0,{ts(a)},{ts(b)},C,,0,0,0,,{{\\pos(540,{1265 if 29.1 < a < 33.1 else 1480})\\fscx82\\fscy82\\t(0,70,\\fscx104\\fscy104)\\t(70,120,\\fscx100\\fscy100)}}{t}\n')
 n = 0; lst = '/root/work/list.txt'
 with open(lst, 'w') as h:
     for s, (a, b) in SHOTS.items():
@@ -24,4 +25,4 @@ with open(lst, 'w') as h:
             p = f'{F}/{s}/{f:04d}.png'; assert os.path.getsize(p) > 1000, p; h.write(f"file '{p}'\nduration {1 / 24:.8f}\n"); n += 1
 print('frames', n)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', '24', '-f', 'concat', '-safe', '0', '-i', lst, '-i', SRC, '-map', '0:v', '-map', '1:a', '-vf',
-                f'fps=24,scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,ass={ass}:fontsdir=/root/.fonts,format=yuv420p', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-c:a', 'copy', '-t', f'{n / 24:.4f}', '-movflags', '+faststart', OUT], check=True)
+                f'fps=24,scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,ass={ass}:fontsdir=/root/.fonts,format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-c:a', 'copy', '-t', f'{n / 24:.4f}', '-movflags', '+faststart', OUT], check=True)
