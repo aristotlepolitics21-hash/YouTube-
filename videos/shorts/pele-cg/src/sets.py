@@ -105,7 +105,7 @@ def grass_mat():
     x = N('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs['Factor'].default_value = 1; L(src, x.inputs['A']); L(w.outputs[0], x.inputs['B']); L(x.outputs['Result'], p.inputs['Base Color']); return m
 def soil(): return texmat('soil', 'Ground054', .5, bump=1, val=.9)
 
-def tufts(rx, ry, z, n=9000, seed=1, near=None, ymin=-99):
+def tufts(rx, ry, z, n=9000, seed=1, near=None, ymin=-99, skip=None):
     """real grass blades: instanced clumps, dense near the action"""
     g = mat('blade', (.07, .2, .025), .6); g.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = 0
     rnd = random.Random(seed); cl = []
@@ -120,7 +120,7 @@ def tufts(rx, ry, z, n=9000, seed=1, near=None, ymin=-99):
         while 1:
             a = rnd.random() * 6.28; r = R * rnd.random() ** .5; x, y = cx + r * math.cos(a), cy + r * math.sin(a)
             if (abs(x) / rx) ** 2 + (abs(y) / ry) ** 2 < .9 or R <= 4: break
-        if y > ymin: P.append((x, y))
+        if y > ymin and not (skip and skip(x, y)): P.append((x, y))
     # one joined mesh per chunk keeps the object count (and sync time) low
     V0 = [np.array([v.co[:] for v in d.vertices]) for d in cl]; F0 = [np.array([p.vertices[:] for p in d.polygons]) for d in cl]; vv, ff, off = [], [], 0
     for x, y in P:
