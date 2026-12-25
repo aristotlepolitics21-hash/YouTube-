@@ -473,3 +473,7 @@ BUILDERS.update(_SPACE)
 from .stage import build_stage  # noqa: E402
 
 BUILDERS["stage"] = build_stage
+
+from .history import BUILDERS as _HISTORY  # noqa: E402
+
+BUILDERS.update(_HISTORY)

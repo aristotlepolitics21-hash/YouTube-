@@ -36,6 +36,9 @@ Output: `videos/shorts/<name>/final/<slug>.mp4` (1080×1920) plus `<slug>.srt`.
 | `compare` | A lightning icon vs a sun, with bars growing to a ratio and a label such as "5×". | `ratio` |
 | `crowd` | Rows of simple coloured figures. After a lightning flash, one greys out and topples. | `count`, `cols`, `flash_at`, `victim` |
 | `count` | A big gold number, with lightning icons popping in one by one. | `count`, `text`, `span` |
+| `map` | Relief map of Central Asia and North India from real elevation data, with routes, realms and place pins (`history.py`). | `places`, `routes`, `realms`, `camera` |
+| `battle` | Miniature battlefield: infantry, cavalry, elephants, carts and cannon (`history.py`). | `babur`, `lodi`, `carts`, `sweeps`, `dust`, `texts`, `camera` |
+| `slabs` | Revision cards: stone slabs with dates and names. | `slabs`, `texts` |
 
 **Extra `character` options** (all in `fx.py`):
 
