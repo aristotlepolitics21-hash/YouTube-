@@ -12,7 +12,6 @@ def rd(p):
     return _c[p]
 def base(k):
     t=k/30
-    if 592<=k<757: return rd(f'work/fr/{k-591:04d}.png')
     n=[n for n,s in shots.S.items() if round(s['a']*30)<=k<round(s['b']*30)][0]; s=shots.S[n]; a=round(s['a']*30); b=round(s['b']*30); st=s['step']
     i=a+(k-a)//st*st; j=i+st; A=rd(f'work/full/{i:05d}.png')
     if i==k: return A
