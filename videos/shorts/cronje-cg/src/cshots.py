@@ -48,8 +48,8 @@ def c01(N):   # the golden boy raises his bat to the crowd
     confetti(150, (0, -1.0), 1, N + 50); t = text('SOUTH AFRICA', (0, 0, 0), .62, YM(), .09); drop(t, 26, (0, 2.2, GZ + 3.35), 4)
     cam([(1, (.7, -5.0, .75), (0, -1.4, 1.35), 42), (50, (.1, -4.9, .95), (0, -1.3, 1.62), 38), (N, (-.35, -4.7, 1.0), (0, -1.3, 1.66), 38)])
 def c02(N):   # leading the team out
-    oval(N, near=(0, .5, 4), rows=7); a = hero(); hold_bat(a, up=False); place(a, 0, 3.0); P = act(a, N, '82_11', 2.3, travel=5.3, speed=.95); face(a, 1, smile=.6); blink(a, 20); blink(a, 58)
-    for i, (w, x, y, t0) in enumerate((('p1', -.95, 4.0, 2.05), ('p2', .95, 4.1, 2.45), ('p3', -1.8, 5.1, 2.2), ('p4', 1.8, 5.2, 2.5))): p = person(w, 'odi', SACAP if i % 2 else None, face=False); place(p, x, y); act(p, N, '82_11', t0, travel=5.3, speed=.95)
+    oval(N, near=(0, .5, 4), rows=7); a = hero(); hold_bat(a, up=False); place(a, 0, 3.0); P = act(a, N, '82_11', 2.3, travel=5.3, speed=.9); face(a, 1, smile=.6); blink(a, 20); blink(a, 58)
+    for i, (w, x, y, t0) in enumerate((('p1', -.95, 4.0, 2.05), ('p2', .95, 4.1, 2.35), ('p3', -1.8, 5.1, 2.2), ('p4', 1.8, 5.2, 2.28))): p = person(w, 'odi', SACAP if i % 2 else None, face=False); place(p, x, y); act(p, N, '82_11', t0, travel=5.3, speed=.9)
     y0, y1 = P[0]['spine02'].y, P[-1]['spine02'].y; cam([(1, (-1.1, y0 - 4.2, .75), (.0, y0, 1.25), 40), (N, (.5, y1 - 3.3, 1.15), (0, y1, 1.35), 40)])
 def c03(N):   # the weakness: money
     oval(N, near=(0, -1.8, 3), stand=True, warm=.25); z = GZ + .012; rainwad(46, 0, -1.9, z, 6, 40, .62); L = pile((0, -1.9, z), 6, 1.4, base=(6, 5))
@@ -91,7 +91,7 @@ def c09(N):   # one innings each, thrown away
     for z in (.78, 2.72): box('f', (0, y - .02, GZ + z), (2.62, .12, .06), fr, .01)
     for x in (-1.28, 1.28): box('f', (x, y - .02, GZ + 1.36), (.07, .12, 2.76), fr, .01)
     box('f', (0, y - .045, GZ + 1.75), (2.4, .02, .02), fr, 0)
-    for i, (n, s, f) in enumerate((('ENGLAND', '1st INNINGS', 14), ('SOUTH AFRICA', '2nd INNINGS', 32))):
+    for i, (n, s, f) in enumerate((('ENGLAND', '1st INNINGS', 30), ('SOUTH AFRICA', '2nd INNINGS', 48))):
         z = GZ + 2.45 - i * .97; text(n, (0, y - .05, z), .27, WM(), .008); text(s, (0, y - .05, z - .25), .19, YM(), .006); st = link(bpy.data.objects.new('st', None)); q = text('FORFEITED', (0, 0, 0), .33, RM(), .02); q.parent = st; st.rotation_euler.y = -.05
         for g, d, k in ((f - 6, -2.6, 2.2), (f, -.075, 1), (f + 2, -.12, 1.05), (f + 4, -.075, 1)): st.location = (0, y + d, z - .60); st.scale = (k,) * 3; st.keyframe_insert('location', frame=g); st.keyframe_insert('scale', frame=g)
         for g, h in ((1, True), (f - 7, True), (f - 6, False)): q.hide_render = h; q.keyframe_insert('hide_render', frame=g)
@@ -139,10 +139,10 @@ def c14(N):   # the voice at the other end
     face(a, 46, open=0, browup=.2); face(a, 54, browup=.9, open=.25); blink(a, 20); blink(a, 50); h = P[0]['head']; cam([(1, (h.x - .5, h.y - 2.2, h.z + .0), (h.x - .02, h.y, h.z - .05), 52), (N, (h.x + .1, h.y - 1.6, h.z + .04), (h.x - .02, h.y, h.z), 52)], (4.5, None))
 def c15(N):   # denial, then confession
     world(.6, sun=2.4, warm=.1); grid_floor(); island('plot', 3.6, 3.2, GZ, texmat('dirt', 'Ground037', .5, val=1.2), soil(), rough=.06, seed=6); box('bk', (0, .4, GZ + 1.5), (4.6, .1, 3.0), mat('bk', (.012, .05, .16), .7, bump=(40, .1)), .01); [box('bs', (0, .34, GZ + z), (4.6, .02, .05), mat('bs', GLD, .4), 0) for z in (.9, 2.75)]
-    top = desk((0, -1.1, GZ), 2.1, .7, .80, (.09, .04, .02)); a = person('hero', 'suit'); place(a, 0, -.55, z=GZ - .28); P = act(a, N, '113_21', 6., speed=.6, nod=lambda f: .02 + .36 * max(0, min(1, (f - 30) / 12)))
-    for f, v in ((1, 0), (30, 0), (44, 1)): sour(a, f, .5 + .5 * v); face(a, f, browup=.0)
+    top = desk((0, -1.1, GZ), 2.1, .7, .80, (.09, .04, .02)); a = person('hero', 'suit'); place(a, 0, -.55, z=GZ - .28); P = act(a, N, '113_21', 6., speed=.6, nod=lambda f: .02 + .36 * max(0, min(1, (f - 38) / 12)))
+    for f, v in ((1, 0), (36, 0), (50, 1)): sour(a, f, .5 + .5 * v); face(a, f, browup=.0)
     for f in (6, 11, 16, 21): face(a, f, open=.3 if f % 2 else .02)
-    face(a, 28, open=0); blink(a, 12); face(a, 34, blink=0); face(a, 42, blink=.55); face(a, N, blink=.6)
+    face(a, 28, open=0); blink(a, 12); face(a, 40, blink=0); face(a, 50, blink=.55); face(a, N, blink=.6)
     for i, c in enumerate(((.5, .02, .02), (.02, .02, .02), (.02, .12, .5), (.75, .45, .02), (.02, .3, .08))): x = (i - 2) * .115; mic((x, -1.18 - .04 * abs(i - 2) * 0, top), (-.32, -x * 1.2), c, .27)
     flash(N, (4, 9, 13, 24, 31, 36, 47), e=140); h = P[0]['head']; cam([(1, (.55, -3.5, 1.65), (0, -.6, h.z - .10), 46), (N, (.08, -2.6, 1.62), (0, -.6, h.z - .04), 46)])
 def c16(N):   # banned for life
@@ -158,7 +158,7 @@ def c17(N):   # in memory: bat against the wicket, cap on top, evening
     cam([(1, (.55, -4.0, .75), (.03, -2.2, .68), 50), (70, (.2, -5.0, .85), (.02, -2.2, .95), 46), (N, (-.1, -6.2, .95), (0, -2.0, 1.25), 44)])
 def c18(N):   # he walks away; one phone call
     oval(N, near=(0, -2.6, 3.4), warm=.8, sky=3.5, sun=2.4, stand='empty', grass=12000, wk=((0, 7.4),)); a = hero('test', False); place(a, -.15, -1.6, yaw=math.pi); P = act(a, N, '105_13', 2.0, travel=6.5, speed=.85); a.headup = 0
-    p = phone(s=2.6, lit=2.2); st = p; f0 = 50; zp = GZ + .19; y = -3.55
+    p = phone(s=2.6, lit=2.2); st = p; f0 = 60; zp = GZ + .19; y = -3.55
     for f in range(1, N + 1):
         k = max(0, (f0 - f) / 9); z = zp + (3 * min(k, 1) ** 1 if f < f0 else 0); b = math.sin(f * 2.6) * .05 * (f > f0 + 4 and (f - f0) % 24 < 14); p.location = (.20, y, z); p.rotation_euler = (-.12, b, .18 + b * .5); p.keyframe_insert('location', frame=f); p.keyframe_insert('rotation_euler', frame=f)
     e = bpy.data.materials['pscreen'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']

@@ -3,12 +3,12 @@ import subprocess, sys, os, json, numpy as np
 from ctable import SHOTS
 OUT = sys.argv[1]; F = sys.argv[2] if len(sys.argv) > 2 else '/root/work/cframes'; HERE = os.path.dirname(os.path.abspath(__file__)); NAR = HERE + '/../audio/narration.mp3'; W = '/root/work/'; SR = 44100; DUR = max(b for a, b in SHOTS.values()) / 24
 # captions follow the narration word by word: (number of spoken words, caption)
-CAP = [(2, 'yeh tha'), (3, 'South Africa ka'), (2, 'golden boy'), (2, 'Hansie Cronje'), (2, 'kaptaan aisa'), (2, 'ki khud'), (3, 'Nelson Mandela ne'), (2, 'tareef ki'), (2, 'lekin ek'), (2, 'kamzori thi...'), (1, 'paisa'),
-       (2, 'sattebaaz paise'), (2, 'lekar aate'), (2, 'aur Cronje'), (3, 'sunte bhi the'), (3, 'ek baar toh'), (2, 'match haarne'), (2, 'ka offer'), (2, 'poori team'), (2, 'ke saamne'), (2, 'rakh diya!'),
-       (3, 'January 2000'), (1, 'Centurion'), (3, 'England ke khilaaf'), (2, 'Test match'), (2, 'baarish ne'), (2, 'lagbhag khatm'), (3, 'kar diya tha'), (2, 'Cronje ne'), (4, 'England ke kaptaan se'), (1, 'kaha'), (1, 'chalo'), (2, 'dono teamein'), (2, 'ek-ek innings'), (3, 'chhod deti hain'),
-       (3, 'England jeet gaya'), (3, 'aur duniya ne'), (2, 'Cronje ki'), (3, 'khel bhavna ko'), (2, 'salaam kiya'), (2, 'lekin sach?'), (2, 'ek sattebaaz'), (2, 'se mile'), (3, 'kareeb 5,000'), (1, 'pound'), (2, 'aur ek'), (2, 'leather jacket'),
-       (1, 'phir'), (2, 'Delhi Police'), (3, 'ek sattebaaz ka'), (4, 'phone sun rahi thi'), (3, 'aur doosri taraf'), (2, 'awaaz thi...'), (2, 'Cronje ki'), (2, 'pehle inkaar'), (2, 'phir kaboolnama'), (3, 'aur cricket se'), (3, 'umar bhar ka'), (1, 'ban'),
-       (3, 'do saal baad'), (3, 'ek vimaan haadse'), (2, 'mein unki'), (3, 'maut ho gayi'), (2, 'umar, sirf'), (2, '32 saal'), (3, 'hero banne mein'), (2, 'saalon lage'), (2, 'girne mein'), (2, 'bas ek'), (2, 'phone call')]
+CAP = [(2, 'this was'), (3, 'the golden boy'), (3, 'of South African'), (1, 'sport'), (2, 'Hansie Cronje'), (2, 'a captain'), (2, 'so admired'), (3, 'even Nelson Mandela'), (2, 'praised him'), (3, 'but he had'), (2, 'one weakness...'), (1, 'money'),
+       (2, 'bookmakers came'), (2, 'with cash'), (3, 'and Cronje listened'), (1, 'once'), (3, 'he even took'), (2, 'an offer'), (4, 'to lose a match'), (2, 'to his'), (2, 'whole team!'),
+       (2, 'January 2000'), (1, 'Centurion'), (2, 'the Test'), (2, 'against England'), (3, 'had been almost'), (1, 'completely'), (2, 'washed out'), (2, 'by rain'), (3, 'so Cronje made'), (2, "England's captain"), (2, 'an offer'), (2, "let's each"), (4, 'give up an innings'), (3, 'and play for'), (2, 'a result'),
+       (2, 'England won'), (3, 'and the world'), (2, "applauded Cronje's"), (2, 'sporting spirit'), (3, 'but the truth?'), (2, 'a bookmaker'), (3, 'had given him'), (4, 'around £5,000'), (2, 'and a'), (2, 'leather jacket'),
+       (1, 'then'), (3, 'police in Delhi'), (3, 'were listening to'), (3, "a bookmaker's phone"), (3, 'and the voice'), (4, 'on the other end...'), (2, "was Cronje's"), (4, 'first, he denied it'), (3, 'then, he confessed'), (4, 'and he was banned'), (2, 'from cricket'), (2, 'for life'),
+       (3, 'two years later'), (2, 'he died'), (4, 'in a plane crash'), (3, 'he was just'), (1, '32'), (4, 'it took him years'), (2, 'to become'), (2, 'a hero'), (4, 'and one phone call'), (2, 'to lose'), (2, 'it all')]
 w = json.load(open(HERE + '/../audio/narration.words.json')); i = 0; L = []
 for n, t in CAP: L.append([w[i][2], w[i + n - 1][3], t, ' '.join(x[1] for x in w[i:i + n])]); i += n
 assert i == len(w), (i, len(w))
@@ -29,17 +29,18 @@ st = lambda s: SHOTS[s][0] / 24
 def pad(t0, t1, notes, g):
     m = int((t1 - t0 + 1.2) * SR); t = np.arange(m) / SR; e = np.clip(t / 1.0, 0, 1) * np.clip((t1 - t0 + 1.2 - t) / 1.2, 0, 1); x = sum(np.sin(2 * np.pi * f * d * t + p) / h ** 1.4 for f in notes for d, p in ((.997, 0), (1.003, 1)) for h in (1, 2, 3) for f in (f * h,)); put(mus, t0, lp(x, 1100) * e, g)
 hz = lambda k: 440 * 2 ** ((k - 69) / 12); C = lambda *k: [hz(q) for q in k]
-for a, b, ch in ((0, 3.6, C(48, 55, 60, 64)), (3.6, 7.1, C(53, 57, 60, 65)), (7.1, 9.7, C(45, 52, 57, 60)), (9.7, 13.4, C(45, 52, 57, 60)), (13.4, 17.7, C(41, 48, 53, 56)), (17.7, 24.2, C(43, 50, 55, 58)), (24.2, 29.6, C(48, 55, 60, 63)), (29.6, 33.7, C(48, 55, 60, 64)), (33.7, 39.2, C(41, 48, 53, 56)), (39.2, 45.2, C(38, 45, 50, 53)), (45.2, 49.8, C(43, 50, 55, 58)), (49.8, 55.0, C(45, 52, 57, 60)), (55.0, DUR - 1.0, C(41, 48, 53, 60))): pad(a, b, ch, .012)
+K_ = [st(f'c{k:02d}') for k in range(1, 19)] + [DUR - 1.0]
+for a, b, ch in [(K_[a], K_[b], c) for a, b, c in ((0, 1, C(48, 55, 60, 64)), (1, 2, C(53, 57, 60, 65)), (2, 4, C(45, 52, 57, 60)), (4, 5, C(41, 48, 53, 56)), (5, 7, C(43, 50, 55, 58)), (7, 9, C(48, 55, 60, 63)), (9, 10, C(48, 55, 60, 64)), (10, 12, C(41, 48, 53, 56)), (12, 14, C(38, 45, 50, 53)), (14, 16, C(43, 50, 55, 58)), (16, 17, C(45, 52, 57, 60)), (17, 18, C(41, 48, 53, 60)))]: pad(a, b, ch, .012)
 def hit(f=55, d=.5): t = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * (f * t + 30 * (1 - np.exp(-t * 28)) / 28)) * np.exp(-t * 9) + .25 * lp(rng.normal(size=len(t)), 1500) * np.exp(-t * 45)
 def whoosh(d=.45): t = np.arange(int(d * SR)) / SR; return bp(rng.normal(size=len(t)), 400, 3500) * np.sin(np.pi * t / d) ** 2
 def crowd(t0, t1, g): m = int((t1 - t0) * SR); t = np.arange(m) / SR; x = bp(rng.normal(size=m), 350, 1900) * (1 + .35 * lp(rng.normal(size=m), 3) / .01 * .02); put(fx, t0, x * np.clip(t / .3, 0, 1) * np.clip((t1 - t0 - t) / .6, 0, 1), g)
 crowd(0, st('c03'), .085); crowd(st('c10'), st('c11'), .12)
-for s, f in (('c01', 26), ('c03', 42), ('c05', 60), ('c06', 10), ('c06', 30), ('c09', 14), ('c09', 32), ('c10', 12), ('c12', 5), ('c12', 48), ('c16', 38), ('c17', 76), ('c18', 50)): put(fx, st(s) + f / 24, hit(48 if s == 'c16' else 60, .9 if s == 'c16' else .5), .30 if s == 'c16' else .17); put(fx, max(0, st(s) + f / 24 - .32), whoosh(.38), .10)
+for s, f in (('c01', 26), ('c03', 42), ('c05', 60), ('c06', 10), ('c06', 30), ('c09', 30), ('c09', 48), ('c10', 12), ('c12', 5), ('c12', 48), ('c16', 38), ('c17', 76), ('c18', 60)): put(fx, st(s) + f / 24, hit(48 if s == 'c16' else 60, .9 if s == 'c16' else .5), .30 if s == 'c16' else .17); put(fx, max(0, st(s) + f / 24 - .32), whoosh(.38), .10)
 m = int((st('c08') - st('c06')) * SR); t = np.arange(m) / SR; put(fx, st('c06'), (bp(rng.normal(size=m), 900, 9000) * .8 + lp(rng.normal(size=m), 250) * .8) * np.clip(t / .25, 0, 1) * np.clip((t[-1] - t) / .3, 0, 1), .05)
 m = int((st('c15') - st('c13')) * SR); t = np.arange(m) / SR; put(fx, st('c13'), bp(rng.normal(size=m), 1500, 4500) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 5 * t))), .015)      # tape hiss
 for f in (4, 9, 13, 24, 31, 36, 47): t = np.arange(int(.06 * SR)) / SR; put(fx, st('c15') + f / 24, bp(rng.normal(size=len(t)), 1800, 9000) * np.exp(-t * 90), .28)      # shutters
 for k in range(3): 
-    for j in range(2): t = np.arange(int(.22 * SR)) / SR; put(fx, st('c18') + 54 / 24 + k * 1.0 - .0 + j * .30, sum(np.sin(2 * np.pi * q * t) for q in (1050, 1400)) * (np.sin(2 * np.pi * 22 * t) > 0) * np.clip(t / .005, 0, 1) * np.clip((.22 - t) / .01, 0, 1), .045)
+    for j in range(2): t = np.arange(int(.22 * SR)) / SR; put(fx, st('c18') + 64 / 24 + k * 1.0 - .0 + j * .30, sum(np.sin(2 * np.pi * q * t) for q in (1050, 1400)) * (np.sin(2 * np.pi * 22 * t) > 0) * np.clip(t / .005, 0, 1) * np.clip((.22 - t) / .01, 0, 1), .045)
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', NAR, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; v = np.frombuffer(raw, 'f4').astype(float); voice = np.zeros(n); voice[:min(n, len(v))] = v[:n]
 env = np.sqrt(lp(voice ** 2, 4).clip(0)); duck = 1 - .45 * np.clip(env / .05, 0, 1); x = voice * 1.5 + (mus * 1.0 + fx) * duck; x *= np.clip((DUR - T) / .5, 0, 1); x = np.tanh(x * 1.05) / 1.05
 open(W + 'cmix.f32', 'wb').write(np.column_stack([x, x]).astype('f4').tobytes())
