@@ -3,12 +3,12 @@ import sys,os,subprocess,numpy as np,shots,ov
 from multiprocessing import Pool
 from PIL import Image,ImageFilter
 SRC='/root/.claude/uploads/c3380237-1a91-5c3d-80ed-2fa18d32ff84/780b2347-hitting_fastball_long_3d.mp4'
-import cv2
+import cv2,hairfix
 _c={}
 def rd(p):
     if p not in _c:
         if len(_c)>4: _c.clear()
-        _c[p]=cv2.imread(p)
+        x=cv2.imread(p); _c[p]=hairfix.fix(x) if round(shots.S['s05']['a']*30)<=int(p[-9:-4])<round(shots.S['s05']['b']*30) else x
     return _c[p]
 def base(k):
     t=k/30
