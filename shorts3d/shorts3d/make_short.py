@@ -509,6 +509,13 @@ def write_srt(words: list[dict], path: Path) -> None:
 
 
 # ------------------------------------------------------------------ main
+def source_line(src):
+    """A source is a plain link, or {"title", "url"} where a book has no link."""
+    if isinstance(src, dict):
+        return ": ".join(x for x in (src.get("title"), src.get("url")) if x)
+    return src
+
+
 def write_youtube(spec: dict, plan: list[dict], path: Path) -> None:
     """Title, description, chapters (from shots marked "chapter") and sources."""
     def stamp(t):
@@ -521,7 +528,7 @@ def write_youtube(spec: dict, plan: list[dict], path: Path) -> None:
             chapters.insert(0, (0.0, "Intro"))
         lines += ["Chapters:"] + [f"{stamp(t if i else 0)} {name}" for i, (t, name) in enumerate(chapters)] + [""]
     if spec.get("sources"):
-        lines += ["Sources:"] + [f"- {u}" for u in spec["sources"]] + [""]
+        lines += ["Sources:"] + [f"- {source_line(u)}" for u in spec["sources"]] + [""]
     if spec.get("tags"):
         lines += ["Tags: " + ", ".join(spec["tags"]), ""]
     path.write_text("\n".join(lines))
