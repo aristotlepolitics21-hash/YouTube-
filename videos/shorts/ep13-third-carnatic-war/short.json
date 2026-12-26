@@ -1,0 +1,2330 @@
+{
+ "title": "Wandiwash: The Day France Lost India | Modern Indian History Ep. 13",
+ "slug": "ep13-third-carnatic-war",
+ "description": "The Third Carnatic War: Lally, Bussy, Eyre Coote, the battle of Wandiwash in 1760 and the fall of Pondicherry in 1761. A dramatised 3D film.",
+ "render": {
+  "width": 540,
+  "height": 960,
+  "samples": 6,
+  "fps": 12
+ },
+ "output_fps": 24,
+ "voice": {
+  "piper_voice": "en_US-ryan-high",
+  "length_scale": 1.0,
+  "sentence_silence": 0.25,
+  "pronunciations": {}
+ },
+ "music_mood": "epic",
+ "shots": [
+  {
+   "id": "s01",
+   "line": "Seventeen fifty-six. The Seven Years' War begins, and it soon reaches India.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "grey",
+    "wave": 1.2,
+    "ships": [
+     {
+      "kind": "great",
+      "at": [
+       -3,
+       30
+      ],
+      "turn": 118,
+      "flag": "england",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     },
+     {
+      "kind": "galleon",
+      "at": [
+       20,
+       58
+      ],
+      "turn": 112,
+      "flag": "england",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     },
+     {
+      "kind": "great",
+      "at": [
+       -34,
+       66
+      ],
+      "turn": 120,
+      "flag": "england",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     },
+     {
+      "kind": "galleon",
+      "at": [
+       48,
+       92
+      ],
+      "turn": 110,
+      "flag": "england",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     }
+    ],
+    "gulls": [
+     2,
+     16,
+     9
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -15,
+        -1,
+        1.8
+       ],
+       [
+        2,
+        34,
+        8
+       ]
+      ],
+      [
+       1,
+       [
+        -19,
+        -3,
+        2.4
+       ],
+       [
+        -5,
+        34,
+        8
+       ]
+      ]
+     ],
+     "lens": 24,
+     "shake": 0.12
+    },
+    "texts": [
+     {
+      "text": "THIRD",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.45,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "CARNATIC WAR",
+      "at": [
+       0,
+       0.75
+      ],
+      "size": 0.212,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.3
+     }
+    ]
+   },
+   "audio": "voice/s01.wav"
+  },
+  {
+   "id": "s02",
+   "line": "The English move first. In seventeen fifty-seven, they capture Chandernagore, the French base in Bengal.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "light": "cloud",
+    "ground": "soil",
+    "build": [
+     [
+      "fort",
+      0,
+      25,
+      34,
+      5.5,
+      "france",
+      "brick"
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "redcoat",
+       "sepoy_red"
+      ],
+      "do": "charge",
+      "hold": "musket_up",
+      "n": 40,
+      "box": [
+       -9,
+       9,
+       -5,
+       11
+      ],
+      "to": [
+       0,
+       22
+      ],
+      "line": 20.5,
+      "rate": 1.05,
+      "gap": 1.0
+     },
+     {
+      "who": [
+       "whitecoat"
+      ],
+      "do": "charge",
+      "hold": "musket_up",
+      "rate": 0.9,
+      "move": 0,
+      "spots": [
+       [
+        -3.2,
+        21.4,
+        180
+       ],
+       [
+        -1.6,
+        21.0,
+        176
+       ],
+       [
+        0,
+        21.4,
+        184
+       ],
+       [
+        1.7,
+        21.1,
+        180
+       ],
+       [
+        3.4,
+        21.5,
+        176
+       ]
+      ]
+     }
+    ],
+    "guns": [
+     [
+      -9,
+      23.6,
+      6.6,
+      -0.1,
+      -1,
+      0.08,
+      1.1
+     ],
+     [
+      9,
+      23.6,
+      6.6,
+      0.1,
+      -1,
+      0.3,
+      1.1
+     ],
+     [
+      -5,
+      23.6,
+      6.6,
+      0,
+      -1,
+      0.52,
+      1.1
+     ],
+     [
+      12,
+      23.6,
+      6.6,
+      0,
+      -1,
+      0.72,
+      1.1
+     ]
+    ],
+    "hits": [
+     [
+      -5.5,
+      6,
+      0.12,
+      1.1
+     ],
+     [
+      5.8,
+      9,
+      0.36,
+      1.2
+     ],
+     [
+      -3.0,
+      12,
+      0.58,
+      1.1
+     ],
+     [
+      6.5,
+      4,
+      0.78,
+      1.0
+     ]
+    ],
+    "dust": [
+     [
+      0,
+      8,
+      0.2,
+      14,
+      11,
+      9,
+      0.8,
+      1.5
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      22,
+      1,
+      10,
+      16,
+      4,
+      5,
+      3
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -9,
+        -2,
+        6.5
+       ],
+       [
+        1,
+        18,
+        2.5
+       ]
+      ],
+      [
+       1,
+       [
+        -7,
+        2,
+        5.5
+       ],
+       [
+        1,
+        20,
+        2.8
+       ]
+      ]
+     ],
+     "lens": 25,
+     "shake": 0.08
+    },
+    "fire": [
+     [
+      -13,
+      34,
+      7.5,
+      3.4,
+      -1
+     ],
+     [
+      11,
+      36,
+      7.5,
+      3.8,
+      0.2
+     ]
+    ],
+    "texts": [
+     {
+      "text": "CHANDERNAGORE 1757",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.142,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s02.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.08,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.3,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.52,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.72,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "line": "In seventeen fifty-eight, a new French commander lands. Count de Lally.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "shore",
+    "light": "day",
+    "ships": [
+     {
+      "kind": "great",
+      "at": [
+       -8,
+       36
+      ],
+      "turn": 80,
+      "flag": "france"
+     },
+     {
+      "kind": "great",
+      "at": [
+       18,
+       54
+      ],
+      "turn": 85,
+      "flag": "france"
+     }
+    ],
+    "build": [
+     [
+      "palms",
+      [
+       -9,
+       -9,
+       9
+      ],
+      [
+       -13,
+       -7,
+       8
+      ],
+      [
+       9.5,
+       -8,
+       10
+      ],
+      [
+       13,
+       -9,
+       8.5
+      ],
+      [
+       18,
+       -7,
+       9
+      ]
+     ]
+    ],
+    "actors": [
+     {
+      "who": "fr_officer",
+      "at": [
+       0,
+       -7.2
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        0.8,
+        [
+         0,
+         -10.2
+        ]
+       ],
+       [
+        0.62,
+        "point",
+        0.5
+       ]
+      ],
+      "hold": "sword"
+     },
+     {
+      "who": "blue_officer",
+      "at": [
+       1.2,
+       -6.4
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        0.8,
+        [
+         1.2,
+         -9.2
+        ]
+       ],
+       [
+        0.62,
+        "idle",
+        0.4
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": "whitecoat",
+      "do": "idle",
+      "hold": "musket_up",
+      "spots": [
+       [
+        -2.2,
+        -6.6,
+        180
+       ],
+       [
+        -3.1,
+        -6.2,
+        180
+       ],
+       [
+        -1.4,
+        -5.6,
+        180
+       ],
+       [
+        2.5,
+        -6.0,
+        180
+       ],
+       [
+        3.4,
+        -5.6,
+        180
+       ]
+      ]
+     }
+    ],
+    "gulls": [
+     2,
+     14,
+     8
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -0.7,
+        -15.2,
+        2.3
+       ],
+       [
+        0.35,
+        -8,
+        2.4
+       ]
+      ],
+      [
+       1,
+       [
+        0.5,
+        -14.2,
+        2.2
+       ],
+       [
+        0.45,
+        -8,
+        2.35
+       ]
+      ]
+     ],
+     "lens": 28
+    },
+    "texts": [
+     {
+      "text": "COUNT DE LALLY",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.182,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s03.wav"
+  },
+  {
+   "id": "s04",
+   "line": "He quickly captures Fort Saint David from the English.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "light": "late",
+    "ground": "soil",
+    "build": [
+     [
+      "wall",
+      0,
+      25,
+      60,
+      7,
+      "lime",
+      0,
+      1
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "whitecoat",
+       "sepoy_blue"
+      ],
+      "do": "charge",
+      "hold": "musket_up",
+      "n": 40,
+      "box": [
+       -9,
+       9,
+       -5,
+       11
+      ],
+      "to": [
+       0,
+       22
+      ],
+      "line": 20.5,
+      "rate": 1.05,
+      "gap": 1.0
+     },
+     {
+      "who": [
+       "redcoat"
+      ],
+      "do": "charge",
+      "hold": "musket_up",
+      "rate": 0.9,
+      "move": 0,
+      "spots": [
+       [
+        -3.2,
+        21.4,
+        180
+       ],
+       [
+        -1.6,
+        21.0,
+        176
+       ],
+       [
+        0,
+        21.4,
+        184
+       ],
+       [
+        1.7,
+        21.1,
+        180
+       ],
+       [
+        3.4,
+        21.5,
+        176
+       ]
+      ]
+     }
+    ],
+    "guns": [
+     [
+      -9,
+      23.6,
+      6.6,
+      -0.1,
+      -1,
+      0.08,
+      1.1
+     ],
+     [
+      9,
+      23.6,
+      6.6,
+      0.1,
+      -1,
+      0.3,
+      1.1
+     ],
+     [
+      -5,
+      23.6,
+      6.6,
+      0,
+      -1,
+      0.52,
+      1.1
+     ],
+     [
+      12,
+      23.6,
+      6.6,
+      0,
+      -1,
+      0.72,
+      1.1
+     ]
+    ],
+    "hits": [
+     [
+      -5.5,
+      6,
+      0.12,
+      1.1
+     ],
+     [
+      5.8,
+      9,
+      0.36,
+      1.2
+     ],
+     [
+      -3.0,
+      12,
+      0.58,
+      1.1
+     ],
+     [
+      6.5,
+      4,
+      0.78,
+      1.0
+     ]
+    ],
+    "dust": [
+     [
+      0,
+      8,
+      0.2,
+      14,
+      11,
+      9,
+      0.8,
+      1.5
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      22,
+      1,
+      10,
+      16,
+      4,
+      5,
+      3
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.4,
+        -9.5,
+        2.9
+       ],
+       [
+        0,
+        20,
+        4.2
+       ]
+      ],
+      [
+       1,
+       [
+        1.0,
+        -4.5,
+        2.3
+       ],
+       [
+        0,
+        20,
+        4.0
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.09
+    },
+    "fire": [
+     [
+      -13,
+      34,
+      7.5,
+      3.4,
+      -1
+     ],
+     [
+      11,
+      36,
+      7.5,
+      3.8,
+      0.2
+     ]
+    ],
+    "texts": [
+     {
+      "text": "FORT ST DAVID",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.196,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s04.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.08,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.3,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.52,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.72,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "line": "Then he makes a mistake. He calls Bussy, his best general, away from Hyderabad, and loses French power there.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "dusk",
+    "build": [
+     [
+      "palms",
+      10,
+      -30,
+      30,
+      26,
+      60
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sepoy_blue",
+       "whitecoat"
+      ],
+      "do": "march",
+      "hold": "musket_up",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "fr_officer",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -4.2,
+        1.5,
+        3.4
+       ],
+       [
+        0,
+        13,
+        1.2
+       ]
+      ],
+      [
+       1,
+       [
+        -4.6,
+        0.6,
+        3.1
+       ],
+       [
+        0,
+        12,
+        1.2
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "riders": [
+     {
+      "at": [
+       2.6,
+       8.0
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       4.1,
+       11.2
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       2.6,
+       14.4
+      ],
+      "turn": 180,
+      "v": 1.4
+     }
+    ]
+   },
+   "audio": "voice/s05.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "line": "At sea, the English navy wears the French fleet down, until it sails away for good.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "cloud",
+    "wave": 1.0,
+    "ships": [
+     {
+      "kind": "great",
+      "at": [
+       -13,
+       30
+      ],
+      "turn": 4,
+      "flag": "england",
+      "cross": 0,
+      "guns": [
+       0.05,
+       0.2,
+       0.36,
+       0.55,
+       0.74
+      ],
+      "side": 1,
+      "knots": 0.8,
+      "gz": 3.4
+     },
+     {
+      "kind": "galleon",
+      "at": [
+       13,
+       36
+      ],
+      "turn": 176,
+      "flag": "france",
+      "cross": 0,
+      "guns": [
+       0.28,
+       0.44,
+       0.63
+      ],
+      "side": 1,
+      "knots": 0.6,
+      "fire": -1,
+      "gz": 3.2,
+      "sink": 0.25
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       -36,
+       66
+      ],
+      "turn": 12,
+      "flag": "england",
+      "cross": 0,
+      "guns": [
+       0.1,
+       0.41,
+       0.79
+      ],
+      "side": 1,
+      "knots": 0.6
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       34,
+       72
+      ],
+      "turn": 172,
+      "flag": "france",
+      "cross": 0,
+      "guns": [
+       0.32,
+       0.67
+      ],
+      "side": 1,
+      "knots": 0.5,
+      "fire": 0.35
+     }
+    ],
+    "dhows": [],
+    "smoke": [
+     [
+      0,
+      44,
+      1,
+      14,
+      34,
+      14,
+      4,
+      4
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -3,
+        -8,
+        3.6
+       ],
+       [
+        1,
+        32,
+        7
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        -4,
+        3.0
+       ],
+       [
+        3,
+        32,
+        6.5
+       ]
+      ]
+     ],
+     "lens": 24,
+     "shake": 0.12
+    }
+   },
+   "audio": "voice/s06.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.05,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.2,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.36,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.55,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.74,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "line": "January the twenty-second, seventeen sixty. At Wandiwash, Eyre Coote's redcoats face Lally.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "day",
+    "build": [
+     [
+      "palms",
+      9,
+      -46,
+      46,
+      48,
+      80
+     ]
+    ],
+    "crowds": [
+     {
+      "who": "redcoat",
+      "do": "aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.5,
+       4.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": "sepoy_red",
+      "do": "kneel_aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.0,
+       5.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": "redcoat",
+      "do": "load",
+      "hold": "musket",
+      "rate": 0.5,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.2,
+       2.7
+      ],
+      "spread": 0
+     },
+     {
+      "who": [
+       "whitecoat"
+      ],
+      "do": "aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       13,
+       2,
+       1.0,
+       1.2,
+       0,
+       26
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "volley": [],
+    "dust": [
+     [
+      0,
+      24,
+      0.2,
+      14,
+      15,
+      8,
+      1.0,
+      2.0
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      9,
+      0.6,
+      7,
+      10,
+      3,
+      1.2,
+      1.5
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -7.4,
+        2.2,
+        1.7
+       ],
+       [
+        1.0,
+        7.0,
+        1.2
+       ]
+      ],
+      [
+       1,
+       [
+        -6.8,
+        3.2,
+        1.7
+       ],
+       [
+        1.6,
+        9.0,
+        1.2
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.06
+    },
+    "actors": [
+     {
+      "who": "red_officer",
+      "at": [
+       3.0,
+       5.4
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "cheer",
+        0.7
+       ],
+       [
+        0.5,
+        "point",
+        0.6
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "texts": [
+     {
+      "text": "WANDIWASH",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.283,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "22 JANUARY 1760",
+      "at": [
+       0,
+       0.73
+      ],
+      "size": 0.17,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.35
+     }
+    ]
+   },
+   "audio": "voice/s07.wav"
+  },
+  {
+   "id": "s08",
+   "line": "An English shot hits a French powder cart. It explodes, and the line is torn open.",
+   "hold": 0.7,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "smoke",
+    "build": [
+     [
+      "goods",
+      [
+       "barrels",
+       -1.2,
+       25.5,
+       0
+      ],
+      [
+       "crate",
+       0.6,
+       26,
+       20
+      ]
+     ],
+     [
+      "palms",
+      9,
+      -46,
+      46,
+      48,
+      80
+     ]
+    ],
+    "crowds": [
+     {
+      "who": "redcoat",
+      "do": "aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.5,
+       4.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": "sepoy_red",
+      "do": "kneel_aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.0,
+       5.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": [
+       "whitecoat"
+      ],
+      "do": "aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       13,
+       2,
+       1.0,
+       1.2,
+       0,
+       26
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "volley": [
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.05,
+      "n": 5,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.75,
+      "n": 5,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -6,
+       6
+      ],
+      "y": 25.4,
+      "dir": -1,
+      "t": 0.16999999999999998,
+      "n": 6,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -6,
+       6
+      ],
+      "y": 25.4,
+      "dir": -1,
+      "t": 0.87,
+      "n": 6,
+      "size": 0.5
+     }
+    ],
+    "dust": [
+     [
+      0,
+      24,
+      0.2,
+      14,
+      15,
+      8,
+      1.0,
+      2.0
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      9,
+      0.6,
+      7,
+      10,
+      3,
+      1.2,
+      1.5
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        4.6,
+        0.4,
+        1.9
+       ],
+       [
+        -2.5,
+        13,
+        1.3
+       ]
+      ],
+      [
+       1,
+       [
+        4.1,
+        1.6,
+        1.8
+       ],
+       [
+        -2.0,
+        14,
+        1.3
+       ]
+      ]
+     ],
+     "lens": 27,
+     "shake": 0.06
+    },
+    "actors": [
+     {
+      "who": "red_officer",
+      "at": [
+       3.0,
+       5.4
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "cheer",
+        0.7
+       ],
+       [
+        0.5,
+        "point",
+        0.6
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "guns": [
+     [
+      -0.6,
+      24.5,
+      1.5,
+      0.02,
+      -0.3,
+      0.3,
+      3.6
+     ],
+     [
+      -0.4,
+      25,
+      2.5,
+      0.4,
+      0.2,
+      0.33,
+      3.4
+     ],
+     [
+      -1.4,
+      25,
+      1.6,
+      -0.8,
+      -0.2,
+      0.36,
+      3.0
+     ]
+    ],
+    "fire": [
+     [
+      -0.8,
+      25.5,
+      0.6,
+      3.0,
+      0.31
+     ],
+     [
+      1.6,
+      26.5,
+      0.4,
+      2.0,
+      0.4
+     ]
+    ]
+   },
+   "audio": "voice/s08.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.3,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.05,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.75,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.17,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.87,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "line": "Coote charges. The French are broken, and Bussy is taken prisoner.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "late",
+    "build": [
+     [
+      "cannon",
+      [
+       -3.6,
+       9,
+       40
+      ],
+      [
+       4.4,
+       10,
+       -60
+      ]
+     ],
+     [
+      "palms",
+      8,
+      -36,
+      36,
+      34,
+      60
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      14,
+      0.6,
+      9,
+      11,
+      4,
+      1.4,
+      2
+     ]
+    ],
+    "fire": [
+     [
+      5.5,
+      17,
+      0.4,
+      1.8,
+      -1
+     ]
+    ],
+    "actors": [
+     {
+      "who": "fr_officer",
+      "at": [
+       -0.65,
+       4.4
+      ],
+      "turn": -80,
+      "play": [
+       [
+        0,
+        "idle",
+        0.4
+       ],
+       [
+        0.3,
+        "present",
+        0.4
+       ],
+       [
+        0.7,
+        "bow",
+        0.4
+       ]
+      ],
+      "hold": "sword"
+     },
+     {
+      "who": "red_officer",
+      "at": [
+       0.85,
+       4.4
+      ],
+      "turn": 80,
+      "play": [
+       [
+        0,
+        "talk",
+        0.6
+       ],
+       [
+        0.5,
+        "present",
+        0.5
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": "redcoat",
+      "do": "idle",
+      "hold": "musket_up",
+      "spots": [
+       [
+        -2.0,
+        5.6,
+        -100
+       ],
+       [
+        -1.2,
+        6.6,
+        175
+       ],
+       [
+        0.5,
+        6.7,
+        180
+       ],
+       [
+        1.8,
+        6.1,
+        130
+       ],
+       [
+        2.7,
+        5.0,
+        100
+       ],
+       [
+        -2.7,
+        4.6,
+        -85
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        0.7,
+        -1.2,
+        1.7
+       ],
+       [
+        0,
+        6,
+        1.5
+       ]
+      ],
+      [
+       1,
+       [
+        0.2,
+        -0.1,
+        1.65
+       ],
+       [
+        0,
+        6,
+        1.45
+       ]
+      ]
+     ],
+     "lens": 28
+    }
+   },
+   "audio": "voice/s09.wav"
+  },
+  {
+   "id": "s10",
+   "line": "Next, the English surround Pondicherry. In January seventeen sixty-one, starving, it surrenders.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "late",
+    "build": [
+     [
+      "fort",
+      0,
+      26,
+      34,
+      5.5,
+      "company",
+      "white"
+     ],
+     [
+      "flag",
+      "company",
+      0.9,
+      6.2,
+      7.6,
+      1.45,
+      [
+       0.1,
+       0.7
+      ]
+     ],
+     [
+      "palms",
+      6,
+      -40,
+      40,
+      44,
+      70
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "redcoat",
+       "sepoy_red"
+      ],
+      "do": "cheer",
+      "hold": "musket_up",
+      "rate": 0.6,
+      "spots": [
+       [
+        -3.6,
+        5.0,
+        -50
+       ],
+       [
+        -3.0,
+        6.4,
+        -70
+       ],
+       [
+        -4.3,
+        7.4,
+        -80
+       ],
+       [
+        -2.6,
+        8.2,
+        -110
+       ],
+       [
+        3.6,
+        5.2,
+        55
+       ],
+       [
+        3.2,
+        6.8,
+        80
+       ],
+       [
+        4.4,
+        7.6,
+        90
+       ],
+       [
+        2.9,
+        8.8,
+        120
+       ],
+       [
+        -4.8,
+        5.8,
+        -60
+       ],
+       [
+        4.9,
+        6.1,
+        64
+       ]
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "red_officer",
+      "at": [
+       -0.2,
+       4.3
+      ],
+      "turn": -20,
+      "play": [
+       [
+        0,
+        "point",
+        0.5
+       ],
+       [
+        0.55,
+        "cheer",
+        0.6
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -0.6,
+        -2.4,
+        1.3
+       ],
+       [
+        0.5,
+        8,
+        3.3
+       ]
+      ],
+      [
+       1,
+       [
+        -0.4,
+        -1.6,
+        1.35
+       ],
+       [
+        0.6,
+        8,
+        4.0
+       ]
+      ]
+     ],
+     "lens": 25
+    },
+    "texts": [
+     {
+      "text": "PONDICHERRY 1761",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s10.wav"
+  },
+  {
+   "id": "s11",
+   "line": "In France, Lally was blamed for it all. He was put on trial, and beheaded.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "room",
+    "style": "oak",
+    "light": "day",
+    "arms": "france",
+    "build": [
+     [
+      "table",
+      0,
+      5.2,
+      0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "jesuit2",
+      "at": [
+       -0.9,
+       6.1
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "read",
+        0.4
+       ]
+      ],
+      "hold": "charter"
+     },
+     {
+      "who": "dupleix",
+      "at": [
+       0.1,
+       6.2
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "point",
+        0.6
+       ],
+       [
+        0.6,
+        "idle",
+        0.4
+       ]
+      ]
+     },
+     {
+      "who": "blue_officer",
+      "at": [
+       1.1,
+       6.1
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "idle",
+        0.4
+       ]
+      ]
+     },
+     {
+      "who": "fr_officer",
+      "at": [
+       0.0,
+       2.4
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.7
+       ],
+       [
+        0.55,
+        "idle",
+        0.4
+       ]
+      ]
+     },
+     {
+      "who": "whitecoat",
+      "at": [
+       -1.3,
+       2.2
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "idle",
+        0.2
+       ]
+      ],
+      "hold": "musket_up"
+     },
+     {
+      "who": "whitecoat",
+      "at": [
+       1.3,
+       2.2
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "idle",
+        0.2
+       ]
+      ],
+      "hold": "musket_up"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.0,
+        -2.6,
+        1.8
+       ],
+       [
+        0,
+        5,
+        1.5
+       ]
+      ],
+      [
+       1,
+       [
+        0.5,
+        -1.2,
+        1.7
+       ],
+       [
+        0,
+        5,
+        1.45
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "texts": [
+     {
+      "text": "LALLY 1766",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.255,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s11.wav"
+  },
+  {
+   "id": "s12",
+   "line": "The peace of seventeen sixty-three gave France its towns back. But never its army, or its dream.",
+   "hold": 1.8,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "dusk",
+    "build": [
+     [
+      "flag",
+      "france",
+      0.9,
+      6.2,
+      7.6,
+      1.45,
+      [
+       0.0,
+       0.01
+      ]
+     ],
+     [
+      "palms",
+      6,
+      -40,
+      40,
+      44,
+      70
+     ],
+     [
+      "shed",
+      0,
+      14,
+      15,
+      6,
+      3.3,
+      0,
+      1
+     ]
+    ],
+    "crowds": [],
+    "actors": [],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -0.6,
+        -2.4,
+        1.3
+       ],
+       [
+        0.5,
+        8,
+        3.3
+       ]
+      ],
+      [
+       1,
+       [
+        -0.4,
+        -1.6,
+        1.35
+       ],
+       [
+        0.6,
+        8,
+        4.0
+       ]
+      ]
+     ],
+     "lens": 25
+    },
+    "texts": [
+     {
+      "text": "WANDIWASH 1760",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.182,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "PONDICHERRY 1761",
+      "at": [
+       0,
+       0.73
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.3
+     },
+     {
+      "text": "PEACE OF PARIS 1763",
+      "at": [
+       0,
+       0.6
+      ],
+      "size": 0.134,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.45
+     }
+    ]
+   },
+   "audio": "voice/s12.wav"
+  }
+ ],
+ "sources": [
+  {
+   "title": "A Brief History of Modern India (Rajiv Ahir), chapter 3",
+   "url": ""
+  },
+  {
+   "title": "Battle of Wandiwash",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Wandiwash"
+  },
+  {
+   "title": "Comte de Lally",
+   "url": "https://en.wikipedia.org/wiki/Thomas_Arthur,_comte_de_Lally"
+  }
+ ],
+ "tags": [
+  "Third Carnatic War",
+  "Battle of Wandiwash",
+  "Eyre Coote",
+  "Count de Lally",
+  "Pondicherry",
+  "Modern Indian History",
+  "UPSC history",
+  "SSC history"
+ ]
+}

@@ -62,6 +62,7 @@ def hdri(asset):
 
 
 # --------------------------------------------------------------- materials
+DYE = 0.0      # extra depth of dye, so that dark reds do not wash out to pink
 VARY = 1.0     # how much the dye differs from one object to the next; lower it for uniforms and masonry
 
 
@@ -115,7 +116,7 @@ def pbr(name, asset, scale=1.0, tint=None, tint_mix=0.0, rough_add=0.0, metallic
         l.new(mr.outputs[0], dye.inputs["Scale"])
         mix = n.new("ShaderNodeMix")
         mix.data_type = "RGBA"
-        mix.inputs["Factor"].default_value = tint_mix
+        mix.inputs["Factor"].default_value = min(1, tint_mix + DYE)
         l.new(col, mix.inputs[6])
         l.new(dye.outputs[0], hs.inputs["Color"])
         l.new(hs.outputs[0], mix.inputs[7])

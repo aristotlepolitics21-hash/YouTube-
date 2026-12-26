@@ -543,7 +543,7 @@ ACTIONS = {
                                 bend=8, nod=22, leg={"R": 8, "L": -8}, knee=5, grip=75),
     "present": lambda u, q=0: dict(arm={"R": 46, "L": 44}, elbow={"R": 60, "L": 60}, roll=50, out=4, bend=12 + 2 * math.sin(2 * math.pi * u), nod=10, grip=20, leg={"R": 8, "L": -6}, knee=6),
     "salaam": lambda u, q=0: dict(bend=26 + 3 * math.sin(2 * math.pi * u), nod=14, arm={"R": 62, "L": 6}, elbow={"R": 112, "L": 14}, roll={"R": 30, "L": 0}, knee=6, leg=4, grip=10),
-    "read": lambda u, q=0: dict(arm=44, elbow=66, roll=38, nod=20, bend=4, look=6 * math.sin(2 * math.pi * u), leg={"R": 5, "L": -5}, knee=4, grip=55),
+    "read": lambda u, q=0: dict(arm=22, elbow=78, roll=38, nod=26, bend=4, look=6 * math.sin(2 * math.pi * u), leg={"R": 5, "L": -5}, knee=4, grip=55),
     "kneel": lambda u, q=0: dict(leg={"R": -5, "L": 85}, knee={"R": 95, "L": 85}, ankle={"R": -35, "L": 0}, bend=16, nod=22, arm=30, elbow=60, roll=30, grip=30),
     "look_out": lambda u, q=0: dict(arm={"R": 72, "L": 20}, elbow={"R": 118, "L": 60}, roll={"R": 40, "L": 0}, leg={"R": 18, "L": -10}, knee={"R": 14, "L": 2}, bend=5,
                                     look=9 * math.sin(math.pi * u), grip={"R": 10, "L": 60}),

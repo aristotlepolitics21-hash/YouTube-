@@ -1,0 +1,2371 @@
+{
+ "title": "1,000 Men Beat 10,000 at Adyar | Modern Indian History Ep. 11",
+ "slug": "ep11-first-carnatic-war",
+ "description": "The First Carnatic War: the French take Madras in 1746, Clive escapes, and the battle of Adyar changes Indian warfare. A dramatised 3D film.",
+ "render": {
+  "width": 540,
+  "height": 960,
+  "samples": 6,
+  "fps": 12
+ },
+ "output_fps": 24,
+ "voice": {
+  "piper_voice": "en_US-ryan-high",
+  "length_scale": 1.0,
+  "sentence_silence": 0.25,
+  "pronunciations": {}
+ },
+ "music_mood": "epic",
+ "shots": [
+  {
+   "id": "s01",
+   "line": "The seventeen forties. In Europe, Britain and France are at war.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "grass",
+    "light": "cloud",
+    "build": [
+     [
+      "palms",
+      9,
+      -46,
+      46,
+      48,
+      80
+     ]
+    ],
+    "crowds": [
+     {
+      "who": "redcoat",
+      "do": "aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.5,
+       4.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": "redcoat",
+      "do": "kneel_aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.0,
+       5.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": "redcoat",
+      "do": "load",
+      "hold": "musket",
+      "rate": 0.5,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.2,
+       2.7
+      ],
+      "spread": 0
+     },
+     {
+      "who": [
+       "whitecoat"
+      ],
+      "do": "aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       13,
+       2,
+       1.0,
+       1.2,
+       0,
+       26
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "volley": [
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.1,
+      "n": 5,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.45,
+      "n": 5,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.8,
+      "n": 5,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -6,
+       6
+      ],
+      "y": 25.4,
+      "dir": -1,
+      "t": 0.22,
+      "n": 6,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -6,
+       6
+      ],
+      "y": 25.4,
+      "dir": -1,
+      "t": 0.5700000000000001,
+      "n": 6,
+      "size": 0.5
+     }
+    ],
+    "dust": [
+     [
+      0,
+      24,
+      0.2,
+      14,
+      15,
+      8,
+      1.0,
+      2.0
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      9,
+      0.6,
+      7,
+      10,
+      3,
+      1.2,
+      1.5
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        4.6,
+        0.4,
+        1.9
+       ],
+       [
+        -2.5,
+        13,
+        1.3
+       ]
+      ],
+      [
+       1,
+       [
+        4.1,
+        1.6,
+        1.8
+       ],
+       [
+        -2.0,
+        14,
+        1.3
+       ]
+      ]
+     ],
+     "lens": 27,
+     "shake": 0.06
+    },
+    "actors": [
+     {
+      "who": "red_officer",
+      "at": [
+       3.0,
+       5.4
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "cheer",
+        0.7
+       ],
+       [
+        0.5,
+        "point",
+        0.6
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "texts": [
+     {
+      "text": "FIRST",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.45,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "CARNATIC WAR",
+      "at": [
+       0,
+       0.75
+      ],
+      "size": 0.212,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.3
+     }
+    ]
+   },
+   "audio": "voice/s01.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.1,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.45,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.8,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.22,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.57,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "line": "In India, their trading posts sit on the same coast. English Madras, and French Pondicherry.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "day",
+    "build": [
+     [
+      "fort",
+      0,
+      26,
+      34,
+      5.5,
+      "france",
+      "white"
+     ],
+     [
+      "flag",
+      "france",
+      0.9,
+      6.2,
+      7.6,
+      1.45,
+      [
+       0.1,
+       0.7
+      ]
+     ],
+     [
+      "palms",
+      6,
+      -40,
+      40,
+      44,
+      70
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "whitecoat"
+      ],
+      "do": "cheer",
+      "hold": "musket_up",
+      "rate": 0.6,
+      "spots": [
+       [
+        -3.6,
+        5.0,
+        -50
+       ],
+       [
+        -3.0,
+        6.4,
+        -70
+       ],
+       [
+        -4.3,
+        7.4,
+        -80
+       ],
+       [
+        -2.6,
+        8.2,
+        -110
+       ],
+       [
+        3.6,
+        5.2,
+        55
+       ],
+       [
+        3.2,
+        6.8,
+        80
+       ],
+       [
+        4.4,
+        7.6,
+        90
+       ],
+       [
+        2.9,
+        8.8,
+        120
+       ],
+       [
+        -4.8,
+        5.8,
+        -60
+       ],
+       [
+        4.9,
+        6.1,
+        64
+       ]
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "fr_officer",
+      "at": [
+       -0.2,
+       4.3
+      ],
+      "turn": -20,
+      "play": [
+       [
+        0,
+        "point",
+        0.5
+       ],
+       [
+        0.55,
+        "cheer",
+        0.6
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -0.6,
+        -2.4,
+        1.3
+       ],
+       [
+        0.5,
+        8,
+        3.3
+       ]
+      ],
+      [
+       1,
+       [
+        -0.4,
+        -1.6,
+        1.35
+       ],
+       [
+        0.6,
+        8,
+        4.0
+       ]
+      ]
+     ],
+     "lens": 25
+    },
+    "texts": [
+     {
+      "text": "MADRAS",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.32,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "PONDICHERRY",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.232,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s02.wav"
+  },
+  {
+   "id": "s03",
+   "line": "In seventeen forty-five, the English navy strikes first, against French ships.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "late",
+    "wave": 1.0,
+    "ships": [
+     {
+      "kind": "great",
+      "at": [
+       -13,
+       30
+      ],
+      "turn": 4,
+      "flag": "england",
+      "cross": 0,
+      "guns": [
+       0.05,
+       0.2,
+       0.36,
+       0.55,
+       0.74
+      ],
+      "side": 1,
+      "knots": 0.8,
+      "gz": 3.4
+     },
+     {
+      "kind": "galleon",
+      "at": [
+       13,
+       36
+      ],
+      "turn": 176,
+      "flag": "france",
+      "cross": 0,
+      "guns": [
+       0.28,
+       0.44,
+       0.63
+      ],
+      "side": 1,
+      "knots": 0.6,
+      "fire": -1,
+      "gz": 3.2,
+      "sink": 0.25
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       -36,
+       66
+      ],
+      "turn": 12,
+      "flag": "england",
+      "cross": 0,
+      "guns": [
+       0.1,
+       0.41,
+       0.79
+      ],
+      "side": 1,
+      "knots": 0.6
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       34,
+       72
+      ],
+      "turn": 172,
+      "flag": "france",
+      "cross": 0,
+      "guns": [
+       0.32,
+       0.67
+      ],
+      "side": 1,
+      "knots": 0.5,
+      "fire": 0.35
+     }
+    ],
+    "dhows": [],
+    "smoke": [
+     [
+      0,
+      44,
+      1,
+      14,
+      34,
+      14,
+      4,
+      4
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -26,
+        2,
+        6
+       ],
+       [
+        6,
+        36,
+        6
+       ]
+      ],
+      [
+       1,
+       [
+        -22,
+        6,
+        5
+       ],
+       [
+        9,
+        36,
+        5.5
+       ]
+      ]
+     ],
+     "lens": 25,
+     "shake": 0.12
+    },
+    "texts": [
+     {
+      "text": "1745",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.51,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s03.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.05,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.2,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.36,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.55,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.74,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "line": "Dupleix calls for help. La Bourdonnais sails in from Mauritius with a fleet.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "day",
+    "wave": 1.2,
+    "ships": [
+     {
+      "kind": "great",
+      "at": [
+       -3,
+       30
+      ],
+      "turn": 118,
+      "flag": "france",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     },
+     {
+      "kind": "galleon",
+      "at": [
+       20,
+       58
+      ],
+      "turn": 112,
+      "flag": "france",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     },
+     {
+      "kind": "great",
+      "at": [
+       -34,
+       66
+      ],
+      "turn": 120,
+      "flag": "france",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     },
+     {
+      "kind": "galleon",
+      "at": [
+       48,
+       92
+      ],
+      "turn": 110,
+      "flag": "france",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     }
+    ],
+    "gulls": [
+     2,
+     16,
+     9
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        8,
+        -8,
+        2.4
+       ],
+       [
+        3,
+        30,
+        8.5
+       ]
+      ],
+      [
+       1,
+       [
+        1,
+        -4,
+        3.4
+       ],
+       [
+        -5,
+        30,
+        8.0
+       ]
+      ]
+     ],
+     "lens": 25,
+     "shake": 0.1
+    },
+    "texts": [
+     {
+      "text": "LA BOURDONNAIS",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.182,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s04.wav"
+  },
+  {
+   "id": "s05",
+   "line": "In September seventeen forty-six, the French shell Madras until it gives up.",
+   "hold": 0.6,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "light": "smoke",
+    "ground": "soil",
+    "build": [
+     [
+      "fort",
+      0,
+      25,
+      34,
+      5.5,
+      "company",
+      "white"
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "whitecoat"
+      ],
+      "do": "charge",
+      "hold": "musket_up",
+      "n": 40,
+      "box": [
+       -9,
+       9,
+       -5,
+       11
+      ],
+      "to": [
+       0,
+       22
+      ],
+      "line": 20.5,
+      "rate": 1.05,
+      "gap": 1.0
+     },
+     {
+      "who": [
+       "redcoat"
+      ],
+      "do": "charge",
+      "hold": "musket_up",
+      "rate": 0.9,
+      "move": 0,
+      "spots": [
+       [
+        -3.2,
+        21.4,
+        180
+       ],
+       [
+        -1.6,
+        21.0,
+        176
+       ],
+       [
+        0,
+        21.4,
+        184
+       ],
+       [
+        1.7,
+        21.1,
+        180
+       ],
+       [
+        3.4,
+        21.5,
+        176
+       ]
+      ]
+     }
+    ],
+    "guns": [
+     [
+      -9,
+      23.6,
+      6.6,
+      -0.1,
+      -1,
+      0.08,
+      1.1
+     ],
+     [
+      9,
+      23.6,
+      6.6,
+      0.1,
+      -1,
+      0.3,
+      1.1
+     ],
+     [
+      -5,
+      23.6,
+      6.6,
+      0,
+      -1,
+      0.52,
+      1.1
+     ],
+     [
+      12,
+      23.6,
+      6.6,
+      0,
+      -1,
+      0.72,
+      1.1
+     ]
+    ],
+    "hits": [
+     [
+      -5.5,
+      6,
+      0.12,
+      1.1
+     ],
+     [
+      5.8,
+      9,
+      0.36,
+      1.2
+     ],
+     [
+      -3.0,
+      12,
+      0.58,
+      1.1
+     ],
+     [
+      6.5,
+      4,
+      0.78,
+      1.0
+     ]
+    ],
+    "dust": [
+     [
+      0,
+      8,
+      0.2,
+      14,
+      11,
+      9,
+      0.8,
+      1.5
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      22,
+      1,
+      10,
+      16,
+      4,
+      5,
+      3
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.4,
+        -9.5,
+        2.9
+       ],
+       [
+        0,
+        20,
+        4.2
+       ]
+      ],
+      [
+       1,
+       [
+        1.0,
+        -4.5,
+        2.3
+       ],
+       [
+        0,
+        20,
+        4.0
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.09
+    },
+    "fire": [
+     [
+      -13,
+      34,
+      7.5,
+      3.4,
+      -1
+     ],
+     [
+      11,
+      36,
+      7.5,
+      3.8,
+      0.2
+     ]
+    ],
+    "texts": [
+     {
+      "text": "MADRAS FALLS",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.212,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "1746",
+      "at": [
+       0,
+       0.73
+      ],
+      "size": 0.45,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.35
+     }
+    ]
+   },
+   "audio": "voice/s05.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.08,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.3,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.52,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.72,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "line": "One night, a young English clerk slips out of the city in disguise. His name is Robert Clive.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "paving",
+    "light": "night",
+    "build": [
+     [
+      "fort",
+      0,
+      17,
+      32,
+      5.5,
+      "france",
+      "white",
+      0,
+      null,
+      2.8
+     ],
+     [
+      "palms",
+      [
+       -8,
+       13,
+       9
+      ],
+      [
+       9,
+       12,
+       10
+      ]
+     ],
+     [
+      "goods",
+      [
+       "barrels",
+       3.6,
+       7.2,
+       0
+      ],
+      [
+       "crate",
+       2.7,
+       8.2,
+       30
+      ]
+     ]
+    ],
+    "actors": [
+     {
+      "who": "malabar",
+      "at": [
+       -0.6,
+       13.5
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.4,
+         7.6
+        ]
+       ],
+       [
+        0.75,
+        "look_out",
+        0.6
+       ]
+      ]
+     },
+     {
+      "who": "malabar3",
+      "at": [
+       0.4,
+       15.0
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         1.3,
+         9.0
+        ]
+       ],
+       [
+        0.8,
+        "idle",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "whitecoat",
+      "at": [
+       -4.6,
+       9.0
+      ],
+      "turn": 80,
+      "play": [
+       [
+        0,
+        "walk",
+        0.6,
+        [
+         -2.4,
+         9.2
+        ]
+       ],
+       [
+        0.6,
+        "idle",
+        0.3,
+        null,
+        100
+       ]
+      ],
+      "hold": "musket_up"
+     }
+    ],
+    "fire": [
+     [
+      -3.8,
+      12.5,
+      1.0,
+      0.7,
+      -1
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.6,
+        0.4,
+        1.5
+       ],
+       [
+        0,
+        12,
+        2.0
+       ]
+      ],
+      [
+       1,
+       [
+        1.9,
+        1.4,
+        1.5
+       ],
+       [
+        0.2,
+        11,
+        1.8
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "ROBERT CLIVE",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.212,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s06.wav"
+  },
+  {
+   "id": "s07",
+   "line": "Anwar-ud-din, the Nawab of the Carnatic, is furious. This war is on his land.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "white",
+    "light": "late",
+    "actors": [
+     {
+      "who": "nawab",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.18,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 104,
+          "L": 30
+         },
+         "elbow": {
+          "R": 12,
+          "L": 60
+         },
+         "out": {
+          "R": 8,
+          "L": 10
+         },
+         "grip": {
+          "R": 40,
+          "L": 70
+         },
+         "bend": 12,
+         "nod": 4
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "fr_officer",
+      "at": [
+       -0.2,
+       4.6
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.9
+       ],
+       [
+        0.34,
+        "idle",
+        0.5
+       ],
+       [
+        0.55,
+        "walk",
+        1.0,
+        [
+         -1.2,
+         0.6
+        ]
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble2",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        2.75,
+        3.1,
+        74
+       ],
+       [
+        3.1,
+        2.0,
+        78
+       ],
+       [
+        2.8,
+        0.8,
+        82
+       ]
+      ]
+     },
+     {
+      "who": "sowar",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -1.9,
+        -0.2,
+        1.15
+       ],
+       [
+        0.1,
+        7.6,
+        1.7
+       ]
+      ],
+      [
+       1,
+       [
+        -1.6,
+        1.0,
+        1.25
+       ],
+       [
+        0.1,
+        7.6,
+        1.65
+       ]
+      ]
+     ],
+     "lens": 28
+    },
+    "texts": [
+     {
+      "text": "ANWAR-UD-DIN",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.212,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s07.wav"
+  },
+  {
+   "id": "s08",
+   "line": "He sends his son Mahfuz Khan, with ten thousand men.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "late",
+    "build": [
+     [
+      "flag",
+      "mughal",
+      -3.4,
+      9,
+      6.5,
+      1.2
+     ],
+     [
+      "palms",
+      10,
+      -30,
+      30,
+      26,
+      60
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sowar",
+       "sowar2"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "grid": [
+       4,
+       9,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "noble2",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "riders": [
+     {
+      "at": [
+       2.6,
+       8.0
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       4.1,
+       11.2
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       2.6,
+       14.4
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       4.1,
+       17.6
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       2.6,
+       20.8
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       4.1,
+       24.0
+      ],
+      "turn": 180,
+      "v": 1.4
+     }
+    ],
+    "texts": [
+     {
+      "text": "10,000 MEN",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.255,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s08.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "line": "By the Adyar river, at Saint Thome, about a thousand men face him. A few hundred French, the rest Indian sepoys.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "day",
+    "build": [
+     [
+      "palms",
+      9,
+      -46,
+      46,
+      48,
+      80
+     ]
+    ],
+    "crowds": [
+     {
+      "who": "whitecoat",
+      "do": "aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.5,
+       4.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": "sepoy_blue",
+      "do": "kneel_aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.0,
+       5.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": [
+       "sowar",
+       "sowar2",
+       "noble2"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "n": 34,
+      "box": [
+       -13,
+       13,
+       20,
+       44
+      ],
+      "to": [
+       0,
+       8
+      ],
+      "pull": 0.4,
+      "line": 13,
+      "rate": 0.95
+     }
+    ],
+    "volley": [],
+    "dust": [
+     [
+      0,
+      24,
+      0.2,
+      14,
+      15,
+      8,
+      1.0,
+      2.0
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      9,
+      0.6,
+      7,
+      10,
+      3,
+      1.2,
+      1.5
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -7.4,
+        2.2,
+        1.7
+       ],
+       [
+        1.0,
+        7.0,
+        1.2
+       ]
+      ],
+      [
+       1,
+       [
+        -6.8,
+        3.2,
+        1.7
+       ],
+       [
+        1.6,
+        9.0,
+        1.2
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.06
+    },
+    "actors": [
+     {
+      "who": "fr_officer",
+      "at": [
+       3.0,
+       5.4
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "cheer",
+        0.7
+       ],
+       [
+        0.5,
+        "point",
+        0.6
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "texts": [
+     {
+      "text": "ADYAR 1746",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.255,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s09.wav"
+  },
+  {
+   "id": "s10",
+   "line": "Fire. Load. Fire again. The great army breaks, and runs.",
+   "hold": 0.7,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "smoke",
+    "build": [
+     [
+      "palms",
+      9,
+      -46,
+      46,
+      48,
+      80
+     ]
+    ],
+    "crowds": [
+     {
+      "who": "whitecoat",
+      "do": "aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.5,
+       4.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": "sepoy_blue",
+      "do": "kneel_aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.0,
+       5.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": "whitecoat",
+      "do": "load",
+      "hold": "musket",
+      "rate": 0.5,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.2,
+       2.7
+      ],
+      "spread": 0
+     },
+     {
+      "who": [
+       "sowar",
+       "sowar2",
+       "noble2"
+      ],
+      "do": "run",
+      "hold": "sabre",
+      "n": 34,
+      "box": [
+       -12,
+       12,
+       17,
+       34
+      ],
+      "turn": 0,
+      "spread": 16,
+      "rate": 1.0
+     }
+    ],
+    "volley": [
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.03,
+      "n": 5,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.35,
+      "n": 5,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.66,
+      "n": 5,
+      "size": 0.5
+     }
+    ],
+    "dust": [
+     [
+      0,
+      24,
+      0.2,
+      14,
+      15,
+      8,
+      1.0,
+      2.0
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      9,
+      0.6,
+      7,
+      10,
+      3,
+      1.2,
+      1.5
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        4.6,
+        0.4,
+        1.9
+       ],
+       [
+        -2.5,
+        13,
+        1.3
+       ]
+      ],
+      [
+       1,
+       [
+        4.1,
+        1.6,
+        1.8
+       ],
+       [
+        -2.0,
+        14,
+        1.3
+       ]
+      ]
+     ],
+     "lens": 27,
+     "shake": 0.06
+    },
+    "actors": [
+     {
+      "who": "fr_officer",
+      "at": [
+       3.0,
+       5.4
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "cheer",
+        0.7
+       ],
+       [
+        0.5,
+        "point",
+        0.6
+       ]
+      ],
+      "hold": "sword"
+     }
+    ]
+   },
+   "audio": "voice/s10.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.03,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.35,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.66,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "line": "Every European in India learnt the lesson. A small, drilled force could beat a huge army.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "late",
+    "build": [
+     [
+      "palms",
+      10,
+      -30,
+      30,
+      26,
+      60
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sepoy_blue"
+      ],
+      "do": "march",
+      "hold": "musket_up",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "fr_officer",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    }
+   },
+   "audio": "voice/s11.wav"
+  },
+  {
+   "id": "s12",
+   "line": "Peace in Europe, in seventeen forty-eight, gave Madras back to the English. But nobody forgot.",
+   "hold": 1.8,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "dusk",
+    "build": [
+     [
+      "fort",
+      0,
+      26,
+      34,
+      5.5,
+      "company",
+      "white"
+     ],
+     [
+      "flag",
+      "company",
+      0.9,
+      6.2,
+      7.6,
+      1.45,
+      [
+       0.1,
+       0.7
+      ]
+     ],
+     [
+      "palms",
+      6,
+      -40,
+      40,
+      44,
+      70
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "redcoat"
+      ],
+      "do": "cheer",
+      "hold": "musket_up",
+      "rate": 0.6,
+      "spots": [
+       [
+        -3.6,
+        5.0,
+        -50
+       ],
+       [
+        -3.0,
+        6.4,
+        -70
+       ],
+       [
+        -4.3,
+        7.4,
+        -80
+       ],
+       [
+        -2.6,
+        8.2,
+        -110
+       ],
+       [
+        3.6,
+        5.2,
+        55
+       ],
+       [
+        3.2,
+        6.8,
+        80
+       ],
+       [
+        4.4,
+        7.6,
+        90
+       ],
+       [
+        2.9,
+        8.8,
+        120
+       ],
+       [
+        -4.8,
+        5.8,
+        -60
+       ],
+       [
+        4.9,
+        6.1,
+        64
+       ]
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "red_officer",
+      "at": [
+       -0.2,
+       4.3
+      ],
+      "turn": -20,
+      "play": [
+       [
+        0,
+        "point",
+        0.5
+       ],
+       [
+        0.55,
+        "cheer",
+        0.6
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -4.8,
+        -0.6,
+        1.8
+       ],
+       [
+        1.0,
+        9,
+        3.0
+       ]
+      ],
+      [
+       1,
+       [
+        -4.0,
+        -0.2,
+        1.8
+       ],
+       [
+        1.0,
+        9,
+        3.6
+       ]
+      ]
+     ],
+     "lens": 25
+    },
+    "texts": [
+     {
+      "text": "MADRAS 1746",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.23,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "ADYAR 1746",
+      "at": [
+       0,
+       0.73
+      ],
+      "size": 0.23,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.3
+     },
+     {
+      "text": "PEACE 1748",
+      "at": [
+       0,
+       0.6
+      ],
+      "size": 0.23,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.45
+     }
+    ]
+   },
+   "audio": "voice/s12.wav"
+  }
+ ],
+ "sources": [
+  {
+   "title": "A Brief History of Modern India (Rajiv Ahir), chapter 3",
+   "url": ""
+  },
+  {
+   "title": "Battle of Adyar",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Adyar"
+  },
+  {
+   "title": "Battle of Madras",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Madras"
+  }
+ ],
+ "tags": [
+  "First Carnatic War",
+  "Battle of Adyar",
+  "Dupleix",
+  "Robert Clive",
+  "La Bourdonnais",
+  "Modern Indian History",
+  "UPSC history",
+  "SSC history"
+ ]
+}

@@ -1,0 +1,2299 @@
+{
+ "title": "Akbar's Guests, Shah Jahan's Enemies | Modern Indian History Ep. 5",
+ "slug": "ep05-portuguese-mughals",
+ "description": "Jesuits at Akbar's court, Hawkins before Jahangir, the battle of Swally in 1612 and the fall of Portuguese Hooghly in 1632. A dramatised 3D film.",
+ "render": {
+  "width": 540,
+  "height": 960,
+  "samples": 6,
+  "fps": 12
+ },
+ "output_fps": 24,
+ "voice": {
+  "piper_voice": "en_US-ryan-high",
+  "length_scale": 1.0,
+  "sentence_silence": 0.25,
+  "pronunciations": {}
+ },
+ "music_mood": "epic",
+ "shots": [
+  {
+   "id": "s01",
+   "line": "Fifteen seventy-nine. The Mughal emperor Akbar writes to Goa. Send me two learned priests.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "emperor",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.3,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 66,
+          "L": 26
+         },
+         "elbow": {
+          "R": 28,
+          "L": 50
+         },
+         "roll": {
+          "R": 62,
+          "L": 14
+         },
+         "out": {
+          "R": 16,
+          "L": 8
+         },
+         "grip": {
+          "R": 6,
+          "L": 30
+         },
+         "bend": 10,
+         "nod": 10,
+         "look": 8
+        }
+       ],
+       [
+        0.7,
+        "sit"
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "clerk",
+      "at": [
+       -0.15,
+       4.9
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.7
+       ],
+       [
+        0.55,
+        "present",
+        0.5
+       ]
+      ],
+      "hold": "scroll"
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble2",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        3.1,
+        2.0,
+        78
+       ],
+       [
+        -2.8,
+        0.8,
+        -82
+       ],
+       [
+        2.8,
+        0.8,
+        82
+       ]
+      ]
+     },
+     {
+      "who": "sowar",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.25,
+        3.3,
+        1.65
+       ],
+       [
+        0.0,
+        7.9,
+        1.62
+       ]
+      ],
+      [
+       1,
+       [
+        0.95,
+        4.1,
+        1.62
+       ],
+       [
+        0.0,
+        7.9,
+        1.62
+       ]
+      ]
+     ],
+     "lens": 33
+    },
+    "texts": [
+     {
+      "text": "AKBAR",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.51,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "1579",
+      "at": [
+       0,
+       0.72
+      ],
+      "size": 0.4,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.35
+     }
+    ]
+   },
+   "audio": "voice/s01.wav"
+  },
+  {
+   "id": "s02",
+   "line": "In fifteen eighty, the Jesuits Aquaviva and Monserrate walked into his capital, Fatehpur Sikri.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "paving",
+    "light": "late",
+    "build": [
+     [
+      "gate",
+      0,
+      34,
+      1.0,
+      0
+     ],
+     [
+      "trees",
+      [
+       -15,
+       22,
+       1.4
+      ],
+      [
+       16,
+       24,
+       1.6
+      ],
+      [
+       -24,
+       30,
+       1.8
+      ]
+     ]
+    ],
+    "actors": [
+     {
+      "who": "jesuit",
+      "at": [
+       -0.5,
+       2.0
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "walk",
+        0.95,
+        [
+         -0.6,
+         14
+        ]
+       ]
+      ],
+      "hold": "scroll"
+     },
+     {
+      "who": "jesuit2",
+      "at": [
+       0.7,
+       1.4
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "walk",
+        0.95,
+        [
+         0.6,
+         14
+        ]
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "clerk",
+       "noble2",
+       "sowar"
+      ],
+      "do": "idle",
+      "n": 10,
+      "box": [
+       -5.5,
+       -2.2,
+       7,
+       20
+      ],
+      "turn": -70,
+      "spread": 40
+     },
+     {
+      "who": [
+       "noble3",
+       "clerk",
+       "sowar2"
+      ],
+      "do": "walk",
+      "n": 6,
+      "box": [
+       2.6,
+       6,
+       9,
+       24
+      ],
+      "turn": 180
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.6,
+        -2.2,
+        1.6
+       ],
+       [
+        0,
+        14,
+        3.4
+       ]
+      ],
+      [
+       1,
+       [
+        1.0,
+        1.6,
+        1.7
+       ],
+       [
+        0,
+        20,
+        3.6
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "texts": [
+     {
+      "text": "FATEHPUR SIKRI 1580",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.134,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s02.wav"
+  },
+  {
+   "id": "s03",
+   "line": "Akbar loved to hear them argue with his Muslim scholars. But he never became a Christian.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "light": "late",
+    "actors": [
+     {
+      "who": "emperor",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.4,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 66,
+          "L": 26
+         },
+         "elbow": {
+          "R": 28,
+          "L": 50
+         },
+         "roll": {
+          "R": 62,
+          "L": 14
+         },
+         "out": {
+          "R": 16,
+          "L": 8
+         },
+         "grip": {
+          "R": 6,
+          "L": 30
+         },
+         "bend": 10,
+         "nod": 10
+        }
+       ],
+       [
+        0.75,
+        "sit"
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "jesuit",
+      "at": [
+       -1.1,
+       4.6
+      ],
+      "turn": -75,
+      "play": [
+       [
+        0,
+        "talk",
+        0.9
+       ],
+       [
+        0.5,
+        "point",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "jesuit2",
+      "at": [
+       -1.9,
+       4.0
+      ],
+      "turn": -60,
+      "play": [
+       [
+        0,
+        "read",
+        0.4
+       ]
+      ],
+      "hold": "charter"
+     },
+     {
+      "who": "clerk",
+      "at": [
+       1.1,
+       4.6
+      ],
+      "turn": 75,
+      "play": [
+       [
+        0,
+        "idle",
+        0.4
+       ],
+       [
+        0.45,
+        "talk",
+        1.0
+       ]
+      ]
+     },
+     {
+      "who": "noble2",
+      "at": [
+       1.9,
+       3.9
+      ],
+      "turn": 60,
+      "play": [
+       [
+        0,
+        "talk",
+        0.6
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.9,
+        5.2,
+        -65
+       ],
+       [
+        2.9,
+        5.3,
+        65
+       ],
+       [
+        -3.1,
+        2.4,
+        -60
+       ],
+       [
+        3.2,
+        2.2,
+        60
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -0.9,
+        -0.6,
+        1.75
+       ],
+       [
+        0.05,
+        6,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        0.8,
+        0.2,
+        1.7
+       ],
+       [
+        0,
+        6,
+        1.55
+       ]
+      ]
+     ],
+     "lens": 27
+    }
+   },
+   "audio": "voice/s03.wav"
+  },
+  {
+   "id": "s04",
+   "line": "Under Jahangir, a rival appeared. In sixteen oh eight, the English ship Hector reached Surat.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "late",
+    "wave": 0.55,
+    "ships": [
+     {
+      "kind": "great",
+      "at": [
+       4,
+       44
+      ],
+      "turn": 84,
+      "flag": "england",
+      "cross": 0,
+      "rock": 0.5
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       -34,
+       76
+      ],
+      "turn": 70,
+      "flag": "england",
+      "cross": 0,
+      "rock": 0.5
+     }
+    ],
+    "boats": [
+     {
+      "at": [
+       -0.9,
+       11
+      ],
+      "turn": 174,
+      "v": 0.85,
+      "row": "en_sailor",
+      "crew": [
+       [
+        "en_blue",
+        "look_out",
+        null
+       ],
+       [
+        "en_brown",
+        "idle",
+        null
+       ]
+      ],
+      "flag": "england"
+     },
+     {
+      "at": [
+       -5.5,
+       19
+      ],
+      "turn": 168,
+      "v": 0.85,
+      "row": "en_sailor",
+      "crew": [
+       [
+        "sailor2",
+        "idle",
+        null
+       ]
+      ]
+     }
+    ],
+    "gulls": [
+     0,
+     14,
+     7
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.4,
+        0.5,
+        2.0
+       ],
+       [
+        -1.0,
+        11,
+        2.2
+       ]
+      ],
+      [
+       1,
+       [
+        2.8,
+        -1.5,
+        1.9
+       ],
+       [
+        -1.0,
+        9,
+        2.0
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.07
+    },
+    "texts": [
+     {
+      "text": "HECTOR",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.425,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "SURAT 1608",
+      "at": [
+       0,
+       0.73
+      ],
+      "size": 0.255,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.35
+     }
+    ]
+   },
+   "audio": "voice/s04.wav"
+  },
+  {
+   "id": "s05",
+   "line": "Its captain, William Hawkins, went to court, and spoke to Jahangir in Turki.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "emperor_w",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.6,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 66,
+          "L": 26
+         },
+         "elbow": {
+          "R": 28,
+          "L": 50
+         },
+         "roll": {
+          "R": 62,
+          "L": 14
+         },
+         "out": {
+          "R": 16,
+          "L": 8
+         },
+         "grip": {
+          "R": 6,
+          "L": 30
+         },
+         "bend": 10,
+         "nod": 10
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "en_blue",
+      "at": [
+       -0.15,
+       0.6
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         -0.15,
+         4.4
+        ]
+       ],
+       [
+        0.42,
+        "salaam",
+        0.4
+       ],
+       [
+        0.75,
+        "talk",
+        0.6
+       ]
+      ]
+     },
+     {
+      "who": "en_brown",
+      "at": [
+       -1.0,
+       -0.4
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         -1.0,
+         3.2
+        ]
+       ],
+       [
+        0.46,
+        "salaam",
+        0.4
+       ],
+       [
+        0.8,
+        "idle"
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble2",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        2.75,
+        3.1,
+        74
+       ],
+       [
+        3.1,
+        2.0,
+        78
+       ],
+       [
+        -2.8,
+        0.8,
+        -82
+       ],
+       [
+        2.8,
+        0.8,
+        82
+       ]
+      ]
+     },
+     {
+      "who": "sowar",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.5,
+        -3.4,
+        1.9
+       ],
+       [
+        0,
+        7,
+        1.8
+       ]
+      ],
+      [
+       1,
+       [
+        1.0,
+        -1.2,
+        1.75
+       ],
+       [
+        0,
+        7,
+        1.6
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "WILLIAM HAWKINS",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.17,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s05.wav"
+  },
+  {
+   "id": "s06",
+   "line": "The emperor made him a mansabdar of four hundred. The Portuguese schemed against him, and he left in sixteen eleven.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "emperor_w",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.35,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 66,
+          "L": 26
+         },
+         "elbow": {
+          "R": 28,
+          "L": 50
+         },
+         "roll": {
+          "R": 62,
+          "L": 14
+         },
+         "out": {
+          "R": 16,
+          "L": 8
+         },
+         "grip": {
+          "R": 6,
+          "L": 30
+         },
+         "bend": 10,
+         "nod": 10
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "en_blue",
+      "at": [
+       -0.15,
+       4.9
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.7
+       ],
+       [
+        0.55,
+        "present",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "pt_black",
+      "at": [
+       -1.1,
+       3.6
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "idle",
+        0.4
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble2",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        2.75,
+        3.1,
+        74
+       ],
+       [
+        3.1,
+        2.0,
+        78
+       ],
+       [
+        2.8,
+        0.8,
+        82
+       ]
+      ]
+     },
+     {
+      "who": "sowar",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -1.9,
+        -0.2,
+        1.15
+       ],
+       [
+        0.1,
+        7.6,
+        1.7
+       ]
+      ],
+      [
+       1,
+       [
+        -1.6,
+        1.0,
+        1.25
+       ],
+       [
+        0.1,
+        7.6,
+        1.65
+       ]
+      ]
+     ],
+     "lens": 28
+    },
+    "texts": [
+     {
+      "text": "MANSAB OF 400",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.196,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s06.wav"
+  },
+  {
+   "id": "s07",
+   "line": "Then the guns spoke. In sixteen twelve, Captain Best beat a Portuguese fleet near Surat.",
+   "hold": 0.6,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "cloud",
+    "wave": 1.0,
+    "ships": [
+     {
+      "kind": "great",
+      "at": [
+       -13,
+       30
+      ],
+      "turn": 4,
+      "flag": "england",
+      "cross": 0,
+      "guns": [
+       0.05,
+       0.2,
+       0.36,
+       0.55,
+       0.74
+      ],
+      "side": 1,
+      "knots": 0.8,
+      "gz": 3.4
+     },
+     {
+      "kind": "galleon",
+      "at": [
+       13,
+       36
+      ],
+      "turn": 176,
+      "flag": "portugal",
+      "cross": 1,
+      "guns": [
+       0.28,
+       0.44,
+       0.63
+      ],
+      "side": 1,
+      "knots": 0.6,
+      "fire": -1,
+      "gz": 3.2,
+      "sink": 0.25
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       -36,
+       66
+      ],
+      "turn": 12,
+      "flag": "england",
+      "cross": 0,
+      "guns": [
+       0.1,
+       0.41,
+       0.79
+      ],
+      "side": 1,
+      "knots": 0.6
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       34,
+       72
+      ],
+      "turn": 172,
+      "flag": "portugal",
+      "cross": 1,
+      "guns": [
+       0.32,
+       0.67
+      ],
+      "side": 1,
+      "knots": 0.5,
+      "fire": 0.35
+     }
+    ],
+    "dhows": [],
+    "smoke": [
+     [
+      0,
+      44,
+      1,
+      14,
+      34,
+      14,
+      4,
+      4
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        24,
+        6,
+        3
+       ],
+       [
+        -4,
+        32,
+        7
+       ]
+      ],
+      [
+       1,
+       [
+        20,
+        2,
+        3.4
+       ],
+       [
+        -2,
+        32,
+        6.5
+       ]
+      ]
+     ],
+     "lens": 24,
+     "shake": 0.12
+    },
+    "texts": [
+     {
+      "text": "SWALLY 1612",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.232,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s07.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.05,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.2,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.36,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.55,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.74,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "line": "The Portuguese made things worse. They seized Mughal ships, and Jahangir turned on them.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "cloud",
+    "wave": 0.8,
+    "ships": [
+     {
+      "kind": "galleon",
+      "at": [
+       -14,
+       32
+      ],
+      "turn": 60,
+      "flag": "portugal",
+      "cross": 1,
+      "guns": [
+       0.15,
+       0.5
+      ],
+      "knots": 1.6,
+      "gz": 3.2
+     },
+     {
+      "kind": "great",
+      "at": [
+       17,
+       50
+      ],
+      "turn": 100,
+      "flag": "mughal",
+      "knots": 0.8
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       34,
+       74
+      ],
+      "turn": 80,
+      "flag": "portugal",
+      "cross": 1,
+      "knots": 1
+     }
+    ],
+    "boats": [
+     {
+      "at": [
+       2,
+       11
+      ],
+      "turn": -30,
+      "v": 1.3,
+      "row": "sailor",
+      "crew": [
+       [
+        "pt_red",
+        "point",
+        "sword"
+       ],
+       [
+        "marine",
+        "cheer",
+        "spear"
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        3.4,
+        -3,
+        2.6
+       ],
+       [
+        0,
+        26,
+        5
+       ]
+      ],
+      [
+       1,
+       [
+        2.2,
+        -1,
+        2.4
+       ],
+       [
+        1.5,
+        26,
+        5
+       ]
+      ]
+     ],
+     "lens": 25,
+     "shake": 0.09
+    },
+    "texts": [
+     {
+      "text": "1613",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.51,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s08.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.15,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.5,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "line": "In Bengal, their men at Hooghly raided villages, and sold the people as slaves.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "smoke",
+    "build": [
+     [
+      "huts",
+      [
+       -6,
+       15,
+       10
+      ],
+      [
+       0.5,
+       19,
+       -8
+      ],
+      [
+       7,
+       15.5,
+       20
+      ],
+      [
+       -13,
+       22,
+       0
+      ],
+      [
+       13,
+       23,
+       0
+      ]
+     ],
+     [
+      "palms",
+      [
+       -9,
+       21,
+       9
+      ],
+      [
+       5,
+       25,
+       10
+      ],
+      [
+       16,
+       20,
+       9
+      ],
+      [
+       -3,
+       28,
+       10
+      ]
+     ]
+    ],
+    "fire": [
+     [
+      -6,
+      15,
+      2.6,
+      2.3,
+      -1
+     ],
+     [
+      7,
+      15.5,
+      2.6,
+      2.2,
+      0.15
+     ],
+     [
+      0.5,
+      19,
+      2.8,
+      2.0,
+      0.5
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "malabar",
+       "malabar3",
+       "malabar2"
+      ],
+      "do": "run",
+      "n": 13,
+      "box": [
+       -5,
+       5,
+       5,
+       14
+      ],
+      "turn": 180,
+      "spread": 22,
+      "rate": 0.95,
+      "gap": 1.1
+     },
+     {
+      "who": "marine",
+      "do": "charge",
+      "hold": "sword",
+      "spots": [
+       [
+        -3,
+        17,
+        178
+       ],
+       [
+        2.6,
+        17.5,
+        184
+       ],
+       [
+        0.2,
+        16.4,
+        180
+       ],
+       [
+        4.8,
+        18.6,
+        186
+       ]
+      ],
+      "rate": 0.8
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.6,
+        -3.4,
+        1.9
+       ],
+       [
+        0,
+        14,
+        2.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.0,
+        -4.2,
+        2.0
+       ],
+       [
+        0,
+        14,
+        2.6
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.08
+    },
+    "texts": [
+     {
+      "text": "HOOGHLY",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.364,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s09.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "line": "So in sixteen thirty-two, Shah Jahan sent his governor, Qasim Khan, to throw them out.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "cloud",
+    "build": [
+     [
+      "flag",
+      "mughal",
+      -3.4,
+      9,
+      6.5,
+      1.2
+     ],
+     [
+      "palms",
+      10,
+      -30,
+      30,
+      26,
+      60
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sowar",
+       "sowar2"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "noble2",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "riders": [
+     {
+      "at": [
+       2.6,
+       8.0
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       4.1,
+       11.2
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       2.6,
+       14.4
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       4.1,
+       17.6
+      ],
+      "turn": 180,
+      "v": 1.4
+     }
+    ],
+    "texts": [
+     {
+      "text": "QASIM KHAN 1632",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.17,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s10.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "line": "The siege lasted three months. Then Hooghly fell, and prisoners were marched to Agra.",
+   "hold": 0.7,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "light": "smoke",
+    "ground": "soil",
+    "build": [
+     [
+      "fort",
+      0,
+      25,
+      34,
+      5.5,
+      "portugal",
+      "brick"
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sowar",
+       "sowar2",
+       "noble2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 40,
+      "box": [
+       -9,
+       9,
+       -5,
+       11
+      ],
+      "to": [
+       0,
+       22
+      ],
+      "line": 20.5,
+      "rate": 1.05,
+      "gap": 1.0
+     },
+     {
+      "who": [
+       "marine",
+       "marine2"
+      ],
+      "do": "charge",
+      "hold": "spear",
+      "rate": 0.9,
+      "move": 0,
+      "spots": [
+       [
+        -3.2,
+        21.4,
+        180
+       ],
+       [
+        -1.6,
+        21.0,
+        176
+       ],
+       [
+        0,
+        21.4,
+        184
+       ],
+       [
+        1.7,
+        21.1,
+        180
+       ],
+       [
+        3.4,
+        21.5,
+        176
+       ]
+      ]
+     }
+    ],
+    "guns": [
+     [
+      -9,
+      23.6,
+      6.6,
+      -0.1,
+      -1,
+      0.08,
+      1.1
+     ],
+     [
+      9,
+      23.6,
+      6.6,
+      0.1,
+      -1,
+      0.3,
+      1.1
+     ],
+     [
+      -5,
+      23.6,
+      6.6,
+      0,
+      -1,
+      0.52,
+      1.1
+     ],
+     [
+      12,
+      23.6,
+      6.6,
+      0,
+      -1,
+      0.72,
+      1.1
+     ]
+    ],
+    "hits": [
+     [
+      -5.5,
+      6,
+      0.12,
+      1.1
+     ],
+     [
+      5.8,
+      9,
+      0.36,
+      1.2
+     ],
+     [
+      -3.0,
+      12,
+      0.58,
+      1.1
+     ],
+     [
+      6.5,
+      4,
+      0.78,
+      1.0
+     ]
+    ],
+    "dust": [
+     [
+      0,
+      8,
+      0.2,
+      14,
+      11,
+      9,
+      0.8,
+      1.5
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      22,
+      1,
+      10,
+      16,
+      4,
+      5,
+      3
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.4,
+        -9.5,
+        2.9
+       ],
+       [
+        0,
+        20,
+        4.2
+       ]
+      ],
+      [
+       1,
+       [
+        1.0,
+        -4.5,
+        2.3
+       ],
+       [
+        0,
+        20,
+        4.0
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.09
+    },
+    "fire": [
+     [
+      -13,
+      34,
+      7.5,
+      3.4,
+      -1
+     ],
+     [
+      11,
+      36,
+      7.5,
+      3.8,
+      0.2
+     ]
+    ]
+   },
+   "audio": "voice/s11.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.08,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.3,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.52,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.72,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "line": "Akbar's honoured guests had become his grandson's enemies.",
+   "hold": 1.8,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "paving",
+    "light": "dusk",
+    "build": [
+     [
+      "gate",
+      0,
+      34,
+      1.0,
+      0
+     ],
+     [
+      "trees",
+      [
+       -15,
+       22,
+       1.4
+      ],
+      [
+       16,
+       24,
+       1.6
+      ],
+      [
+       -24,
+       30,
+       1.8
+      ]
+     ]
+    ],
+    "actors": [
+     {
+      "who": "sowar",
+      "at": [
+       -0.4,
+       3.0
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "walk",
+        0.8,
+        [
+         -0.4,
+         12
+        ]
+       ]
+      ],
+      "hold": "spear"
+     }
+    ],
+    "crowds": [],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.6,
+        -2.2,
+        1.6
+       ],
+       [
+        0,
+        14,
+        3.4
+       ]
+      ],
+      [
+       1,
+       [
+        1.0,
+        1.6,
+        1.7
+       ],
+       [
+        0,
+        20,
+        3.6
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "texts": [
+     {
+      "text": "JESUITS 1580",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.212,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "HAWKINS 1608",
+      "at": [
+       0,
+       0.73
+      ],
+      "size": 0.212,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.3
+     },
+     {
+      "text": "HOOGHLY 1632",
+      "at": [
+       0,
+       0.6
+      ],
+      "size": 0.212,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.45
+     }
+    ]
+   },
+   "audio": "voice/s12.wav"
+  }
+ ],
+ "sources": [
+  {
+   "title": "A Brief History of Modern India (Rajiv Ahir), chapter 3",
+   "url": ""
+  },
+  {
+   "title": "Battle of Swally",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Swally"
+  },
+  {
+   "title": "William Hawkins",
+   "url": "https://en.wikipedia.org/wiki/William_Hawkins_(fl._c._1600)"
+  },
+  {
+   "title": "Siege of Hooghly",
+   "url": "https://en.wikipedia.org/wiki/Siege_of_Hooghly"
+  }
+ ],
+ "tags": [
+  "Akbar",
+  "Jahangir",
+  "William Hawkins",
+  "Battle of Swally",
+  "Siege of Hooghly",
+  "Modern Indian History",
+  "UPSC history",
+  "SSC history"
+ ]
+}

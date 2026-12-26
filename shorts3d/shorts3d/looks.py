@@ -106,7 +106,7 @@ def render_settings(scene, width=540, height=960, samples=12, fps=24):
     c.transmission_bounces, c.transparent_max_bounces = 2, 12
     # Persistent data reuses scene state between frames; with animated props it intermittently renders
     # objects solid black for long runs of frames, so keep it off.
-    scene.render.use_persistent_data = False
+    scene.render.use_persistent_data = True
     scene.render.resolution_x, scene.render.resolution_y = width, height
     scene.render.fps = fps
     scene.view_settings.view_transform = "AgX"

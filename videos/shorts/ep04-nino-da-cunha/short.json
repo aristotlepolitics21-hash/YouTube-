@@ -1,0 +1,2092 @@
+{
+ "title": "The Sultan Who Trusted Portugal | Modern Indian History Ep. 4",
+ "slug": "ep04-nino-da-cunha",
+ "description": "Nino da Cunha moves the capital to Goa, wins Bassein and Diu from Bahadur Shah of Gujarat, and the Portuguese settle at Hooghly. A dramatised 3D film.",
+ "render": {
+  "width": 540,
+  "height": 960,
+  "samples": 6,
+  "fps": 12
+ },
+ "output_fps": 24,
+ "voice": {
+  "piper_voice": "en_US-ryan-high",
+  "length_scale": 1.0,
+  "sentence_silence": 0.25,
+  "pronunciations": {}
+ },
+ "music_mood": "epic",
+ "shots": [
+  {
+   "id": "s01",
+   "line": "Fifteen twenty-nine. A new Portuguese governor reaches India. His name is Nino da Cunha.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "day",
+    "wave": 0.55,
+    "ships": [
+     {
+      "kind": "galleon",
+      "at": [
+       4,
+       44
+      ],
+      "turn": 84,
+      "flag": "portugal",
+      "cross": 1,
+      "rock": 0.5
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       -34,
+       76
+      ],
+      "turn": 70,
+      "flag": "portugal",
+      "cross": 1,
+      "rock": 0.5
+     }
+    ],
+    "boats": [
+     {
+      "at": [
+       -0.9,
+       11
+      ],
+      "turn": 174,
+      "v": 0.85,
+      "row": "sailor",
+      "crew": [
+       [
+        "pt_blue",
+        "look_out",
+        null
+       ],
+       [
+        "euro",
+        "idle",
+        null
+       ]
+      ],
+      "flag": "portugal"
+     },
+     {
+      "at": [
+       -5.5,
+       19
+      ],
+      "turn": 168,
+      "v": 0.85,
+      "row": "sailor",
+      "crew": [
+       [
+        "sailor2",
+        "idle",
+        null
+       ]
+      ]
+     }
+    ],
+    "gulls": [
+     0,
+     14,
+     7
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.4,
+        0.5,
+        2.0
+       ],
+       [
+        -1.0,
+        11,
+        2.2
+       ]
+      ],
+      [
+       1,
+       [
+        2.8,
+        -1.5,
+        1.9
+       ],
+       [
+        -1.0,
+        9,
+        2.0
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.07
+    },
+    "texts": [
+     {
+      "text": "NINO DA CUNHA",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.196,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "1529",
+      "at": [
+       0,
+       0.73
+      ],
+      "size": 0.5,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.3
+     }
+    ]
+   },
+   "audio": "voice/s01.wav"
+  },
+  {
+   "id": "s02",
+   "line": "The next year, he moves the capital from Cochin to Goa.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "paving",
+    "light": "late",
+    "build": [
+     [
+      "church",
+      9,
+      46,
+      1,
+      0
+     ],
+     [
+      "town",
+      -16,
+      32,
+      34,
+      4
+     ],
+     [
+      "town",
+      30,
+      38,
+      26,
+      3
+     ],
+     [
+      "palms",
+      [
+       -7,
+       27,
+       9
+      ],
+      [
+       16,
+       27,
+       10
+      ],
+      [
+       -26,
+       24,
+       9
+      ]
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "marine",
+       "marine2"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "pt_blue",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "texts": [
+     {
+      "text": "CAPITAL MOVES",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.196,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "COCHIN TO GOA, 1530",
+      "at": [
+       0,
+       0.74
+      ],
+      "size": 0.134,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s02.wav"
+  },
+  {
+   "id": "s03",
+   "line": "Up in Gujarat, Sultan Bahadur Shah was in danger. The Mughal emperor Humayun was marching on him.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "smoke",
+    "build": [
+     [
+      "flag",
+      "mughal",
+      -3.4,
+      8,
+      6.5,
+      1.2
+     ],
+     [
+      "tents",
+      [
+       -9,
+       24,
+       1.2,
+       0
+      ],
+      [
+       -16,
+       28,
+       1.2,
+       20
+      ],
+      [
+       10,
+       30,
+       1.2,
+       0
+      ]
+     ],
+     [
+      "trees",
+      [
+       16,
+       34,
+       1.4
+      ],
+      [
+       -22,
+       40,
+       1.5
+      ]
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sowar",
+       "sowar2"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "riders": [
+     {
+      "at": [
+       2.6,
+       8.0
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       4.1,
+       11.2
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       2.6,
+       14.4
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       4.1,
+       17.6
+      ],
+      "turn": 180,
+      "v": 1.4
+     },
+     {
+      "at": [
+       2.6,
+       20.8
+      ],
+      "turn": 180,
+      "v": 1.4
+     }
+    ],
+    "texts": [
+     {
+      "text": "HUMAYUN ATTACKS",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.17,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s03.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "line": "So the sultan bought Portuguese help. The price was Bassein, its islands, and its revenue.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "sultan",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.45,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 66,
+          "L": 26
+         },
+         "elbow": {
+          "R": 28,
+          "L": 50
+         },
+         "roll": {
+          "R": 62,
+          "L": 14
+         },
+         "out": {
+          "R": 16,
+          "L": 8
+         },
+         "grip": {
+          "R": 6,
+          "L": 30
+         },
+         "bend": 10,
+         "nod": 10
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "pt_blue",
+      "at": [
+       -0.15,
+       4.9
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.7
+       ],
+       [
+        0.55,
+        "present",
+        0.5
+       ]
+      ],
+      "hold": "charter"
+     },
+     {
+      "who": "euro",
+      "at": [
+       -1.1,
+       3.6
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "idle",
+        0.4
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble2",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        -2.8,
+        0.8,
+        -82
+       ]
+      ]
+     },
+     {
+      "who": "sowar",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        2.3,
+        1.7
+       ],
+       [
+        -0.35,
+        6.5,
+        1.45
+       ]
+      ],
+      [
+       1,
+       [
+        2.1,
+        2.9,
+        1.65
+       ],
+       [
+        -0.35,
+        6.5,
+        1.45
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "BASSEIN 1534",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.212,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s04.wav"
+  },
+  {
+   "id": "s05",
+   "line": "They were also allowed a fort at Diu. But once Humayun left, the allies fell out.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "light": "late",
+    "ground": "soil",
+    "build": [
+     [
+      "fort",
+      2,
+      26,
+      36,
+      5,
+      "portugal",
+      "stone"
+     ],
+     [
+      "bales",
+      3.0,
+      7.5,
+      4,
+      2,
+      10
+     ],
+     [
+      "goods",
+      [
+       "crate",
+       -4,
+       7.6,
+       15
+      ]
+     ],
+     [
+      "palms",
+      6,
+      -40,
+      40,
+      44,
+      70
+     ]
+    ],
+    "actors": [
+     {
+      "who": "pt_red",
+      "at": [
+       0.85,
+       4.0
+      ],
+      "turn": 85,
+      "play": [
+       [
+        0,
+        "talk",
+        0.9
+       ],
+       [
+        0.45,
+        "point",
+        0.7
+       ]
+      ]
+     },
+     {
+      "who": "noble3",
+      "at": [
+       -0.8,
+       4.0
+      ],
+      "turn": -85,
+      "play": [
+       [
+        0,
+        "point",
+        0.7
+       ],
+       [
+        0.4,
+        "talk",
+        1.0
+       ],
+       [
+        0.75,
+        "walk",
+        1.0,
+        [
+         -3.6,
+         2.4
+        ]
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": "marine",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        2.2,
+        5.0,
+        95
+       ],
+       [
+        2.9,
+        4.0,
+        90
+       ],
+       [
+        2.4,
+        6.2,
+        100
+       ]
+      ]
+     },
+     {
+      "who": [
+       "sowar",
+       "sowar2"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -2.2,
+        5.0,
+        -95
+       ],
+       [
+        -2.9,
+        4.2,
+        -90
+       ],
+       [
+        -2.4,
+        6.2,
+        -100
+       ]
+      ]
+     },
+     {
+      "who": [
+       "malabar",
+       "malabar3"
+      ],
+      "do": "walk",
+      "hold": "sack",
+      "spots": [
+       [
+        -8,
+        13,
+        -85
+       ],
+       [
+        -12,
+        13.5,
+        -85
+       ],
+       [
+        9,
+        14,
+        95
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        0.6,
+        -2.4,
+        1.8
+       ],
+       [
+        0,
+        6,
+        1.9
+       ]
+      ],
+      [
+       1,
+       [
+        0.2,
+        -1.0,
+        1.7
+       ],
+       [
+        0,
+        6,
+        1.8
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "DIU 1535",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.319,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s05.wav"
+  },
+  {
+   "id": "s06",
+   "line": "In fifteen thirty-seven, Bahadur Shah was rowed out to a Portuguese ship for talks.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "grey",
+    "wave": 0.55,
+    "ships": [
+     {
+      "kind": "galleon",
+      "at": [
+       4,
+       44
+      ],
+      "turn": 84,
+      "flag": "portugal",
+      "cross": 1,
+      "rock": 0.5
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       -34,
+       76
+      ],
+      "turn": 70,
+      "flag": "portugal",
+      "cross": 1,
+      "rock": 0.5
+     }
+    ],
+    "boats": [
+     {
+      "at": [
+       -0.9,
+       3
+      ],
+      "turn": -8,
+      "v": 1.4,
+      "row": "malabar",
+      "crew": [
+       [
+        "sultan",
+        "idle",
+        null
+       ],
+       [
+        "noble3",
+        "idle",
+        null
+       ]
+      ]
+     },
+     {
+      "at": [
+       -5.5,
+       9
+      ],
+      "turn": -14,
+      "v": 1.3,
+      "row": "malabar",
+      "crew": [
+       [
+        "noble2",
+        "idle",
+        null
+       ]
+      ]
+     }
+    ],
+    "gulls": [
+     0,
+     14,
+     7
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.6,
+        -3.2,
+        2.5
+       ],
+       [
+        -1,
+        12,
+        3.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.0,
+        -1.0,
+        2.4
+       ],
+       [
+        -1.5,
+        16,
+        4.2
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.07
+    },
+    "texts": [
+     {
+      "text": "1537",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.51,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s06.wav"
+  },
+  {
+   "id": "s07",
+   "line": "A fight broke out. The sultan never came back alive.",
+   "hold": 0.8,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "grey",
+    "wave": 1.0,
+    "ships": [
+     {
+      "kind": "great",
+      "at": [
+       -13,
+       30
+      ],
+      "turn": 4,
+      "flag": "portugal",
+      "cross": 1,
+      "guns": [
+       0.05,
+       0.2,
+       0.36,
+       0.55,
+       0.74
+      ],
+      "side": 1,
+      "knots": 0.8,
+      "gz": 3.4
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       13,
+       36
+      ],
+      "turn": 176,
+      "flag": "bijapur",
+      "cross": 0,
+      "guns": [
+       0.28,
+       0.44,
+       0.63
+      ],
+      "side": 1,
+      "knots": 0.6,
+      "fire": -1,
+      "gz": 3.2
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       -36,
+       66
+      ],
+      "turn": 12,
+      "flag": "portugal",
+      "cross": 1,
+      "guns": [
+       0.1,
+       0.41,
+       0.79
+      ],
+      "side": 1,
+      "knots": 0.6
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       34,
+       72
+      ],
+      "turn": 172,
+      "flag": "bijapur",
+      "cross": 0,
+      "guns": [
+       0.32,
+       0.67
+      ],
+      "side": 1,
+      "knots": 0.5,
+      "fire": 0.35
+     }
+    ],
+    "dhows": [
+     {
+      "at": [
+       2,
+       48
+      ],
+      "turn": 95,
+      "knots": 0.8,
+      "fire": 0.2
+     }
+    ],
+    "smoke": [
+     [
+      0,
+      44,
+      1,
+      14,
+      34,
+      14,
+      4,
+      4
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -3,
+        -8,
+        3.6
+       ],
+       [
+        1,
+        32,
+        7
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        -4,
+        3.0
+       ],
+       [
+        3,
+        32,
+        6.5
+       ]
+      ]
+     ],
+     "lens": 24,
+     "shake": 0.12
+    }
+   },
+   "audio": "voice/s07.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.05,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.2,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.36,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.55,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.74,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "line": "Da Cunha looked east too. Under him, more Portuguese settled in Bengal, with Hooghly as their base.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "day",
+    "build": [
+     [
+      "sacks",
+      [
+       -0.35,
+       2.3,
+       0.36
+      ],
+      [
+       0.5,
+       2.05,
+       0.33,
+       "ginger"
+      ],
+      [
+       1.3,
+       2.35,
+       0.34
+      ]
+     ],
+     [
+      "palms",
+      [
+       -12,
+       20,
+       10
+      ],
+      [
+       12,
+       22,
+       11
+      ],
+      [
+       -18,
+       26,
+       9
+      ],
+      [
+       17,
+       17,
+       9
+      ],
+      [
+       6,
+       28,
+       10
+      ]
+     ],
+     [
+      "goods",
+      [
+       "crate",
+       3.4,
+       6.2,
+       20
+      ],
+      [
+       "barrels",
+       -4.0,
+       6.4,
+       0
+      ]
+     ],
+     [
+      "shed",
+      0,
+      10,
+      15,
+      6,
+      3.3,
+      0,
+      1
+     ]
+    ],
+    "actors": [
+     {
+      "who": "euro2",
+      "at": [
+       0.95,
+       3.4
+      ],
+      "turn": 78,
+      "play": [
+       [
+        0,
+        "talk",
+        0.6
+       ],
+       [
+        0.5,
+        "present",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "clerk",
+      "at": [
+       -0.75,
+       3.5
+      ],
+      "turn": -82,
+      "play": [
+       [
+        0,
+        "present",
+        0.4
+       ],
+       [
+        0.45,
+        "talk",
+        0.7
+       ]
+      ]
+     },
+     {
+      "who": "euro3",
+      "at": [
+       1.9,
+       4.4
+      ],
+      "turn": 110,
+      "play": [
+       [
+        0,
+        "read",
+        0.4
+       ]
+      ],
+      "hold": "charter"
+     },
+     {
+      "who": "noble",
+      "at": [
+       -1.7,
+       4.6
+      ],
+      "turn": -70,
+      "play": [
+       [
+        0,
+        "idle",
+        0.4
+       ],
+       [
+        0.6,
+        "talk",
+        0.6
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "malabar",
+       "malabar2",
+       "malabar3"
+      ],
+      "do": "walk",
+      "hold": "sack",
+      "rate": 0.9,
+      "spots": [
+       [
+        -6,
+        7.6,
+        -82
+       ],
+       [
+        -9,
+        7.2,
+        -84
+       ],
+       [
+        -3,
+        8.2,
+        -80
+       ],
+       [
+        7,
+        8.8,
+        96
+       ],
+       [
+        4,
+        8.6,
+        92
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -3.4,
+        0.4,
+        1.7
+       ],
+       [
+        0.6,
+        5.2,
+        1.3
+       ]
+      ],
+      [
+       1,
+       [
+        -2.9,
+        0.9,
+        1.65
+       ],
+       [
+        0.6,
+        5.2,
+        1.3
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "texts": [
+     {
+      "text": "HOOGHLY",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.364,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "BENGAL",
+      "at": [
+       0,
+       0.73
+      ],
+      "size": 0.32,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s08.wav"
+  },
+  {
+   "id": "s09",
+   "line": "In Goa a viceroy ruled for three years, with a council beside him.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "room",
+    "style": "white",
+    "light": "day",
+    "build": [
+     [
+      "table",
+      0,
+      3.2,
+      0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "euro",
+      "at": [
+       -0.98,
+       4.35
+      ],
+      "turn": 168.24,
+      "play": [
+       [
+        0,
+        "read",
+        0.5
+       ]
+      ],
+      "hold": "scroll"
+     },
+     {
+      "who": "pt_blue",
+      "at": [
+       0.0,
+       4.47
+      ],
+      "turn": 180.0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.5
+       ],
+       [
+        0.5,
+        "point",
+        0.6
+       ]
+      ]
+     },
+     {
+      "who": "jesuit",
+      "at": [
+       0.98,
+       4.35
+      ],
+      "turn": 191.76,
+      "play": [
+       [
+        0,
+        "idle",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "pt_red",
+      "at": [
+       -1.35,
+       1.95
+      ],
+      "turn": 21.6,
+      "play": [
+       [
+        0,
+        "talk",
+        0.6
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.7,
+        -3.0,
+        1.75
+       ],
+       [
+        -0.1,
+        4,
+        1.45
+       ]
+      ],
+      [
+       1,
+       [
+        1.2,
+        -1.4,
+        1.7
+       ],
+       [
+        0,
+        4,
+        1.4
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "arms": "portugal",
+    "texts": [
+     {
+      "text": "VICEROY: 3 YEARS",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s09.wav"
+  },
+  {
+   "id": "s10",
+   "line": "The Vedor da Fazenda handled revenue and cargo. Captains held the forts.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "paving",
+    "light": "late",
+    "build": [
+     [
+      "sacks",
+      [
+       -0.35,
+       2.3,
+       0.36
+      ],
+      [
+       0.5,
+       2.05,
+       0.33,
+       "ginger"
+      ],
+      [
+       1.3,
+       2.35,
+       0.34
+      ]
+     ],
+     [
+      "palms",
+      [
+       -12,
+       20,
+       10
+      ],
+      [
+       12,
+       22,
+       11
+      ],
+      [
+       -18,
+       26,
+       9
+      ],
+      [
+       17,
+       17,
+       9
+      ],
+      [
+       6,
+       28,
+       10
+      ]
+     ],
+     [
+      "goods",
+      [
+       "crate",
+       3.4,
+       6.2,
+       20
+      ],
+      [
+       "barrels",
+       -4.0,
+       6.4,
+       0
+      ]
+     ],
+     [
+      "shed",
+      0,
+      10,
+      15,
+      6,
+      3.3,
+      0,
+      1
+     ],
+     [
+      "flag",
+      "portugal",
+      -3.2,
+      7.2,
+      6.4,
+      1.0
+     ],
+     [
+      "bales",
+      2.6,
+      6.8,
+      4,
+      3,
+      0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "pt_green",
+      "at": [
+       0.95,
+       3.4
+      ],
+      "turn": 78,
+      "play": [
+       [
+        0,
+        "talk",
+        0.6
+       ],
+       [
+        0.5,
+        "present",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "malabar2",
+      "at": [
+       -0.75,
+       3.5
+      ],
+      "turn": -82,
+      "play": [
+       [
+        0,
+        "present",
+        0.4
+       ],
+       [
+        0.45,
+        "talk",
+        0.7
+       ]
+      ]
+     },
+     {
+      "who": "euro",
+      "at": [
+       1.9,
+       4.4
+      ],
+      "turn": 110,
+      "play": [
+       [
+        0,
+        "read",
+        0.4
+       ]
+      ],
+      "hold": "charter"
+     },
+     {
+      "who": "malabar",
+      "at": [
+       -1.7,
+       4.6
+      ],
+      "turn": -70,
+      "play": [
+       [
+        0,
+        "idle",
+        0.4
+       ],
+       [
+        0.6,
+        "talk",
+        0.6
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "malabar",
+       "malabar2",
+       "malabar3"
+      ],
+      "do": "walk",
+      "hold": "sack",
+      "rate": 0.9,
+      "spots": [
+       [
+        -6,
+        7.6,
+        -82
+       ],
+       [
+        -9,
+        7.2,
+        -84
+       ],
+       [
+        -3,
+        8.2,
+        -80
+       ],
+       [
+        7,
+        8.8,
+        96
+       ],
+       [
+        4,
+        8.6,
+        92
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        0.5,
+        -2.4,
+        1.75
+       ],
+       [
+        0.0,
+        5,
+        1.55
+       ]
+      ],
+      [
+       1,
+       [
+        0.2,
+        -0.9,
+        1.65
+       ],
+       [
+        0.05,
+        5,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "VEDOR DA FAZENDA",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "revenue and cargo",
+      "at": [
+       0,
+       0.75
+      ],
+      "size": 0.15,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.35
+     }
+    ]
+   },
+   "audio": "voice/s10.wav"
+  },
+  {
+   "id": "s11",
+   "line": "Goa stayed Portuguese for four hundred and fifty years, until India took it back in nineteen sixty-one.",
+   "hold": 1.8,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "light": "dusk",
+    "ground": "earth",
+    "build": [
+     [
+      "fort",
+      0,
+      24,
+      34,
+      5.5,
+      "portugal",
+      "laterite",
+      0,
+      null,
+      2.6
+     ],
+     [
+      "cannon",
+      [
+       -4.4,
+       6,
+       10
+      ],
+      [
+       4.2,
+       6.4,
+       -12
+      ]
+     ],
+     [
+      "palms",
+      9,
+      -40,
+      40,
+      36,
+      70
+     ]
+    ],
+    "actors": [
+     {
+      "who": "marine",
+      "at": [
+       -1.6,
+       8.0
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        0.6,
+        [
+         1.9,
+         8.2
+        ]
+       ]
+      ],
+      "hold": "spear"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -1.4,
+        -1.5,
+        1.5
+       ],
+       [
+        1.5,
+        20,
+        6
+       ]
+      ],
+      [
+       1,
+       [
+        -1.2,
+        1.4,
+        1.6
+       ],
+       [
+        2.2,
+        20,
+        7
+       ]
+      ]
+     ],
+     "lens": 25
+    },
+    "texts": [
+     {
+      "text": "CAPITAL GOA 1530",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "BASSEIN 1534",
+      "at": [
+       0,
+       0.73
+      ],
+      "size": 0.212,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.3
+     },
+     {
+      "text": "GOA FREED 1961",
+      "at": [
+       0,
+       0.6
+      ],
+      "size": 0.182,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.6
+     }
+    ]
+   },
+   "audio": "voice/s11.wav"
+  }
+ ],
+ "sources": [
+  {
+   "title": "A Brief History of Modern India (Rajiv Ahir), chapter 3",
+   "url": ""
+  },
+  {
+   "title": "Nuno da Cunha",
+   "url": "https://en.wikipedia.org/wiki/Nuno_da_Cunha"
+  }
+ ],
+ "tags": [
+  "Nino da Cunha",
+  "Bahadur Shah of Gujarat",
+  "Bassein",
+  "Diu",
+  "Portuguese in India",
+  "Modern Indian History",
+  "UPSC history",
+  "SSC history"
+ ]
+}

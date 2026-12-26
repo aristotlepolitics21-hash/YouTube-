@@ -1,0 +1,2368 @@
+{
+ "title": "How the English Got Into Surat | Modern Indian History Ep. 8",
+ "slug": "ep08-english-surat",
+ "description": "The East India Company charter of 1600, Hawkins, Best, the Surat factory of 1613, Sir Thomas Roe and the Golden Farman of 1632. A dramatised 3D film.",
+ "render": {
+  "width": 540,
+  "height": 960,
+  "samples": 6,
+  "fps": 12
+ },
+ "output_fps": 24,
+ "voice": {
+  "piper_voice": "en_US-ryan-high",
+  "length_scale": 1.0,
+  "sentence_silence": 0.25,
+  "pronunciations": {}
+ },
+ "music_mood": "epic",
+ "shots": [
+  {
+   "id": "s01",
+   "line": "The last day of sixteen hundred. Queen Elizabeth grants a charter to a group of London merchants.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "room",
+    "style": "oak",
+    "light": "day",
+    "build": [
+     [
+      "table",
+      0,
+      3.2,
+      0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "en_red",
+      "at": [
+       -0.98,
+       4.35
+      ],
+      "turn": 168.24,
+      "play": [
+       [
+        0,
+        "present",
+        0.5
+       ]
+      ],
+      "hold": "charter"
+     },
+     {
+      "who": "en_grey",
+      "at": [
+       0.0,
+       4.47
+      ],
+      "turn": 180.0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "en_brown",
+      "at": [
+       0.98,
+       4.35
+      ],
+      "turn": 191.76,
+      "play": [
+       [
+        0,
+        "idle",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "en_blue",
+      "at": [
+       -1.35,
+       1.95
+      ],
+      "turn": 21.6,
+      "play": [
+       [
+        0,
+        "talk",
+        0.6
+       ]
+      ]
+     },
+     {
+      "who": "en_brown",
+      "at": [
+       1.35,
+       1.75
+      ],
+      "turn": -21.6,
+      "play": [
+       [
+        0,
+        "idle",
+        0.6
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.7,
+        -3.0,
+        1.75
+       ],
+       [
+        -0.1,
+        4,
+        1.45
+       ]
+      ],
+      [
+       1,
+       [
+        1.2,
+        -1.4,
+        1.7
+       ],
+       [
+        0,
+        4,
+        1.4
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "arms": "england",
+    "texts": [
+     {
+      "text": "31 DECEMBER 1600",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s01.wav"
+  },
+  {
+   "id": "s02",
+   "line": "For fifteen years, no other Englishman may trade with the East. This is the East India Company.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "day",
+    "wave": 1.2,
+    "ships": [
+     {
+      "kind": "great",
+      "at": [
+       -3,
+       30
+      ],
+      "turn": 118,
+      "flag": "england",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     },
+     {
+      "kind": "galleon",
+      "at": [
+       20,
+       58
+      ],
+      "turn": 112,
+      "flag": "england",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     },
+     {
+      "kind": "great",
+      "at": [
+       -34,
+       66
+      ],
+      "turn": 120,
+      "flag": "england",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     },
+     {
+      "kind": "galleon",
+      "at": [
+       48,
+       92
+      ],
+      "turn": 110,
+      "flag": "england",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     }
+    ],
+    "gulls": [
+     2,
+     16,
+     9
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        8,
+        -8,
+        2.4
+       ],
+       [
+        3,
+        30,
+        8.5
+       ]
+      ],
+      [
+       1,
+       [
+        1,
+        -4,
+        3.4
+       ],
+       [
+        -5,
+        30,
+        8.0
+       ]
+      ]
+     ],
+     "lens": 25,
+     "shake": 0.1
+    },
+    "texts": [
+     {
+      "text": "EAST INDIA",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.255,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "COMPANY",
+      "at": [
+       0,
+       0.72
+      ],
+      "size": 0.364,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.3
+     }
+    ]
+   },
+   "audio": "voice/s02.wav"
+  },
+  {
+   "id": "s03",
+   "line": "In sixteen oh nine, Captain Hawkins asked Jahangir for a factory at Surat. The Portuguese made sure he failed.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "emperor_w",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.15,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 96,
+          "L": 24
+         },
+         "elbow": {
+          "R": 62,
+          "L": 55
+         },
+         "out": {
+          "R": 34,
+          "L": 8
+         },
+         "roll": {
+          "R": 0,
+          "L": 14
+         },
+         "grip": {
+          "R": 2,
+          "L": 60
+         },
+         "look": -14
+        }
+       ],
+       [
+        0.42,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 96,
+          "L": 24
+         },
+         "elbow": {
+          "R": 62,
+          "L": 55
+         },
+         "out": {
+          "R": 34,
+          "L": 8
+         },
+         "roll": {
+          "R": 0,
+          "L": 14
+         },
+         "grip": {
+          "R": 2,
+          "L": 60
+         },
+         "look": 14
+        }
+       ],
+       [
+        0.7,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 96,
+          "L": 24
+         },
+         "elbow": {
+          "R": 62,
+          "L": 55
+         },
+         "out": {
+          "R": 34,
+          "L": 8
+         },
+         "roll": {
+          "R": 0,
+          "L": 14
+         },
+         "grip": {
+          "R": 2,
+          "L": 60
+         },
+         "look": -6
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "en_blue",
+      "at": [
+       -0.2,
+       4.6
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.9
+       ],
+       [
+        0.34,
+        "idle",
+        0.5
+       ],
+       [
+        0.55,
+        "walk",
+        1.0,
+        [
+         -1.2,
+         0.6
+        ]
+       ]
+      ]
+     },
+     {
+      "who": "pt_black",
+      "at": [
+       -1.1,
+       3.6
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "idle",
+        0.4
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble2",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        2.75,
+        3.1,
+        74
+       ],
+       [
+        3.1,
+        2.0,
+        78
+       ],
+       [
+        -2.8,
+        0.8,
+        -82
+       ],
+       [
+        2.8,
+        0.8,
+        82
+       ]
+      ]
+     },
+     {
+      "who": "sowar",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.5,
+        -3.4,
+        1.9
+       ],
+       [
+        0,
+        7,
+        1.8
+       ]
+      ],
+      [
+       1,
+       [
+        1.0,
+        -1.2,
+        1.75
+       ],
+       [
+        0,
+        7,
+        1.6
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "SURAT REFUSED",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.196,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s03.wav"
+  },
+  {
+   "id": "s04",
+   "line": "So the English tried the other coast. In sixteen eleven, they began to trade at Masulipatnam.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "day",
+    "build": [
+     [
+      "sacks",
+      [
+       -0.35,
+       2.3,
+       0.36
+      ],
+      [
+       0.5,
+       2.05,
+       0.33,
+       "ginger"
+      ],
+      [
+       1.3,
+       2.35,
+       0.34
+      ]
+     ],
+     [
+      "palms",
+      [
+       -12,
+       20,
+       10
+      ],
+      [
+       12,
+       22,
+       11
+      ],
+      [
+       -18,
+       26,
+       9
+      ],
+      [
+       17,
+       17,
+       9
+      ],
+      [
+       6,
+       28,
+       10
+      ]
+     ],
+     [
+      "goods",
+      [
+       "crate",
+       3.4,
+       6.2,
+       20
+      ],
+      [
+       "barrels",
+       -4.0,
+       6.4,
+       0
+      ]
+     ],
+     [
+      "shed",
+      0,
+      10,
+      15,
+      6,
+      3.3,
+      0,
+      1
+     ],
+     [
+      "flag",
+      "england",
+      -3.2,
+      7.2,
+      6.4,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "en_grey",
+      "at": [
+       0.95,
+       3.4
+      ],
+      "turn": 78,
+      "play": [
+       [
+        0,
+        "talk",
+        0.6
+       ],
+       [
+        0.5,
+        "present",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "clerk",
+      "at": [
+       -0.75,
+       3.5
+      ],
+      "turn": -82,
+      "play": [
+       [
+        0,
+        "present",
+        0.4
+       ],
+       [
+        0.45,
+        "talk",
+        0.7
+       ]
+      ]
+     },
+     {
+      "who": "en_brown",
+      "at": [
+       1.9,
+       4.4
+      ],
+      "turn": 110,
+      "play": [
+       [
+        0,
+        "read",
+        0.4
+       ]
+      ],
+      "hold": "charter"
+     },
+     {
+      "who": "noble",
+      "at": [
+       -1.7,
+       4.6
+      ],
+      "turn": -70,
+      "play": [
+       [
+        0,
+        "idle",
+        0.4
+       ],
+       [
+        0.6,
+        "talk",
+        0.6
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "malabar",
+       "malabar2",
+       "malabar3"
+      ],
+      "do": "walk",
+      "hold": "sack",
+      "rate": 0.9,
+      "spots": [
+       [
+        -6,
+        7.6,
+        -82
+       ],
+       [
+        -9,
+        7.2,
+        -84
+       ],
+       [
+        -3,
+        8.2,
+        -80
+       ],
+       [
+        7,
+        8.8,
+        96
+       ],
+       [
+        4,
+        8.6,
+        92
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        0.5,
+        -2.4,
+        1.75
+       ],
+       [
+        0.0,
+        5,
+        1.55
+       ]
+      ],
+      [
+       1,
+       [
+        0.2,
+        -0.9,
+        1.65
+       ],
+       [
+        0.05,
+        5,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "MASULIPATNAM 1611",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.15,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s04.wav"
+  },
+  {
+   "id": "s05",
+   "line": "Then, in sixteen twelve, Thomas Best beat a Portuguese fleet, as Mughal officers watched from the shore.",
+   "hold": 0.6,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "late",
+    "wave": 1.0,
+    "ships": [
+     {
+      "kind": "great",
+      "at": [
+       -13,
+       30
+      ],
+      "turn": 4,
+      "flag": "england",
+      "cross": 0,
+      "guns": [
+       0.05,
+       0.2,
+       0.36,
+       0.55,
+       0.74
+      ],
+      "side": 1,
+      "knots": 0.8,
+      "gz": 3.4
+     },
+     {
+      "kind": "galleon",
+      "at": [
+       13,
+       36
+      ],
+      "turn": 176,
+      "flag": "portugal",
+      "cross": 1,
+      "guns": [
+       0.28,
+       0.44,
+       0.63
+      ],
+      "side": 1,
+      "knots": 0.6,
+      "fire": -1,
+      "gz": 3.2,
+      "sink": 0.25
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       -36,
+       66
+      ],
+      "turn": 12,
+      "flag": "england",
+      "cross": 0,
+      "guns": [
+       0.1,
+       0.41,
+       0.79
+      ],
+      "side": 1,
+      "knots": 0.6
+     },
+     {
+      "kind": "carrack",
+      "at": [
+       34,
+       72
+      ],
+      "turn": 172,
+      "flag": "portugal",
+      "cross": 1,
+      "guns": [
+       0.32,
+       0.67
+      ],
+      "side": 1,
+      "knots": 0.5,
+      "fire": 0.35
+     }
+    ],
+    "dhows": [],
+    "smoke": [
+     [
+      0,
+      44,
+      1,
+      14,
+      34,
+      14,
+      4,
+      4
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -3,
+        -8,
+        3.6
+       ],
+       [
+        1,
+        32,
+        7
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        -4,
+        3.0
+       ],
+       [
+        3,
+        32,
+        6.5
+       ]
+      ]
+     ],
+     "lens": 24,
+     "shake": 0.12
+    },
+    "texts": [
+     {
+      "text": "THOMAS BEST 1612",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s05.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.05,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.2,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.36,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.55,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.74,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "line": "Jahangir was impressed. In sixteen thirteen, the English got their factory at Surat.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "late",
+    "build": [
+     [
+      "flag",
+      "england",
+      0.9,
+      6.2,
+      7.6,
+      1.45,
+      [
+       0.1,
+       0.7
+      ]
+     ],
+     [
+      "palms",
+      6,
+      -40,
+      40,
+      44,
+      70
+     ],
+     [
+      "shed",
+      0,
+      14,
+      16,
+      6,
+      3.4,
+      0,
+      1
+     ],
+     [
+      "bales",
+      -4.6,
+      10.4,
+      4,
+      2,
+      0
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "en_guard"
+      ],
+      "do": "cheer",
+      "hold": "spear",
+      "rate": 0.6,
+      "spots": [
+       [
+        -3.6,
+        5.0,
+        -50
+       ],
+       [
+        -3.0,
+        6.4,
+        -70
+       ],
+       [
+        -4.3,
+        7.4,
+        -80
+       ],
+       [
+        -2.6,
+        8.2,
+        -110
+       ],
+       [
+        3.6,
+        5.2,
+        55
+       ],
+       [
+        3.2,
+        6.8,
+        80
+       ],
+       [
+        4.4,
+        7.6,
+        90
+       ],
+       [
+        2.9,
+        8.8,
+        120
+       ],
+       [
+        -4.8,
+        5.8,
+        -60
+       ],
+       [
+        4.9,
+        6.1,
+        64
+       ]
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "en_blue",
+      "at": [
+       -0.2,
+       4.3
+      ],
+      "turn": -20,
+      "play": [
+       [
+        0,
+        "point",
+        0.5
+       ],
+       [
+        0.55,
+        "cheer",
+        0.6
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -0.6,
+        -2.4,
+        1.3
+       ],
+       [
+        0.5,
+        8,
+        3.3
+       ]
+      ],
+      [
+       1,
+       [
+        -0.4,
+        -1.6,
+        1.35
+       ],
+       [
+        0.6,
+        8,
+        4.0
+       ]
+      ]
+     ],
+     "lens": 25
+    },
+    "texts": [
+     {
+      "text": "SURAT 1613",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.255,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s06.wav"
+  },
+  {
+   "id": "s07",
+   "line": "Two years later came a royal ambassador, Sir Thomas Roe.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "paving",
+    "light": "late",
+    "build": [
+     [
+      "gate",
+      0,
+      38,
+      1.0,
+      0
+     ],
+     [
+      "trees",
+      [
+       -14,
+       26,
+       1.5
+      ],
+      [
+       15,
+       28,
+       1.6
+      ]
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "en_guard"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "grid": [
+       2,
+       5,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "en_red",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "texts": [
+     {
+      "text": "THOMAS ROE 1615",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.17,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s07.wav"
+  },
+  {
+   "id": "s08",
+   "line": "For three years he followed the emperor's moving court, tent by tent, asking for a treaty.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "late",
+    "build": [
+     [
+      "tents",
+      [
+       -8,
+       20,
+       1.3,
+       0
+      ],
+      [
+       7,
+       24,
+       1.5,
+       10
+      ],
+      [
+       -16,
+       30,
+       1.4,
+       0
+      ],
+      [
+       15,
+       34,
+       1.4,
+       0
+      ],
+      [
+       0,
+       36,
+       1.7,
+       0
+      ]
+     ],
+     [
+      "trees",
+      [
+       22,
+       28,
+       1.6
+      ],
+      [
+       -26,
+       36,
+       1.7
+      ]
+     ],
+     [
+      "flag",
+      "mughal",
+      -3.2,
+      13,
+      7,
+      1.3
+     ]
+    ],
+    "actors": [
+     {
+      "who": "en_red",
+      "at": [
+       1.5,
+       2.6
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "walk",
+        0.9,
+        [
+         0.9,
+         10
+        ]
+       ]
+      ]
+     },
+     {
+      "who": "en_brown",
+      "at": [
+       2.5,
+       1.8
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "walk",
+        0.9,
+        [
+         2.1,
+         9
+        ]
+       ]
+      ],
+      "hold": "chest"
+     }
+    ],
+    "riders": [
+     {
+      "at": [
+       -1.8,
+       12
+      ],
+      "turn": 180,
+      "v": 0.7,
+      "mount": "elephant"
+     },
+     {
+      "at": [
+       5.0,
+       18
+      ],
+      "turn": 180,
+      "v": 0.7,
+      "mount": "elephant"
+     },
+     {
+      "at": [
+       -5,
+       17
+      ],
+      "turn": 180,
+      "v": 1.2
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sowar",
+       "clerk",
+       "noble3"
+      ],
+      "do": "walk",
+      "n": 9,
+      "box": [
+       -7,
+       7,
+       13,
+       28
+      ],
+      "turn": 180,
+      "gap": 1.4
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.8,
+        -2.4,
+        1.7
+       ],
+       [
+        0,
+        14,
+        2.4
+       ]
+      ],
+      [
+       1,
+       [
+        2.4,
+        -0.2,
+        1.7
+       ],
+       [
+        0,
+        15,
+        2.4
+       ]
+      ]
+     ],
+     "lens": 26
+    }
+   },
+   "audio": "voice/s08.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "line": "He never got the treaty. But he won factories at Agra, Ahmedabad and Broach.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "emperor_w",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 66,
+          "L": 26
+         },
+         "elbow": {
+          "R": 28,
+          "L": 50
+         },
+         "roll": {
+          "R": 62,
+          "L": 14
+         },
+         "out": {
+          "R": 16,
+          "L": 8
+         },
+         "grip": {
+          "R": 6,
+          "L": 30
+         },
+         "bend": 10,
+         "nod": 10
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "en_red",
+      "at": [
+       -0.15,
+       5.55
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "present",
+        0.4
+       ],
+       [
+        0.7,
+        "salaam",
+        0.4
+       ]
+      ],
+      "hold": "charter"
+     },
+     {
+      "who": "en_brown",
+      "at": [
+       -1.1,
+       3.6
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "idle",
+        0.4
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble2",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        -2.8,
+        0.8,
+        -82
+       ]
+      ]
+     },
+     {
+      "who": "sowar",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        2.3,
+        1.7
+       ],
+       [
+        -0.35,
+        6.5,
+        1.45
+       ]
+      ],
+      [
+       1,
+       [
+        2.1,
+        2.9,
+        1.65
+       ],
+       [
+        -0.35,
+        6.5,
+        1.45
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "AGRA · AHMEDABAD",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "BROACH",
+      "at": [
+       0,
+       0.74
+      ],
+      "size": 0.32,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.35
+     }
+    ]
+   },
+   "audio": "voice/s09.wav"
+  },
+  {
+   "id": "s10",
+   "line": "In the south, the Sultan of Golconda gave them the Golden Farman in sixteen thirty-two.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "white",
+    "light": "late",
+    "actors": [
+     {
+      "who": "sultan",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.45,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 66,
+          "L": 26
+         },
+         "elbow": {
+          "R": 28,
+          "L": 50
+         },
+         "roll": {
+          "R": 62,
+          "L": 14
+         },
+         "out": {
+          "R": 16,
+          "L": 8
+         },
+         "grip": {
+          "R": 6,
+          "L": 30
+         },
+         "bend": 10,
+         "nod": 10
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "en_grey",
+      "at": [
+       -0.15,
+       4.9
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.7
+       ],
+       [
+        0.55,
+        "present",
+        0.5
+       ]
+      ],
+      "hold": "scroll"
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble2",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        3.1,
+        2.0,
+        78
+       ],
+       [
+        -2.8,
+        0.8,
+        -82
+       ],
+       [
+        2.8,
+        0.8,
+        82
+       ]
+      ]
+     },
+     {
+      "who": "sowar",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.25,
+        3.3,
+        1.65
+       ],
+       [
+        0.0,
+        7.9,
+        1.62
+       ]
+      ],
+      [
+       1,
+       [
+        0.95,
+        4.1,
+        1.62
+       ],
+       [
+        0.0,
+        7.9,
+        1.62
+       ]
+      ]
+     ],
+     "lens": 33
+    },
+    "texts": [
+     {
+      "text": "GOLDEN FARMAN",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.196,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "GOLCONDA 1632",
+      "at": [
+       0,
+       0.74
+      ],
+      "size": 0.196,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.35
+     }
+    ]
+   },
+   "audio": "voice/s10.wav"
+  },
+  {
+   "id": "s11",
+   "line": "Pay five hundred pagodas a year, and trade freely in all his ports.",
+   "hold": 0.4,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "paving",
+    "light": "late",
+    "build": [
+     [
+      "sacks",
+      [
+       -0.35,
+       2.3,
+       0.36
+      ],
+      [
+       0.5,
+       2.05,
+       0.33,
+       "ginger"
+      ],
+      [
+       1.3,
+       2.35,
+       0.34
+      ]
+     ],
+     [
+      "palms",
+      [
+       -12,
+       20,
+       10
+      ],
+      [
+       12,
+       22,
+       11
+      ],
+      [
+       -18,
+       26,
+       9
+      ],
+      [
+       17,
+       17,
+       9
+      ],
+      [
+       6,
+       28,
+       10
+      ]
+     ],
+     [
+      "goods",
+      [
+       "crate",
+       3.4,
+       6.2,
+       20
+      ],
+      [
+       "barrels",
+       -4.0,
+       6.4,
+       0
+      ]
+     ],
+     [
+      "shed",
+      0,
+      10,
+      15,
+      6,
+      3.3,
+      0,
+      1
+     ]
+    ],
+    "actors": [
+     {
+      "who": "en_brown",
+      "at": [
+       0.95,
+       3.4
+      ],
+      "turn": 78,
+      "play": [
+       [
+        0,
+        "talk",
+        0.6
+       ],
+       [
+        0.5,
+        "present",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "noble2",
+      "at": [
+       -0.75,
+       3.5
+      ],
+      "turn": -82,
+      "play": [
+       [
+        0,
+        "present",
+        0.4
+       ],
+       [
+        0.45,
+        "talk",
+        0.7
+       ]
+      ]
+     },
+     {
+      "who": "en_red",
+      "at": [
+       1.9,
+       4.4
+      ],
+      "turn": 110,
+      "play": [
+       [
+        0,
+        "read",
+        0.4
+       ]
+      ],
+      "hold": "charter"
+     },
+     {
+      "who": "clerk",
+      "at": [
+       -1.7,
+       4.6
+      ],
+      "turn": -70,
+      "play": [
+       [
+        0,
+        "idle",
+        0.4
+       ],
+       [
+        0.6,
+        "talk",
+        0.6
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "malabar",
+       "malabar2",
+       "malabar3"
+      ],
+      "do": "walk",
+      "hold": "sack",
+      "rate": 0.9,
+      "spots": [
+       [
+        -6,
+        7.6,
+        -82
+       ],
+       [
+        -9,
+        7.2,
+        -84
+       ],
+       [
+        -3,
+        8.2,
+        -80
+       ],
+       [
+        7,
+        8.8,
+        96
+       ],
+       [
+        4,
+        8.6,
+        92
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -3.4,
+        0.4,
+        1.7
+       ],
+       [
+        0.6,
+        5.2,
+        1.3
+       ]
+      ],
+      [
+       1,
+       [
+        -2.9,
+        0.9,
+        1.65
+       ],
+       [
+        0.6,
+        5.2,
+        1.3
+       ]
+      ]
+     ],
+     "lens": 26
+    }
+   },
+   "audio": "voice/s11.wav"
+  },
+  {
+   "id": "s12",
+   "line": "They had come as traders. Soon they would want walls and guns.",
+   "hold": 2.0,
+   "visual": {
+    "type": "scene",
+    "set": "sea",
+    "light": "dusk",
+    "wave": 1.2,
+    "ships": [
+     {
+      "kind": "great",
+      "at": [
+       -3,
+       30
+      ],
+      "turn": 118,
+      "flag": "england",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     },
+     {
+      "kind": "galleon",
+      "at": [
+       20,
+       58
+      ],
+      "turn": 112,
+      "flag": "england",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     },
+     {
+      "kind": "great",
+      "at": [
+       -34,
+       66
+      ],
+      "turn": 120,
+      "flag": "england",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     },
+     {
+      "kind": "galleon",
+      "at": [
+       48,
+       92
+      ],
+      "turn": 110,
+      "flag": "england",
+      "cross": 0,
+      "knots": 2.0,
+      "rock": 1.1
+     }
+    ],
+    "gulls": [
+     2,
+     16,
+     9
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -15,
+        -1,
+        1.8
+       ],
+       [
+        2,
+        34,
+        8
+       ]
+      ],
+      [
+       1,
+       [
+        -19,
+        -3,
+        2.4
+       ],
+       [
+        -5,
+        34,
+        8
+       ]
+      ]
+     ],
+     "lens": 24,
+     "shake": 0.12
+    },
+    "texts": [
+     {
+      "text": "CHARTER 1600",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.212,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "SURAT 1613",
+      "at": [
+       0,
+       0.73
+      ],
+      "size": 0.23,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.3
+     },
+     {
+      "text": "ROE 1615 TO 1619",
+      "at": [
+       0,
+       0.6
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.45
+     }
+    ]
+   },
+   "audio": "voice/s12.wav"
+  }
+ ],
+ "sources": [
+  {
+   "title": "A Brief History of Modern India (Rajiv Ahir), chapter 3",
+   "url": ""
+  },
+  {
+   "title": "Battle of Swally",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Swally"
+  },
+  {
+   "title": "Thomas Roe",
+   "url": "https://en.wikipedia.org/wiki/Thomas_Roe"
+  },
+  {
+   "title": "English factories in early colonial India",
+   "url": "https://www.gktoday.in/english-factories-in-early-colonial-india/"
+  }
+ ],
+ "tags": [
+  "East India Company",
+  "Thomas Roe",
+  "Surat factory",
+  "Golden Farman",
+  "Jahangir",
+  "Modern Indian History",
+  "UPSC history",
+  "SSC history"
+ ]
+}

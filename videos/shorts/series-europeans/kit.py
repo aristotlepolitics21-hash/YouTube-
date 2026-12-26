@@ -36,7 +36,7 @@ HALLCAM = {
     "wide": cam([0, [1.5, -3.4, 1.9], [0, 7, 1.8]], [1, [1.0, -1.2, 1.75], [0, 7, 1.6]], lens=27),
     "low": cam([0, [-1.9, -0.2, 1.15], [0.1, 7.6, 1.7]], [1, [-1.6, 1.0, 1.25], [0.1, 7.6, 1.65]], lens=28),
     "king": cam([0, [1.25, 3.3, 1.65], [0.0, 7.9, 1.62]], [1, [0.95, 4.1, 1.62], [0.0, 7.9, 1.62]], lens=33),
-    "side": cam([0, [-2.7, 5.0, 1.6], [0.5, 6.7, 1.45]], [1, [-2.6, 4.2, 1.6], [0.5, 6.6, 1.45]], lens=27),
+    "side": cam([0, [2.5, 2.3, 1.7], [-0.35, 6.5, 1.45]], [1, [2.1, 2.9, 1.65], [-0.35, 6.5, 1.45]], lens=27),
     "guest": cam([0, [1.75, 7.2, 2.0], [-0.35, 3.2, 1.25]], [1, [1.5, 6.9, 1.95], [-0.35, 3.2, 1.25]], lens=30),
 }
 
@@ -63,6 +63,8 @@ def audience(king, guest, do="arrive", view="wide", hold=None, more=(), style="m
                           hold=None if isinstance(m, str) else m[1]))
     L = list(lords)
     spots = [[-2.7, 5.2, -62], [-3.0, 4.2, -68], [-2.75, 3.1, -74], [-3.1, 2.0, -78], [2.7, 5.2, 62], [3.0, 4.2, 68], [2.75, 3.1, 74], [3.1, 2.0, 78], [-2.8, 0.8, -82], [2.8, 0.8, 82]]
+    eyes = [k[1] for k in HALLCAM[view]["keys"]]
+    spots = [p for p in spots if all((p[0] - e[0]) ** 2 + (p[1] - e[1]) ** 2 > 2.4 for e in eyes)]
     crowds = [{"who": L, "do": "idle", "rate": 0.35, "spots": spots}, {"who": "sowar", "do": "march_spear", "hold": "spear", "still": 1, "spots": [[-1.75, 6.5, 180], [1.75, 6.5, 180]]}]
     return {"type": "scene", "set": "hall", "style": style, "light": light, "actors": actors, "crowds": crowds, "camera": HALLCAM[view], **kw}
 
@@ -100,9 +102,9 @@ def ship(kind, x, y, turn, flag=None, **kw):
 def sail(flag, kinds=("great", "galleon", "carrack"), cross=0, light="day", view=0, wave=1.2, n=4, **kw):
     """A squadron under way toward the right of the camera."""
     spots = [(-3, 30, 118), (20, 58, 112), (-34, 66, 120), (48, 92, 110), (-14, 104, 116), (80, 120, 112)][:n]
-    ships_ = [ship(kinds[i % len(kinds)], x, y, t, flag, cross=cross, knots=3.6, rock=1.1) for i, (x, y, t) in enumerate(spots)]
-    c = [cam([0, [6, -6, 2.4], [0, 30, 8.5]], [1, [9, -2, 3.4], [6, 30, 8.0]], lens=25, shake=0.1), cam([0, [26, 4, 11], [2, 34, 6]], [1, [22, 0, 8], [8, 34, 6]], lens=26, shake=0.1),
-         cam([0, [-16, 8, 1.8], [-1, 32, 8]], [1, [-10, 4, 2.4], [5, 32, 8]], lens=24, shake=0.12)][view]
+    ships_ = [ship(kinds[i % len(kinds)], x, y, t, flag, cross=cross, knots=2.0, rock=1.1) for i, (x, y, t) in enumerate(spots)]
+    c = [cam([0, [8, -8, 2.4], [3, 30, 8.5]], [1, [1, -4, 3.4], [-5, 30, 8.0]], lens=25, shake=0.1), cam([0, [27, 0, 11], [4, 36, 6]], [1, [19, -3, 8], [-3, 36, 6]], lens=26, shake=0.1),
+         cam([0, [-15, -1, 1.8], [2, 34, 8]], [1, [-19, -3, 2.4], [-5, 34, 8]], lens=24, shake=0.12)][view]
     return {"type": "scene", "set": "sea", "light": light, "wave": wave, "ships": ships_, "gulls": [2, 16, 9], "camera": c, **kw}
 
 
@@ -119,10 +121,10 @@ def seafight(a, b, light="late", view=0, akind="great", bkind="galleon", across=
 
 def rowing(crew, target="great", flag=None, light="day", row="sailor", boats=2, away=False, cross=0, view=0, escort=(), **kw):
     """Boats pull from an anchored ship toward the shore side of the frame (or out to the ship when away)."""
-    turn = 168 if not away else -8
-    bs = [{"at": [-1.2, 10 if not away else 3], "turn": turn, "v": 1.5, "row": row, "crew": [list(c) for c in crew], "flag": flag}]
+    turn = 174 if not away else -8
+    bs = [{"at": [-0.9, 11 if not away else 3], "turn": turn, "v": 0.85 if not away else 1.4, "row": row, "crew": [list(c) for c in crew], "flag": flag}]
     if boats > 1:
-        bs.append({"at": [-6.5, 17 if not away else 9], "turn": turn - 6, "v": 1.4, "row": row, "crew": [list(c) for c in (escort or (("sailor2", "idle", None),))]})
+        bs.append({"at": [-5.5, 19 if not away else 9], "turn": turn - 6, "v": 0.85 if not away else 1.3, "row": row, "crew": [list(c) for c in (escort or (("sailor2", "idle", None),))]})
     c = cam([0, [2.4, 0.5, 2.0], [-1.0, 11, 2.2]], [1, [2.8, -1.5, 1.9], [-1.0, 9, 2.0]], lens=26, shake=0.07) if not away else cam([0, [1.6, -3.2, 2.5], [-1, 12, 3.6]], [1, [2.0, -1.0, 2.4], [-1.5, 16, 4.2]], lens=26, shake=0.07)
     return {"type": "scene", "set": "sea", "light": light, "wave": 0.55, "ships": [ship(target, 4, 44, 84, flag, cross=cross, rock=0.5), ship("carrack", -34, 76, 70, flag, cross=cross, rock=0.5)], "boats": bs, "gulls": [0, 14, 7], "camera": c, **kw}
 
@@ -132,7 +134,7 @@ def fight(attackers, defenders, fort=None, light="smoke", view=0, ground="soil",
     """A crowd storms a wall or fort at y = 24; defenders stand on this side of the gap."""
     aw, ah = attackers
     v = {"type": "scene", "set": "land", "light": light, "ground": ground, "build": [["fort", 0, 25, 34, 5.5, *(fort or [None, "stone"])]] if not wall else [["wall", 0, 25, 60, 7, wall, 0, 1 if breach else 0]],
-         "crowds": [{"who": aw, "do": "charge", "hold": ah, "n": n, "box": [-9, 9, -11, 9], "to": [0, 22], "line": 20.5, "rate": 1.05, "gap": 1.0}],
+         "crowds": [{"who": aw, "do": "charge", "hold": ah, "n": n, "box": [-9, 9, -5, 11], "to": [0, 22], "line": 20.5, "rate": 1.05, "gap": 1.0}],
          "guns": [[-9, 23.6, 6.6, -0.1, -1, 0.08, 1.1], [9, 23.6, 6.6, 0.1, -1, 0.3, 1.1], [-5, 23.6, 6.6, 0, -1, 0.52, 1.1], [12, 23.6, 6.6, 0, -1, 0.72, 1.1]],
          "hits": [[-5.5, 6, 0.12, 1.1], [5.8, 9, 0.36, 1.2], [-3.0, 12, 0.58, 1.1], [6.5, 4, 0.78, 1.0]], "dust": [[0, 8, 0.2, 14, 11, 9, 0.8, 1.5]], "smoke": [[0, 22, 1, 10, 16, 4, 5, 3]],
          "camera": [cam([0, [2.4, -9.5, 2.9], [0, 20, 4.2]], [1, [1.0, -4.5, 2.3], [0, 20, 4.0]], lens=26, shake=0.09), cam([0, [-9, -2, 6.5], [1, 18, 2.5]], [1, [-7, 2, 5.5], [1, 20, 2.8]], lens=25, shake=0.08)][view], **kw}
@@ -194,7 +196,7 @@ def yard(traders, locals_, light="late", shed=True, flag=None, build=(), view=0,
     bl = [["sacks", [-0.35, 2.3, 0.36], [0.5, 2.05, 0.33, "ginger"], [1.3, 2.35, 0.34]], ["palms", [-12, 20, 10], [12, 22, 11], [-18, 26, 9], [17, 17, 9], [6, 28, 10]], ["goods", ["crate", 3.4, 6.2, 20], ["barrels", -4.0, 6.4, 0]]]
     if shed:
         bl += [["shed", 0, 10, 15, 6, 3.3, 0, 1]]
-    if flag:
+    if flag and view == 0:
         bl += [["flag", flag, -3.2, 7.2, 6.4, 1.0]]
     v = {"type": "scene", "set": "land", "ground": ground, "light": light, "build": bl + list(build), "actors": actors + list(extra),
          "crowds": [{"who": ["malabar", "malabar2", "malabar3"], "do": "walk", "hold": "sack", "rate": 0.9, "spots": [[-6, 7.6, -82], [-9, 7.2, -84], [-3, 8.2, -80], [7, 8.8, 96], [4, 8.6, 92]]}],

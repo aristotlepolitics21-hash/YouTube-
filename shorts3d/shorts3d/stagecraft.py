@@ -99,19 +99,23 @@ WARDROBE = {   # name: (outfit, coat, sash, turban, trouser, cap, skin)
     "whitecoat": ("soldier", (0.60, 0.57, 0.50), (0.03, 0.05, 0.16), None, (0.55, 0.50, 0.40), (0.015, 0.015, 0.018), A.FAIR),
     "fr_officer": ("officer", (0.60, 0.57, 0.50), (0.03, 0.05, 0.16), None, (0.30, 0.02, 0.02), (0.015, 0.015, 0.018), A.FAIR),
     "dupleix": ("officer", (0.16, 0.012, 0.03), (0.50, 0.34, 0.10), None, (0.50, 0.42, 0.30), (0.015, 0.015, 0.018), A.FAIR),
+    "dutchcoat": ("soldier", (0.02, 0.035, 0.12), (0.45, 0.16, 0.02), None, (0.55, 0.50, 0.40), (0.015, 0.015, 0.018), A.FAIR),
+    "nl_guard": ("marine", (0.30, 0.10, 0.012), (0.03, 0.04, 0.12), None, None, None, A.FAIR),
+    "en_guard": ("marine", (0.12, 0.008, 0.008), (0.45, 0.34, 0.12), None, None, None, A.FAIR),
+    "en_sailor": ("sailor", (0.42, 0.38, 0.30), (0.12, 0.01, 0.01), None, (0.03, 0.035, 0.07), None, A.FAIR),
     "sepoy_red": ("sepoy", (0.17, 0.006, 0.005), (0.03, 0.05, 0.16), (0.03, 0.05, 0.14), None, None, A.BROWN),
     "sepoy_blue": ("sepoy", (0.03, 0.06, 0.16), (0.30, 0.02, 0.02), (0.60, 0.55, 0.45), None, None, A.BROWN),
 }
 
 
-UNIFORM = {"redcoat", "red_officer", "blue_officer", "whitecoat", "fr_officer", "dupleix", "sepoy_red", "sepoy_blue", "jesuit", "emperor", "emperor_w", "sultan"}
+UNIFORM = {"redcoat", "red_officer", "blue_officer", "whitecoat", "fr_officer", "dupleix", "sepoy_red", "sepoy_blue", "jesuit", "emperor", "emperor_w", "sultan", "dutchcoat"}
 
 
 def cloth(name):
     kind, coat, sash, turban, trouser, cap, skin = WARDROBE[name]
-    re3.VARY = 0.15 if name in UNIFORM else 0.8
+    re3.VARY, re3.DYE = 0.15 if name in UNIFORM else 0.6, 0.05
     w = wear(coat, sash, turban or (0.6, 0.55, 0.45), trouser or (0.12, 0.09, 0.06), cap or (0.03, 0.025, 0.03), skin)
-    re3.VARY = 0.25
+    re3.VARY, re3.DYE = 0.25, 0.0
     return kind, w
 
 
@@ -236,7 +240,7 @@ def arch_wall(w, h, ow, spring, thick, m, parent, at=(0, 0, 0), point=0.62):
 
 def p_fort(cx, a):
     """[x, y, width, height, flag, material, turn]: a gated curtain wall with corner bastions, cannon and a flag, facing -Y."""
-    x, y, w, h, fl, m, turn = (*a, *(0, 40, 40, 6, None, "stone", 0)[len(a):])
+    x, y, w, h, fl, m, turn = (*a, *(0, 40, 40, 6, None, "stone", 0)[len(a):])[:7]
     q = group("fort", x, y, cx.z(x, y) - 0.3, turn)
     st = mat(m)
     arch_wall(8, h + 1.6, 3.4, 2.6, 2.6, st, q)
@@ -548,7 +552,7 @@ def room(cx, s):
         block("beam", (0, y, 4.5), (9, 0.24, 0.26), mat("oak"), 0.02)
     block("rug", (0, 2.6, 0.012), (4.2, 5.4, 0.02), mat("carpet"), 0.01)
     if s.get("arms"):                                       # a banner on the far wall
-        flag(s["arms"], (-1.2, 6.86, 0.2), 4.3, cx.fps, 1.0, pole=False)
+        flag(s["arms"], (-1.2, 6.45, 0.2), 4.3, cx.fps, 1.0, pole=False)
 
 
 def area(at, d, energy, size, color, scene):
@@ -589,7 +593,7 @@ def build_scene(spec, frames, ctx):
         sun = ((0.8, 0.35, -0.42), sun[1] * 1.15, sun[2])
         ex += 0.3
     if kind == "room":
-        sun, st, ex = None, st * 0.5, 0.25
+        sun, st, ex = None, st * 0.5, 0.55
     sc = cx.sc = begin(frames, ctx, sky, st, spec.get("sky_turn", turn), sun if not spec.get("sun") else (spec["sun"], sun[1], sun[2]), ex + spec.get("exposure", 0))
     cam = spec["camera"]
     camera(sc, cam["keys"], frames, fps, cam.get("lens", 30), cam.get("shake", 0.015 if indoor else 0.04), cam.get("roll", 0))
@@ -784,14 +788,14 @@ def boat(cx, s, i):
 
     def tick(f):
         q = (f - 1) / fps
-        b.location = V((x, y, 0.05 + 0.08 * math.sin(q * 1.7 + i * 2.7))) + d * v * q
+        b.location = V((x, y, -0.16 + 0.08 * math.sin(q * 1.7 + i * 2.7))) + d * v * q
         b.rotation_euler = (R(2 * math.sin(q * 1.6 + i)), R(2.5 * math.sin(q * 1.2 + i)), R(t))
     TICKS.append(tick)
     k, w = cloth(s.get("row", "sailor"))
     row = A.Crowd(k, B, w, "row")
-    for yy in (-2.0, -0.9, 0.2):
+    for yy in (-1.45, -0.5, 0.45):
         for sd in (-1, 1):
-            row.add((sd * 0.36, yy, 0.45 - 0.89), 180, 0.6, 0, b, 1.0, i * 0.3, fps)
+            row.add((sd * 0.36, yy, 0.60 - 0.89), 180, 0.6, 0, b, 1.0, i * 0.3, fps)
             sea.oar(b, (sd * 0.80, yy - 0.55, 0.72), sd, fps, 0.6, wood, i * 0.3)
     for j, (who, act, hold) in enumerate(s.get("crew", ())):
         k, w = cloth(who)
