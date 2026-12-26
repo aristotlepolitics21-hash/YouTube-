@@ -478,6 +478,8 @@ from .history import BUILDERS as _HISTORY  # noqa: E402
 
 BUILDERS.update(_HISTORY)
 
+from .clash import BUILDERS as _CLASH  # noqa: E402
 from .story import BUILDERS as _STORY  # noqa: E402
 
 BUILDERS.update(_STORY)
+BUILDERS.update(_CLASH)

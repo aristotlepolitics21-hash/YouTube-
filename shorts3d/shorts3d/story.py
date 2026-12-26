@@ -121,6 +121,10 @@ def build_voyage(spec, frames, ctx):
         ship = sea.Ship("carrack", (0, 0), 62, 3, rock=1.0, fps=fps, cross=cross)
         for x, yy, s in ((26, 26, 2.0), (-22, 34, 4.1)):
             sea.Ship("carrack", (x, yy), 62, 2.8, rock=1.0, fps=fps, cross=cross, seed=s)
+        if spec.get("wreck"):                    # an Arab ship left burning astern
+            from . import clash
+            d = clash.Dhow(spec["wreck"], 120, 0, 1.2, fps)
+            after = lambda: [clash.blaze((0.3, y, z), s, fps, sc, 8, 1.1, i, -9, 0.7, d.body) for i, (y, z, s) in enumerate(((0.5, 1.2, 3.4), (-4.6, 2.6, 2.6)))]
     else:
         sc = begin(frames, ctx, "kloofendal_43d_clear_puresky", 0.75, spec.get("turn", 180), ((0.55, -0.6, -0.5), 3.6, (1, 0.84, 0.64)), 0.1)
         sea.ocean(wave=1.8, wind=11, fps=fps, haze=haze_of("kloofendal_43d_clear_puresky", 0.75))
@@ -128,9 +132,13 @@ def build_voyage(spec, frames, ctx):
         sea.spray((0, 0, 0), 1, fps, 0.1)
         for x, yy, s in ((34, -12, 2.0), (12, -34, 4.1)):
             sea.Ship("carrack", (x, yy), 25, 3.5, rock=1.2, fps=fps, cross=cross, seed=s)
+        for i, (x, yy) in enumerate(spec.get("fleet", ())):        # the rest of a bigger fleet
+            sea.Ship("carrack", (x, yy), 25 + 3 * math.sin(i * 2.3), 3.6, rock=1.2, fps=fps, cross=cross, seed=i * 1.37, wake=abs(x) + abs(yy) < 90)
         gulls(9, (0, 4, 13), fps)
     cam = spec["camera"]
     camera(sc, cam["keys"], frames, fps, cam.get("lens", 30), cam.get("shake", 0.06), cam.get("roll", 0), follow=ship.root if cam.get("follow") else None)
+    if spec.get("wreck"):
+        after()                              # smoke cards need the camera to exist
     return sc
 
 
@@ -832,9 +840,18 @@ def build_court(spec, frames, ctx):
     dur = frames / fps
     w = dur * 0.36
     sit = A.ACTIONS["sit"](0)
-    zam.play([(0, "sit", 0.4, None, 180), (dur * 0.45, {**sit, "arm": {"R": 62, "L": 28}, "elbow": {"R": 38, "L": 48}, "out": {"R": 26, "L": 9}, "grip": {"R": 4, "L": 30}, "nod": 8}, 0.4, None, 180)], fps, sink=False)
-    gama = A.Actor("captain", B, wear((0.10, 0.008, 0.012), (0.02, 0.02, 0.025), trouser=(0.022, 0.026, 0.045)), (0.1, 2.3, 0), 0)
-    gama.play([(0, "walk", 1.0, (-0.25, 5.1), None), (w, "bow", 0.5, None, 0), (dur * 0.72, "talk", 0.6, None, 0)], fps)
+    act = spec.get("act", "welcome")
+    refuse = {**sit, "arm": {"R": 96, "L": 24}, "elbow": {"R": 62, "L": 55}, "out": {"R": 34, "L": 8}, "roll": {"R": 0, "L": 14}, "grip": {"R": 2, "L": 60}, "bend": 0, "nod": -2, "look": -14}
+    zam.play([(0, "sit", 0.4, None, 180), (dur * 0.12, refuse, 0.4, None, 180), (dur * 0.30, {**refuse, "look": 16}, 0.4, None, 180), (dur * 0.42, {**refuse, "look": -12}, 0.4, None, 180), (dur * 0.7, {**refuse, "look": 0, "nod": 6}, 0.4, None, 180)] if act == "refuse" else
+             [(0, "sit", 0.4, None, 180), (dur * 0.5, {**sit, "bend": 9, "nod": -4, "look": -14}, 0.4, None, 180)] if act == "demand" else
+             [(0, "sit", 0.4, None, 180), (dur * 0.45, {**sit, "arm": {"R": 62, "L": 28}, "elbow": {"R": 38, "L": 48}, "out": {"R": 26, "L": 9}, "grip": {"R": 4, "L": 30}, "nod": 8}, 0.4, None, 180)], fps, sink=False)
+    gama = A.Actor("captain", B, wear((0.03, 0.05, 0.035) if spec.get("who") == "cabral" else (0.10, 0.008, 0.012), (0.02, 0.02, 0.025), trouser=(0.022, 0.026, 0.045)), (0.1, 2.3, 0) if act == "welcome" else (-0.25, 5.1, 0), 0)
+    if act == "demand":        # he points at the Arab traders by the pillars
+        gama.play([(0, "talk", 1.0, None, 0), (dur * 0.30, "point", 0.7, None, 156)], fps)
+    elif act == "refuse":      # and storms out
+        gama.play([(0, "talk", 1.1, None, 0), (dur * 0.34, "idle", 0.4, None, 6), (dur * 0.46, "walk", 1.1, (0.35, 1.4), None)], fps)
+    else:
+        gama.play([(0, "walk", 1.0, (-0.25, 5.1), None), (w, "bow", 0.5, None, 0), (dur * 0.72, "talk", 0.6, None, 0)], fps)
     for i, (x, y) in enumerate(((-0.75, -2.6), (0.75, -2.9))):
         m = A.Actor("marine", B, wear((0.16, 0.05, 0.03), (0.05, 0.05, 0.05)), (x, y, 0), 0)
         m.play([(0, "walk", 1.0, (x, y + 2.6), None), (w, "idle", 0.4, None, 0)], fps, i * 0.3)
