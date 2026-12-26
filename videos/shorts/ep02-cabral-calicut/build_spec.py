@@ -32,7 +32,7 @@ shots = [
                 "texts": [T("FACTORY =", 0.82, 0.3, WHITE, 0.40), T("TRADING POST", 0.70, 0.32, GOLD, 0.55)]}},
     {"id": "s06", "line": "The Arab traders see a rival. In December, a crowd storms the factory. Dozens of Portuguese are killed.", "hold": 0.4,
      "sfx": [{"type": "rumble", "at": 0, "gain": 0.6}, {"type": "thud", "at": 0.45, "gain": 0.6}],
-     "visual": {"type": "factory", "mode": "attack", "camera": cam((0, [2.6, -11.0, 2.7], [0.0, 8, 1.6]), (0.55, [1.6, -7.0, 2.4], [0.0, 9, 1.8]), (0.553, [-3.0, 10.5, 2.35], [0.7, 3.0, 1.35]), (1, [-2.9, 10.0, 2.25], [0.7, 3.0, 1.35]), lens=27),
+     "visual": {"type": "factory", "mode": "attack", "camera": cam((0, [2.6, -11.0, 2.7], [0.0, 8, 1.6]), (0.547, [1.6, -7.0, 2.4], [0.0, 9, 1.8]), (0.550, [-3.0, 10.5, 2.35], [0.7, 3.0, 1.35]), (1, [-2.9, 10.0, 2.25], [0.7, 3.0, 1.35]), lens=27),
                 "texts": [T("DECEMBER 1500", 0.80, 0.26, GOLD, 0.30)]}},
     {"id": "s07", "line": "Cabral takes revenge. He seizes Arab ships in the harbour, kills hundreds of their crew, and burns the ships.", "hold": 0.4,
      "sfx": [{"type": "thunder", "at": 0.05, "gain": 0.8}, {"type": "thunder", "at": 0.40, "gain": 0.7}, {"type": "thunder", "at": 0.78, "gain": 0.8}, {"type": "rumble", "at": 0, "gain": 0.6}],
