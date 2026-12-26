@@ -477,3 +477,7 @@ BUILDERS["stage"] = build_stage
 from .history import BUILDERS as _HISTORY  # noqa: E402
 
 BUILDERS.update(_HISTORY)
+
+from .story import BUILDERS as _STORY  # noqa: E402
+
+BUILDERS.update(_STORY)
