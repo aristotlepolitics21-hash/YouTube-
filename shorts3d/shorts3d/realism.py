@@ -62,6 +62,9 @@ def hdri(asset):
 
 
 # --------------------------------------------------------------- materials
+VARY = 1.0     # how much the dye differs from one object to the next; lower it for uniforms and masonry
+
+
 def pbr(name, asset, scale=1.0, tint=None, tint_mix=0.0, rough_add=0.0, metallic=0.0, bump=1.0, generated=False,
         res="1k", bright=1.0):
     """Box-projected photo texture, optionally dyed: the dye keeps the weave's light and dark."""
@@ -96,6 +99,8 @@ def pbr(name, asset, scale=1.0, tint=None, tint_mix=0.0, rough_add=0.0, metallic
         inf = n.new("ShaderNodeObjectInfo")  # every man's cloth is dyed a little differently
         hs = n.new("ShaderNodeHueSaturation")
         for sock, lo, hi in (("Hue", 0.475, 0.525), ("Value", 0.55, 1.25), ("Saturation", 0.6, 1.05)):
+            mid = {"Hue": 0.5, "Value": 0.95, "Saturation": 0.95}[sock]
+            lo, hi = mid + (lo - mid) * VARY, mid + (hi - mid) * VARY
             q = n.new("ShaderNodeMapRange")
             q.inputs["To Min"].default_value, q.inputs["To Max"].default_value = lo, hi
             fr = n.new("ShaderNodeMath")

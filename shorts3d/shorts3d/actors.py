@@ -20,7 +20,7 @@ from . import realism as re3, rig as rigmod
 
 V, M, Q = mathutils.Vector, mathutils.Matrix, mathutils.Quaternion
 R = math.radians
-VERSION = "a9"
+VERSION = "b0"
 TICKS: list = []
 
 
@@ -53,6 +53,18 @@ OUTFITS = {
     "malabar": dict(top="bare", skirt=(0.72, 0.09, 0.02), legs="bare", feet="bare", head="topknot", beard="moustache", sash=True),
     "zamorin": dict(top="bare", skirt=(0.80, 0.11, 0.03), legs="bare", feet="bare", head="topknot", beard="moustache", sash=True, armband=True, trim="hem"),
     "nayar": dict(top="bare", skirt=(0.50, 0.10, 0.02), legs="bare", feet="bare", head="topknot", beard="moustache", sash=True, armband=True),
+    # Mughals and Deccanis: the long flared jama, trousers, slippers and a wound turban
+    "mughal": dict(top="coat", skirt=(0.74, 0.24, 0.04), legs="trouser", feet="shoe", head="turban", beard="moustache", sash=True, trim="hem cuff"),
+    "emperor": dict(top="coat", skirt=(0.80, 0.26, 0.04), legs="trouser", feet="shoe", head="turban", beard="moustache", sash=True, chain=True, trim="hem cuff front"),
+    "maratha": dict(top="coat", skirt=(0.44, 0.12, 0.03), legs="trouser", feet="shoe", head="turban", beard="moustache", sash=True),
+    # Europe, about 1600-1690: doublet, breeches and a broad felt hat
+    "cavalier": dict(top="coat", skirt=(0.26, 0.08, 0.02), legs="hose", feet="boot", head="broadhat", beard="short", hair=True, cape=0.75, sash=True, trim="cuff front"),
+    "burgher": dict(top="coat", skirt=(0.32, 0.09, 0.02), legs="hose", feet="shoe", head="broadhat", beard="short", hair=True, sash=True, trim="cuff"),
+    "jesuit": dict(top="coat", skirt=(0.98, 0.16, 0.03), legs="hose", feet="shoe", head="none", beard="short", hair=True, sash=True),
+    # the eighteenth century: long coat, tricorne
+    "officer": dict(top="coat", skirt=(0.52, 0.17, 0.03), legs="hose", feet="boot", head="tricorne", beard="", hair=True, sash=True, trim="front cuff hem"),
+    "soldier": dict(top="coat", skirt=(0.46, 0.15, 0.03), legs="hose", feet="shoe", head="tricorne", beard="", hair=True, sash=True, trim="cuff"),
+    "sepoy": dict(top="coat", skirt=(0.30, 0.09, 0.02), legs="bare", feet="bare", head="turban", beard="moustache", sash=True, trim="front"),
 }
 
 
@@ -229,7 +241,7 @@ def _build(key, bundle):
         return c.z < chin.z + 0.068 + max(0.0, hc.y + ry * 0.75 - c.y) * 0.45 and not lip
     if kind in ("full", "short"):
         def beard():
-            b = part(zone, 0.006 if kind == "full" else 0.003)
+            b = part(zone, 0.006 if kind == "full" else 0.0055)
             for v in b.verts:
                 v.co += v.normal * nz(v.co * 90) * 0.006
                 if kind == "full" and v.co.z < chin.z + 0.02 and v.co.y > hc.y + ry * 0.4:
@@ -294,6 +306,18 @@ def _build(key, bundle):
                 mx = M.Translation((hc.x, hc.y - 0.004, hc.z + 0.004 + 0.082 * t)) @ mathutils.Euler((R(tilt * 0.6), R(tilt), 0)).to_matrix().to_4x4()
                 re3.tube(bm, [mx @ p for p in re3.ring((0, 0, 0), rx * rr, ry * rr, 40, lambda a: 0.004 * math.sin(5 * a + k))], 0.023, 4, 10, True, 0.62)
             re3.ell(bm, (hc.x, hc.y, hc.z + 0.02), (rx * 1.05, ry * 1.05, 0.075), mi=4)
+        elif h == "broadhat":
+            lathe([(1.12, 0), (1.2, 0.01), (2.15, 0.02), (2.2, 0.032), (1.2, 0.035), (1.14, 0.06), (1.05, 0.13), (0.7, 0.16), (0.01, 0.162)], 13, hc.z - 0.005,
+                  wave=lambda a, q: 0.05 * max(0, q - 1.2) * (0.6 + math.sin(a + 0.6)))
+            re3.tube(bm, re3.ring((hc.x, hc.y, hc.z + 0.045), rx * 1.17, ry * 1.17), 0.013, 12, 8)
+            tip = V((hc.x - rx * 1.2, hc.y, hc.z + 0.06))
+            re3.tube(bm, [tip, tip + V((-0.03, -0.05, 0.07)), tip + V((-0.04, -0.15, 0.07)), tip + V((-0.03, -0.25, 0.0))], [0.008, 0.024, 0.028, 0.004], 4, 8, False, 0.35)
+        elif h == "tricorne":      # the brim is turned up on three sides, one point to the front
+            def brim(a, q):
+                up = 0.5 - 0.5 * math.cos(3 * (a - math.pi / 2))
+                return 0.085 * up * max(0, q - 1.15) / 0.75
+            lathe([(1.12, 0), (1.18, 0.01), (1.9, 0.02), (1.92, 0.032), (1.18, 0.03), (1.10, 0.05), (1.0, 0.10), (0.6, 0.125), (0.01, 0.128)], 13, hc.z - 0.005, wave=brim, nn=60)
+            re3.tube(bm, [(hc.x + rx * 1.93 * math.cos(a), hc.y + ry * 1.93 * math.sin(a), hc.z + 0.022 + brim(a, 1.93)) for a in np.linspace(0, 2 * math.pi, 60, endpoint=False)], 0.007, 12, 6)
         elif h == "topknot":  # hair tied in a knot to one side of the front, as Malabar travellers described
             re3.ell(bm, (hc.x + 0.03, hc.y + ry * 0.45, hc.z + 0.085), (0.035, 0.035, 0.03), mi=9)
     add("head", hat)
@@ -492,6 +516,8 @@ ACTIONS = {
                                 look=10 * math.sin(2 * math.pi * u * 0.5 + q), leg={"R": 4, "L": -4}, knee=3, grip=20),
     "march_spear": lambda u, q=0: {**_gait(u, 25, 46, 20, 16, 3), "arm": {"R": 28, "L": 20 * math.sin(2 * math.pi * u)}, "elbow": {"R": 95, "L": 30},
                                    "grip": {"R": 85, "L": 50}},
+    "march": lambda u, q=0: {**_gait(u, 25, 46, 20, 16, 1), "arm": {"R": 28, "L": 20 * math.sin(2 * math.pi * u)}, "elbow": {"R": 95, "L": 12},
+                             "grip": {"R": 85, "L": 40}},
     "charge": lambda u, q=0: {**_gait(u, 40, 85, 38, 80, 16), "arm": {"R": 120 + 14 * math.sin(2 * math.pi * u), "L": 40}, "elbow": {"R": 45, "L": 80},
                               "grip": 85},
     "talk": lambda u, q=0: dict(arm={"R": 34 + 16 * math.sin(2 * math.pi * u + q), "L": 12}, elbow={"R": 72 + 26 * math.sin(2 * math.pi * u * 2 + q), "L": 40},
@@ -509,10 +535,20 @@ ACTIONS = {
                                 elbow=50 - 30 * math.sin(2 * math.pi * u), grip=80),
     "steer": lambda u, q=0: dict(arm=66 + 8 * math.sin(2 * math.pi * u), elbow=42 + 10 * math.cos(2 * math.pi * u), out=14, grip=80, leg={"R": 14, "L": -12}, knee=10,
                                  bend=6, lean=6 * math.sin(2 * math.pi * u)),
+    "aim": lambda u, q=0: dict(arm={"R": 24, "L": 58}, elbow={"R": 100, "L": 26}, roll={"R": 14, "L": 38}, out={"R": 16, "L": 0}, leg={"R": -14, "L": 18}, knee={"R": 4, "L": 14},
+                               bend=5 + 0.8 * math.sin(2 * math.pi * u), nod=6, grip=75),
+    "kneel_aim": lambda u, q=0: dict(arm={"R": 24, "L": 58}, elbow={"R": 100, "L": 26}, roll={"R": 14, "L": 38}, out={"R": 16, "L": 0}, leg={"R": -5, "L": 85}, knee={"R": 95, "L": 85},
+                                     ankle={"R": -35, "L": 0}, bend=6 + math.sin(2 * math.pi * u), nod=6, grip=75),
+    "load": lambda u, q=0: dict(arm={"R": 58 + 18 * math.sin(2 * math.pi * u), "L": 34}, elbow={"R": 96 - 22 * math.sin(2 * math.pi * u), "L": 70}, roll={"R": 20, "L": 25},
+                                bend=8, nod=22, leg={"R": 8, "L": -8}, knee=5, grip=75),
+    "present": lambda u, q=0: dict(arm={"R": 46, "L": 44}, elbow={"R": 60, "L": 60}, roll=50, out=4, bend=12 + 2 * math.sin(2 * math.pi * u), nod=10, grip=20, leg={"R": 8, "L": -6}, knee=6),
+    "salaam": lambda u, q=0: dict(bend=26 + 3 * math.sin(2 * math.pi * u), nod=14, arm={"R": 62, "L": 6}, elbow={"R": 112, "L": 14}, roll={"R": 30, "L": 0}, knee=6, leg=4, grip=10),
+    "read": lambda u, q=0: dict(arm=44, elbow=66, roll=38, nod=20, bend=4, look=6 * math.sin(2 * math.pi * u), leg={"R": 5, "L": -5}, knee=4, grip=55),
+    "kneel": lambda u, q=0: dict(leg={"R": -5, "L": 85}, knee={"R": 95, "L": 85}, ankle={"R": -35, "L": 0}, bend=16, nod=22, arm=30, elbow=60, roll=30, grip=30),
     "look_out": lambda u, q=0: dict(arm={"R": 72, "L": 20}, elbow={"R": 118, "L": 60}, roll={"R": 40, "L": 0}, leg={"R": 18, "L": -10}, knee={"R": 14, "L": 2}, bend=5,
                                     look=9 * math.sin(math.pi * u), grip={"R": 10, "L": 60}),
 }
-SPEED = {"walk": 1.42, "march_spear": 1.42, "run": 2.7, "charge": 2.7}   # metres per cycle
+SPEED = {"walk": 1.42, "march_spear": 1.42, "march": 1.42, "run": 2.7, "charge": 2.7}   # metres per cycle
 
 
 def held(kind, mats):
@@ -530,6 +566,20 @@ def held(kind, mats):
         for i, (a, b) in enumerate(zip(pts, pts[1:])):
             L(bm, a, b, 0.019 * (1 - i / 11), 0.018 * (1 - i / 11), 6, 4)
         L(bm, (0, 0, -0.08), (0, 0, 0.05), 0.013, 0.013, 11, 8)
+    elif kind in ("musket", "musket_up"):      # "musket" is held to aim, "musket_up" rides on the shoulder
+        d = V((0, 0, 1))
+        L(bm, d * -0.34, d * 0.02, 0.036, 0.024, 7, 8)
+        L(bm, d * 0.0, d * 0.72, 0.022, 0.017, 7, 8)
+        L(bm, d * 0.05, d * 1.08, 0.013, 0.011, 6, 8)
+        L(bm, d * 1.02, d * 1.42, 0.007, 0.002, 6, 5)
+    elif kind == "scroll":
+        L(bm, (-0.16, 0.02, 0.0), (0.16, 0.02, 0.0), 0.024, 0.024, 12, 12)
+    elif kind == "charter":
+        re3.cube(bm, (0.05, 0.16, 0.02), (0.30, 0.40, 0.006), 12)
+        re3.ell(bm, (0.05, 0.34, 0.0), (0.035, 0.035, 0.012), mi=5)
+    elif kind == "chest":
+        re3.cube(bm, (0.12, 0.10, -0.02), (0.42, 0.28, 0.22), 7)
+        re3.cube(bm, (0.12, 0.10, 0.09), (0.44, 0.30, 0.03), 11)
     elif kind == "sack":
         re3.ell(bm, (0, 0.03, -0.08), (0.085, 0.085, 0.10), mi=2)
         L(bm, (0, 0.03, 0.0), (0, 0.03, 0.06), 0.02, 0.05, 2, 12)
@@ -575,6 +625,11 @@ class Actor:
         rest = b.matrix_local @ M.Translation((0, b.length, 0))
         grip = b.head_local.lerp(b.tail_local, 0.85) + V((-0.03, 0.0, -0.01))
         h.matrix_basis = rest.inverted() @ M.Translation(grip) @ M.Rotation(R(-90 + tilt), 4, "X")
+        if kind == "musket":           # set in the hand so that it points straight ahead when aimed
+            apply(self.rig, ACTIONS["aim"](0))
+            bpy.context.view_layer.update()
+            now = self.rig.pose.bones["hand.R"].matrix @ M.Translation((0, b.length, 0))
+            h.matrix_basis = now.inverted() @ M.Translation((now @ rest.inverted()) @ grip) @ M.Rotation(R(-88), 4, "X") @ M.Rotation(R(-4), 4, "Y")
         self.prop = h
         return h
 

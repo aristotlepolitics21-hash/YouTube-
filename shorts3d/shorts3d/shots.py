@@ -483,3 +483,7 @@ from .story import BUILDERS as _STORY  # noqa: E402
 
 BUILDERS.update(_STORY)
 BUILDERS.update(_CLASH)
+
+from .stagecraft import BUILDERS as _SCENE  # noqa: E402
+
+BUILDERS.update(_SCENE)

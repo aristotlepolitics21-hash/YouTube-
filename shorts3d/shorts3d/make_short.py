@@ -455,7 +455,7 @@ def title_events(spec: dict, plan: list[dict], font: str) -> list[str]:
     out = []
     for shot, p in zip(spec["shots"], plan):
         v = shot["visual"]
-        if v.get("type") not in ("map", "battle", "slabs", "voyage", "deck", "siege", "caravan", "market", "cape", "landing", "court", "harbour", "bombard", "factory", "quay", "meet"):
+        if v.get("type") not in ("map", "battle", "slabs", "voyage", "deck", "siege", "caravan", "market", "cape", "landing", "court", "harbour", "bombard", "factory", "quay", "meet", "scene"):
             continue
         for t in v.get("texts", []):
             rgb = [round(255 * max(0, min(1, c)) ** (1 / 2.2)) for c in t.get("color", (1, 0.55, 0.06))]
