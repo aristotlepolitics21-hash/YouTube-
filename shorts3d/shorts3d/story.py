@@ -107,13 +107,13 @@ def build_voyage(spec, frames, ctx):
     if mood == "storm":
         sc = begin(frames, ctx, "kloofendal_overcast_puresky", 0.17, 40, ((0.1, -0.1, -0.9), 1.1, (0.6, 0.75, 1)), 1.0)
         hz = haze_of("kloofendal_overcast_puresky", 0.17)
-        sea.ocean(wave=5.2, wind=19, fps=fps, speed=1.25, color=(0.008, 0.032, 0.042), foam=0.16, haze=hz, far=(45, 330), seed=spec.get("seed", 5))
+        sea.ocean(wave=spec.get("wave", 5.2), chop=spec.get("chop", 1.1), wind=19, fps=fps, speed=1.25, color=(0.008, 0.032, 0.042), foam=0.16, haze=hz, far=(45, 330), seed=spec.get("seed", 5))
         ship = sea.Ship("carrack", (0, 0), 20, 2.4, rock=4.0, fps=fps, cross=cross, seed=spec.get("start", 0.6))
         y = ship.half
         sea.spray((0, y * 0.95, 0.6), 170, fps, 1.5, (2.2, 1.2), (3, 8.5), 0.4, 3.0, 0.07)
         sea.spray((-14, 10, 0), 90, fps, 1.3, (5, 1.5), (2, 6), 1.4, 3.4, 0.06)
         rain(frames, fps, ship.root)
-        bolts(sc, frames, fps, spec.get("bolts", (0.22, 0.6)))
+        bolts(sc, frames, fps, spec.get("bolts", (0.22, 0.6)), spec.get("flash", 1.0))
         cm = sc
     elif mood == "sunset":
         sc = begin(frames, ctx, "qwantani_sunset_puresky", 0.9, spec.get("turn", 0), ((0.1, -1, -0.10), 1.6, (1, 0.5, 0.22)), 0.15)
@@ -163,7 +163,7 @@ def rain(frames, fps, root, n=520, box=(26, 26, 16)):
     TICKS.append(tick)
 
 
-def bolts(scene, frames, fps, times):
+def bolts(scene, frames, fps, times, power=1.0):
     """Lightning: a forked bolt far off and a cold flash over everything."""
     l = bpy.data.lights.new("flash", "SUN")
     l.color, l.angle = (0.72, 0.84, 1.0), R(8)
@@ -198,7 +198,7 @@ def bolts(scene, frames, fps, times):
             k = f - f0
             o.hide_render = k not in (0, 1, 3)
             e = max(e, {0: 5.5, 1: 2.4, 2: 0.5, 3: 4.0, 4: 1.4, 5: 0.5}.get(k, 0))
-        l.energy = e
+        l.energy = e * power
     TICKS.append(tick)
 
 

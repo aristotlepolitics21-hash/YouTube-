@@ -19,7 +19,7 @@ CREW = [(-1.5, -1.0, 20, "haul"), (1.6, 0.4, -20, "haul"), (-1.2, 2.2, 10, "haul
 shots = [
     {"id": "s01", "line": "For a handful of pepper, men sailed into this.", "hold": 0.9,
      "sfx": [{"type": "thunder", "at": 0.2, "gain": 0.9}, {"type": "thunder", "at": 0.6, "gain": 0.8}, {"type": "rumble", "at": 0.0, "gain": 0.7}],
-     "visual": {"type": "voyage", "mood": "storm", "camera": cam((0, [-13, 25, 3.2], [0, 3, 6.5]), (1, [-9, 21, 2.4], [0, 3, 7.5]), lens=30, shake=0.25, roll=4, follow=True)}},
+     "visual": {"type": "voyage", "mood": "storm", "wave": 4.4, "chop": 0.7, "flash": 0.35, "camera": cam((0, [-14, 27, 7.0], [0, 3, 6.0]), (1, [-9, 23, 6.2], [0, 3, 7.0]), lens=30, shake=0.25, roll=4, follow=True)}},
     {"id": "s02", "line": "1453. The Ottoman Turks storm Constantinople.", "hold": 0.9,
      "sfx": [{"type": "thunder", "at": 0.05, "gain": 0.8}, {"type": "thunder", "at": 0.29, "gain": 0.8}, {"type": "thunder", "at": 0.49, "gain": 0.7}, {"type": "rumble", "at": 0, "gain": 0.5}],
      "visual": {"type": "siege", "camera": cam((0, [-3.6, -9.5, 1.9], [0, 16, 4.0]), (1, [0.4, -5.5, 2.3], [1.5, 26, 4.6]), lens=27),
@@ -31,7 +31,7 @@ shots = [
      "visual": {"type": "market", "camera": cam((0, [2.2, -2.7, 1.8], [0.0, 1.2, 1.2]), (0.50, [1.7, -2.4, 1.72], [0.0, 1.2, 1.25]), (0.503, [-1.5, 0.35, 1.62], [0.75, -0.55, 1.42]), (1, [-1.35, 0.55, 1.66], [0.72, -0.5, 1.45]), lens=30),
                 "texts": [T("10x THE PRICE", 0.76, 0.3, GOLD, 0.62)]}},
     {"id": "s05", "line": "So Prince Henry of Portugal looks to the sea. Could a ship reach India directly? He dies before anyone finds the way.", "hold": 0.3,
-     "visual": {"type": "cape", "dusk": 0.66, "camera": cam((0, [-2.6, -3.0, 26.0], [0.9, 5, 24.9]), (0.655, [-2.0, -1.9, 25.8], [1.1, 5, 24.9]), (0.66, [-3.5, -6.5, 26.6], [0, 30, 23.2]), (1, [-2.5, -4.5, 26.3], [0, 30, 23.0]), lens=27),
+     "visual": {"type": "cape", "dusk": 0.66, "camera": cam((0, [-2.6, -3.0, 26.0], [0.9, 5, 24.9]), (0.655, [-2.0, -1.9, 25.8], [1.1, 5, 24.9]), (0.6555, [-3.5, -6.5, 26.6], [0, 30, 23.2]), (1, [-2.5, -4.5, 26.3], [0, 30, 23.0]), lens=27),
                 "texts": [T("HENRY THE NAVIGATOR", 0.78, 0.2, GOLD, 0.08)]}},
     {"id": "s06", "line": "In 1487, Bartholomew Dias sails out. A storm drives him around the tip of Africa.", "hold": 0.5,
      "sfx": [{"type": "thunder", "at": 0.33, "gain": 0.8}, {"type": "thunder", "at": 0.74, "gain": 0.9}, {"type": "rumble", "at": 0, "gain": 0.7}],

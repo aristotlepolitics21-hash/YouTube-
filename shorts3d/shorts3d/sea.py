@@ -18,7 +18,7 @@ R = math.radians
 
 
 def ocean(size=220, wave=1.6, wind=11, fps=12, speed=1.0, color=(0.006, 0.035, 0.05), foam=0.35, seed=3, res=14, haze=(0.5, 0.56, 0.6),
-          far=(120, 900), heading=0.0):
+          far=(120, 900), heading=0.0, chop=1.1):
     """An animated sea around the origin, z = 0 at mean level, fading into haze at the horizon."""
     me = bpy.data.meshes.new("sea")
     me.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)])
@@ -29,7 +29,7 @@ def ocean(size=220, wave=1.6, wind=11, fps=12, speed=1.0, color=(0.006, 0.035, 0
     m.repeat_x = m.repeat_y = 5
     m.spatial_size, m.resolution, m.viewport_resolution = int(size / 5), res, res
     m.size = 1.0
-    m.wave_scale, m.wind_velocity, m.choppiness, m.wave_scale_min = wave, wind, 1.1, 0.01
+    m.wave_scale, m.wind_velocity, m.choppiness, m.wave_scale_min = wave, wind, chop, 0.01
     m.wave_alignment, m.wave_direction, m.random_seed = 0.35, R(heading), seed
     m.use_normals = False
     m.use_foam, m.foam_coverage, m.foam_layer_name = True, foam, "foam"
