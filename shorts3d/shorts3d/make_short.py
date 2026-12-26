@@ -18,6 +18,7 @@ import os
 import subprocess
 import sys
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -153,11 +154,20 @@ def out_size(spec: dict) -> tuple[int, int]:
     return (1920, 1080) if spec.get("format") == "long" else (1080, 1920)
 
 
+def _encode_clip(dest: Path, seconds: float, args: list[str]) -> None:
+    tmp = dest.with_name(f"{dest.stem}.part.mp4")
+    media.run([*args, str(tmp)])
+    got = media.duration(tmp)
+    if abs(got - seconds) > 0.06:
+        raise RuntimeError(f"{dest.name} is {got:.2f}s, expected {seconds:.2f}s: picture would drift from the voice")
+    tmp.replace(dest)
+
+
 def encode_shots(spec: dict, plan: list[dict], work: Path) -> Path:
     fps = spec.get("render", {}).get("fps", 24)
     out_fps = spec.get("output_fps", 24)
     W, H = out_size(spec)
-    parts = []
+    parts, jobs = [], []
     for i, p in enumerate(plan):
         src = Path(p["frames_dir"])
         dest = work / "clips" / f"{src.name}.mp4"
@@ -185,9 +195,12 @@ def encode_shots(spec: dict, plan: list[dict], work: Path) -> Path:
         if not dest.exists():
             vf = f"scale={W}:{H}:flags=lanczos,unsharp=5:5:0.6,format=yuv420p"
             if out_fps != fps:  # motion-interpolate the low-frame-rate render
-                vf = f"minterpolate=fps={out_fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1," + vf
-            media.run(["-framerate", str(fps), "-i", str(src / "%05d.png"), "-vf", vf, *enc, str(dest)])
+                # minterpolate swallows the last frames; pad first so the shot keeps its length (and audio sync)
+                vf = f"tpad=stop=4:stop_mode=clone,minterpolate=fps={out_fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1," + vf
+            jobs.append((dest, seconds, ["-framerate", str(fps), "-i", str(src / "%05d.png"), "-vf", vf, *enc]))
         parts.append(dest)
+    with ThreadPoolExecutor(max_workers=max(1, min(4, os.cpu_count() or 1))) as pool:
+        list(pool.map(lambda job: _encode_clip(*job), jobs))
     lst = work / "clips.txt"
     lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
     picture = work / "picture.mp4"
