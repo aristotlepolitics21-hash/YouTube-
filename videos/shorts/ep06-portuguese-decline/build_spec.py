@@ -22,7 +22,7 @@ SHOTS = [
     ("Two. They pushed people to change their religion, and made enemies of Hindus and Muslims alike.", 0.4, forced, [T("2  RELIGION", 0.86, 0.36)]),
     ("Three. Piracy and dishonest trade. Their captains robbed ships that had done them no harm.", 0.4, rob, [T("3  PIRACY", 0.86, 0.4)]),
     ("Four. Portugal found Brazil, and its ships and settlers turned west.", 0.5, sail("portugal", ("galleon", "carrack"), cross=1, light="late", view=0), [T("4  BRAZIL", 0.86, 0.4)]),
-    ("Five. In fifteen eighty, Spain's king took Portugal's crown, and dragged it into Spain's wars.", 0.4, audience("king", "pt_black", "talk", "wide", style="wood", lords=("euro", "euro2", "pt_blue", "pt_green"), more=("jesuit",)), [T("5  SPAIN 1580", 0.86, 0.36)]),
+    ("Five. In fifteen eighty, Spain's king took Portugal's crown, and dragged it into Spain's wars.", 0.4, audience("king", "pt_black", "talk", "wide", style="wood", guard="marine2", lords=("euro", "euro2", "pt_blue", "pt_green"), more=("jesuit",)), [T("5  SPAIN 1580", 0.86, 0.36)]),
     ("Six. The secret of the sea route was out. The Dutch and the English came, with stronger ships.", 0.5, sail("dutch", ("great", "galleon"), light="cloud", view=2), [T("6  DUTCH + ENGLISH", 0.86, 0.32)]),
     ("The Dutch broke them port by port. In sixteen sixty-three, Cochin fell.", 0.6, fight((["nl_guard", "nl_blue"], "spear"), (["marine", "marine2"], "spear"), ("portugal", "white"), light="smoke", view=1), [T("COCHIN 1663", 0.86, 0.42)]),
     ("Then the Marathas came. In seventeen thirty-nine, they took Salsette and Bassein.", 0.7, fight((["maratha", "maratha2"], "sabre"), (["marine", "marine2"], "spear"), None, wall="stone", breach=True, light="late", burn=True), [T("BASSEIN 1739", 0.86, 0.4)]),

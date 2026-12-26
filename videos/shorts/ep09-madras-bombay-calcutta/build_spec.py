@@ -22,7 +22,7 @@ SHOTS = [
     ("In August sixteen ninety, Job Charnock stepped ashore at a muddy village called Sutanuti.", 0.5, sutanuti, [T("JOB CHARNOCK 1690", 0.86, 0.32)]),
     ("Eight years on, the Company bought the rights to three villages. Together, they became Calcutta.", 0.5, villages, [T("SUTANUTI", 0.88, 0.28), T("GOBINDAPUR", 0.78, 0.28, pop=0.3), T("KALIKATA", 0.68, 0.28, pop=0.45)]),
     ("By seventeen hundred, Fort William stood on the Hooghly.", 0.4, raising("company", ["en_guard"], ("company", "brick"), "en_red", light="day", view=1, ground="grass"), [T("FORT WILLIAM", 0.86, 0.38)]),
-    ("Then came the jackpot. In seventeen seventeen, the emperor Farrukhsiyar signed three farmans.", 0.5, audience("emperor", "en_red", "grant", "wide", hold="charter", more=("en_grey", "en_brown")), [T("FARMAN OF 1717", 0.86, 0.36)]),
+    ("Then came the jackpot. In seventeen seventeen, the emperor Farrukhsiyar signed three farmans.", 0.5, audience("emperor", "en_red", "grant", "side", hold="charter", more=("en_grey",)), [T("FARMAN OF 1717", 0.86, 0.36)]),
     ("Free trade in Bengal for three thousand rupees a year, with passes called dastaks. It was the Company's Magna Carta.", 1.8, yard(("en_grey", "en_red"), ("clerk", "noble3"), flag="company", light="late", ground="paving"), [T("MADRAS 1639", 0.86, 0.23), T("CALCUTTA 1690", 0.73, 0.23, pop=0.3), T("FARMAN 1717", 0.60, 0.23, pop=0.45)]),
 ]
 if __name__ == "__main__":

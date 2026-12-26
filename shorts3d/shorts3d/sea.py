@@ -317,7 +317,8 @@ def longboat(at=(0, 0, 0), turn=0, wood=None, length=6.4, width=1.7):
     o.modifiers.new("t", "SOLIDIFY").thickness = 0.05
     bpy.context.scene.collection.objects.link(o)
     for y in (-2.0, -0.9, 0.2, 1.3):
-        kit.box("thwart", (0, y, 0.40), (width * 0.86, 0.24, 0.05), wood, 0.01, root)
+        beam = width * 0.88 * (1 - (abs(y) * 2 / length) ** 2.6) ** 0.75      # stop short of the planking
+        kit.box("thwart", (0, y, 0.40), (beam, 0.24, 0.05), wood, 0.01, root)
     return root
 
 

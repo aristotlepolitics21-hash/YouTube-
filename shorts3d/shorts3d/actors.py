@@ -528,7 +528,7 @@ ACTIONS = {
     "point": lambda u, q=0: dict(arm={"R": 88 + 2 * math.sin(2 * math.pi * u), "L": 5}, elbow={"R": 4, "L": 40}, out={"R": 6, "L": 12}, grip={"R": 25, "L": 40},
                                  bend=2, leg={"R": 12, "L": -8}, knee={"R": 8, "L": 2}),
     "bow": lambda u, q=0: dict(bend=34, nod=14, arm={"R": 40, "L": 10}, elbow={"R": 80, "L": 20}, roll={"R": 50, "L": 0}, knee=8, leg=6, grip=20),
-    "row": lambda u, q=0: dict(leg=78, knee=70, spread=8, bend=20 + 20 * math.sin(2 * math.pi * u), arm=62 + 8 * math.sin(2 * math.pi * u),
+    "row": lambda u, q=0: dict(leg=80, knee=42, spread=4, bend=20 + 20 * math.sin(2 * math.pi * u), arm=62 + 8 * math.sin(2 * math.pi * u),
                                elbow=38 - 32 * math.sin(2 * math.pi * u), grip=80, nod=-8),
     "sit": lambda u, q=0: dict(leg=82, knee=84, spread=9, bend=4 + math.sin(2 * math.pi * u), arm=28, elbow=48, roll=14, grip=30, look=8 * math.sin(math.pi * u + q)),
     "haul": lambda u, q=0: dict(leg={"R": 24, "L": -16}, knee={"R": 26, "L": 12}, bend=6 - 12 * math.sin(2 * math.pi * u), arm=78 + 22 * math.sin(2 * math.pi * u),
@@ -541,9 +541,9 @@ ACTIONS = {
                                      ankle={"R": -35, "L": 0}, bend=6 + math.sin(2 * math.pi * u), nod=6, grip=75),
     "load": lambda u, q=0: dict(arm={"R": 58 + 18 * math.sin(2 * math.pi * u), "L": 34}, elbow={"R": 96 - 22 * math.sin(2 * math.pi * u), "L": 70}, roll={"R": 20, "L": 25},
                                 bend=8, nod=22, leg={"R": 8, "L": -8}, knee=5, grip=75),
-    "present": lambda u, q=0: dict(arm={"R": 46, "L": 44}, elbow={"R": 60, "L": 60}, roll=50, out=4, bend=12 + 2 * math.sin(2 * math.pi * u), nod=10, grip=20, leg={"R": 8, "L": -6}, knee=6),
+    "present": lambda u, q=0: dict(arm={"R": 34, "L": 32}, elbow={"R": 50, "L": 52}, roll=50, out=4, bend=12 + 2 * math.sin(2 * math.pi * u), nod=10, grip=20, leg={"R": 8, "L": -6}, knee=6),
     "salaam": lambda u, q=0: dict(bend=26 + 3 * math.sin(2 * math.pi * u), nod=14, arm={"R": 62, "L": 6}, elbow={"R": 112, "L": 14}, roll={"R": 30, "L": 0}, knee=6, leg=4, grip=10),
-    "read": lambda u, q=0: dict(arm=22, elbow=78, roll=38, nod=26, bend=4, look=6 * math.sin(2 * math.pi * u), leg={"R": 5, "L": -5}, knee=4, grip=55),
+    "read": lambda u, q=0: dict(arm=16, elbow=56, roll=38, nod=26, bend=4, look=6 * math.sin(2 * math.pi * u), leg={"R": 5, "L": -5}, knee=4, grip=55),
     "kneel": lambda u, q=0: dict(leg={"R": -5, "L": 85}, knee={"R": 95, "L": 85}, ankle={"R": -35, "L": 0}, bend=16, nod=22, arm=30, elbow=60, roll=30, grip=30),
     "look_out": lambda u, q=0: dict(arm={"R": 72, "L": 20}, elbow={"R": 118, "L": 60}, roll={"R": 40, "L": 0}, leg={"R": 18, "L": -10}, knee={"R": 14, "L": 2}, bend=5,
                                     look=9 * math.sin(math.pi * u), grip={"R": 10, "L": 60}),
@@ -687,7 +687,7 @@ class Crowd:
         self.action, self.frames, self.people = action, [], []
         dg = bpy.context.evaluated_depsgraph_get
         for i in range(phases):
-            a.pose(ACTIONS[action](i / phases))
+            a.pose(ACTIONS[action](i / phases), sink=action != "row")  # rowers sit on a thwart, not the ground
             bpy.context.view_layer.update()
             bm = bmesh.new()
             for o in (a.obj, *([a.prop] if hold else [])):

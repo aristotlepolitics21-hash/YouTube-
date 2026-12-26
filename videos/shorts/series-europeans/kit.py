@@ -27,7 +27,7 @@ def act(who, x, y, turn, *play, hold=None, seat=None, **kw):
 
 SIT = "sit"
 REFUSE = {"base": "sit", "arm": {"R": 96, "L": 24}, "elbow": {"R": 62, "L": 55}, "out": {"R": 34, "L": 8}, "roll": {"R": 0, "L": 14}, "grip": {"R": 2, "L": 60}, "look": -14}
-GRANT = {"base": "sit", "arm": {"R": 66, "L": 26}, "elbow": {"R": 28, "L": 50}, "roll": {"R": 62, "L": 14}, "out": {"R": 16, "L": 8}, "grip": {"R": 6, "L": 30}, "bend": 10, "nod": 10}
+GRANT = {"base": "sit", "arm": {"R": 44, "L": 26}, "elbow": {"R": 22, "L": 50}, "roll": {"R": 20, "L": 14}, "out": {"R": 34, "L": 8}, "grip": {"R": 6, "L": 30}, "bend": 7, "nod": 7}
 ANGRY = {"base": "sit", "arm": {"R": 104, "L": 30}, "elbow": {"R": 12, "L": 60}, "out": {"R": 8, "L": 10}, "grip": {"R": 40, "L": 70}, "bend": 12, "nod": 4}
 
 
@@ -41,7 +41,7 @@ HALLCAM = {
 }
 
 
-def audience(king, guest, do="arrive", view="wide", hold=None, more=(), style="mughal", light="late", lords=("noble", "noble2", "noble3", "clerk"), king_play=None, guest_at=None, **kw):
+def audience(king, guest, do="arrive", view="wide", hold=None, more=(), style="mughal", light="late", lords=("noble", "noble2", "noble3", "clerk"), king_play=None, guest_at=None, guard="sowar", **kw):
     """A ruler on the throne and a visitor on the carpet."""
     kp = king_play or {"arrive": [[0, SIT], [0.6, GRANT]], "talk": [[0, SIT], [0.45, GRANT]], "refuse": [[0, SIT], [0.15, REFUSE], [0.42, {**REFUSE, "look": 14}], [0.7, {**REFUSE, "look": -6}]],
                        "grant": [[0, GRANT]], "angry": [[0, SIT], [0.18, ANGRY]], "please": [[0, SIT], [0.35, GRANT]]}[do]
@@ -55,17 +55,22 @@ def audience(king, guest, do="arrive", view="wide", hold=None, more=(), style="m
             gp, at = [[0, "present", 0.4], [0.7, "salaam", 0.4]], (-0.15, 5.55)
         else:
             gp, at = [[0, "talk", 0.7], [0.55, "present", 0.5]], (-0.15, 4.9)
+        if hold:                                      # hands are full: offer it, do not wave it about
+            gp = [[t, "present" if a in ("talk", "salaam") else a, *r] for t, a, *r in gp]
+        if view == "low" and do != "arrive":
+            at = (0.75, at[1] - 0.2)
+            gp = [[t, a, r[0], [1.7, 1.4]] if a == "walk" else [t, a, *r] for t, a, *r in gp]
         at = guest_at or at
         actors.append(act(guest, *at, 0, *gp, hold=hold))
     for i, m in enumerate(more):
-        x, y = ((-1.0, -0.4), (0.8, -0.9), (-0.4, -1.8))[i] if do == "arrive" else ((-1.1, 3.6), (0.85, 3.2), (-0.4, 2.4))[i]
+        x, y = ((-1.0, -0.4), (0.8, -0.9), (-0.4, -1.8))[i] if do == "arrive" else ((1.7, 3.3), (2.3, 2.2), (1.2, 2.2))[i] if view == "low" else ((-1.1, 3.6), (0.85, 3.2), (-0.4, 2.4))[i]
         actors.append(act(m if isinstance(m, str) else m[0], x, y, 0, *([[0, "walk", 1.0, [x, y + 3.6]], [0.46, "salaam", 0.4], [0.8, "idle"]] if do == "arrive" else [[0, "idle", 0.4]]),
                           hold=None if isinstance(m, str) else m[1]))
     L = list(lords)
     spots = [[-2.7, 5.2, -62], [-3.0, 4.2, -68], [-2.75, 3.1, -74], [-3.1, 2.0, -78], [2.7, 5.2, 62], [3.0, 4.2, 68], [2.75, 3.1, 74], [3.1, 2.0, 78], [-2.8, 0.8, -82], [2.8, 0.8, 82]]
     eyes = [k[1] for k in HALLCAM[view]["keys"]]
     spots = [p for p in spots if all((p[0] - e[0]) ** 2 + (p[1] - e[1]) ** 2 > 2.4 for e in eyes)]
-    crowds = [{"who": L, "do": "idle", "rate": 0.35, "spots": spots}, {"who": "sowar", "do": "march_spear", "hold": "spear", "still": 1, "spots": [[-1.75, 6.5, 180], [1.75, 6.5, 180]]}]
+    crowds = [{"who": L, "do": "idle", "rate": 0.35, "spots": spots}, {"who": guard, "do": "march_spear", "hold": "spear", "still": 1, "spots": [[-1.75, 6.5, 180], [1.75, 6.5, 180]]}]
     return {"type": "scene", "set": "hall", "style": style, "light": light, "actors": actors, "crowds": crowds, "camera": HALLCAM[view], **kw}
 
 
@@ -181,7 +186,7 @@ def march(who, hold="musket_up", flag=None, light="late", ground="earth", cols=4
     if officer:
         v["actors"].append(act(officer, 0.9, 5.6, 180, [0, "walk", 1.0, [0.9, -1.4]], hold="sword"))
     if riders:
-        v["riders"] = [{"at": [2.6 + 1.5 * (i % 2), 8 + 3.2 * i], "turn": 180, "v": 1.4} for i in range(riders)]
+        v["riders"] = [{"at": [3.4 + 1.7 * (i % 2), 15 + 3.4 * i], "turn": 180, "v": 1.3} for i in range(riders)]
     return v
 
 

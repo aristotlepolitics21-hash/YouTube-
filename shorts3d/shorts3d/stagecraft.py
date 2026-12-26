@@ -793,9 +793,9 @@ def boat(cx, s, i):
     TICKS.append(tick)
     k, w = cloth(s.get("row", "sailor"))
     row = A.Crowd(k, B, w, "row")
-    for yy in (-1.45, -0.5, 0.45):
+    for yy in (-1.05, -0.15, 0.75):
         for sd in (-1, 1):
-            row.add((sd * 0.36, yy, 0.60 - 0.89), 180, 0.6, 0, b, 1.0, i * 0.3, fps)
+            row.add((sd * 0.31, yy, 0.60 - 0.89), 180, 0.6, 0, b, 1.0, i * 0.3, fps)
             sea.oar(b, (sd * 0.80, yy - 0.55, 0.72), sd, fps, 0.6, wood, i * 0.3)
     for j, (who, act, hold) in enumerate(s.get("crew", ())):
         k, w = cloth(who)
