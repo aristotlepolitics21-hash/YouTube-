@@ -365,7 +365,7 @@
       "text": "TRADING POST",
       "at": [
        0,
-       0.7
+       0.67
       ],
       "size": 0.32,
       "color": [
@@ -672,9 +672,9 @@
       "text": "COCHIN",
       "at": [
        0,
-       0.82
+       0.83
       ],
-      "size": 0.32,
+      "size": 0.28,
       "color": [
        1,
        0.55,
@@ -686,9 +686,9 @@
       "text": "CANNANORE",
       "at": [
        0,
-       0.7
+       0.68
       ],
-      "size": 0.32,
+      "size": 0.26,
       "color": [
        1,
        0.55,
@@ -932,9 +932,9 @@
       "text": "1498 Gama at Calicut",
       "at": [
        0,
-       0.84
+       0.86
       ],
-      "size": 0.17,
+      "size": 0.23,
       "color": [
        1,
        1,
@@ -946,9 +946,9 @@
       "text": "1500 Cabral at Calicut",
       "at": [
        0,
-       0.74
+       0.73
       ],
-      "size": 0.17,
+      "size": 0.23,
       "color": [
        1,
        1,
@@ -960,9 +960,9 @@
       "text": "1502 Gama returns",
       "at": [
        0,
-       0.64
+       0.6
       ],
-      "size": 0.17,
+      "size": 0.23,
       "color": [
        1,
        0.55,
