@@ -448,6 +448,27 @@ def word_timings(spec: dict, plan: list[dict]) -> list[dict]:
     return words
 
 
+def text_width(txt: str) -> float:
+    """Rough width of bold capitals in units of the font size."""
+    return sum(0.25 if c in " I.,!:'" else 0.76 if c in "MW" else 0.565 for c in txt.upper())
+
+
+def stack_titles(texts: list[dict]) -> list[tuple[int, int, int]]:
+    """(x, y, font size) of each title in pixels; lines that share a column never touch each other or the top edge."""
+    out = []
+    above: dict[int, tuple[float, float]] = {}
+    for t in texts:
+        x, y = 540 + 540 * t["at"][0], 960 - 960 * t["at"][1]
+        size = min(t["size"] * 648, 1550 / len(t["text"]))
+        half = 0.30 * size                              # half the height of a capital
+        top, base = above.get(round(x), (0, 60))
+        if y >= top:                                    # listed from the top down
+            y = max(y, base + half)
+            above[round(x)] = (y, y + half + 30)
+        out.append((round(x), round(y), round(size)))
+    return out
+
+
 def title_events(spec: dict, plan: list[dict], font: str) -> list[str]:
     """Overlay titles from visual.texts of the history shots: at = [x, y] in -1..1, size relative to half the width."""
     def ts(t):
@@ -457,13 +478,14 @@ def title_events(spec: dict, plan: list[dict], font: str) -> list[str]:
         v = shot["visual"]
         if v.get("type") not in ("map", "battle", "slabs", "voyage", "deck", "siege", "caravan", "market", "cape", "landing", "court", "harbour", "bombard", "factory", "quay", "meet", "scene"):
             continue
-        for t in v.get("texts", []):
+        texts = v.get("texts", [])
+        for t, (px, py, size) in zip(texts, stack_titles(texts)):
             rgb = [round(255 * max(0, min(1, c)) ** (1 / 2.2)) for c in t.get("color", (1, 0.55, 0.06))]
             a = p["start"] + (p["end"] - p["start"]) * (t.get("pop") or 0)
             z = p["start"] + (p["end"] - p["start"]) * t.get("until", 1)      # a title can leave before the shot ends
             pop = "\\fad(80,0)\\fscx125\\fscy125\\t(0,160,\\fscx100\\fscy100)" if t.get("pop") else ""
-            out.append(f"Dialogue: 1,{ts(a)},{ts(z)},Cap,{{\\an5\\pos({540 + 540 * t['at'][0]:.0f},{960 - 960 * t['at'][1]:.0f})"
-                       f"\\fs{min(t['size'] * 648, 1550 / len(t['text'])):.0f}\\bord5\\shad4\\c&H{rgb[2]:02X}{rgb[1]:02X}{rgb[0]:02X}&{pop}}}{t['text']}")
+            out.append(f"Dialogue: 1,{ts(a)},{ts(z)},Cap,{{\\an5\\pos({px},{py})"
+                       f"\\fs{size}\\bord5\\shad4\\c&H{rgb[2]:02X}{rgb[1]:02X}{rgb[0]:02X}&{pop}}}{t['text']}")
     return out
 
 
@@ -498,8 +520,10 @@ def write_ass(words: list[dict], path: Path, font: str = "Inter Display", per_cu
             for j, x in enumerate(g):
                 txt = x["word"].upper().replace("{", "").replace("}", "")
                 parts.append("{\\c&H00E5FF&}" + txt + "{\\c&HFFFFFF&}" if j == k else txt)
+            wide = text_width(" ".join(x["word"] for x in g))
+            fit = f"\\fs{940 / wide:.0f}" if wide * 104 > 940 else ""      # long pairs shrink to stay off the edges
             pop = "{\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}" if k == 0 else ""
-            lines.append(f"Dialogue: 0,{ts(start)},{ts(end)},Cap,{{\\pos(540,1240)}}{pop}{' '.join(parts)}")
+            lines.append(f"Dialogue: 0,{ts(start)},{ts(end)},Cap,{{\\pos(540,1240){fit}}}{pop}{' '.join(parts)}")
     path.write_text(head + "\n".join([*extra, *lines]) + "\n", encoding="utf-8")
 
 
