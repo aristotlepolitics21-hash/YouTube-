@@ -6,8 +6,8 @@ from pathlib import Path
 GOLD, WHITE = [1.0, 0.55, 0.06], [1.0, 0.95, 0.86]
 
 
-def T(text, y, size, color=GOLD, pop=None, x=0):
-    return {"text": text, "at": [x, y], "size": size, "color": color, "pop": pop}
+def T(text, y, size, color=GOLD, pop=None, x=0, until=1):
+    return {"text": text, "at": [x, y], "size": size, "color": color, "pop": pop, **({"until": until} if until < 1 else {})}
 
 
 def cam(*keys, lens=30, **k):
@@ -32,7 +32,7 @@ shots = [
                 "texts": [T("10x THE PRICE", 0.76, 0.3, GOLD, 0.62)]}},
     {"id": "s05", "line": "So Prince Henry of Portugal looks to the sea. Could a ship reach India directly? He dies before anyone finds the way.", "hold": 0.3,
      "visual": {"type": "cape", "dusk": 0.66, "camera": cam((0, [-2.6, -3.0, 26.0], [0.9, 5, 24.9]), (0.655, [-2.0, -1.9, 25.8], [1.1, 5, 24.9]), (0.6555, [-3.5, -6.5, 26.6], [0, 30, 23.2]), (1, [-2.5, -4.5, 26.3], [0, 30, 23.0]), lens=27),
-                "texts": [T("HENRY THE NAVIGATOR", 0.78, 0.2, GOLD, 0.08)]}},
+                "texts": [T("HENRY THE NAVIGATOR", 0.78, 0.2, GOLD, 0.08, until=0.655)]}},
     {"id": "s06", "line": "In 1487, Bartholomew Dias sails out. A storm drives him around the tip of Africa.", "hold": 0.5,
      "sfx": [{"type": "thunder", "at": 0.33, "gain": 0.8}, {"type": "thunder", "at": 0.74, "gain": 0.9}, {"type": "rumble", "at": 0, "gain": 0.7}],
      "visual": {"type": "voyage", "mood": "storm", "seed": 9, "start": 3.0, "bolts": [0.33, 0.74],
@@ -54,10 +54,10 @@ shots = [
                 "texts": [T("CALICUT", 0.80, 0.4, GOLD, 0.35), T("MAY 1498", 0.66, 0.24, WHITE, 0.08)]}},
     {"id": "s11", "line": "Its ruler, the Zamorin, welcomes them. The Arab traders do not.", "hold": 0.6,
      "visual": {"type": "court", "camera": cam((0, [1.35, 1.6, 1.75], [0.0, 7.2, 1.3]), (0.56, [1.05, 3.0, 1.65], [0.0, 7.3, 1.3]), (0.563, [-0.9, 1.3, 1.6], [-2.8, -1.1, 1.45]), (1, [-1.15, 0.95, 1.6], [-2.8, -1.1, 1.48]), lens=28),
-                "texts": [T("THE ZAMORIN", 0.80, 0.28, GOLD, 0.1)]}},
+                "texts": [T("THE ZAMORIN", 0.80, 0.28, GOLD, 0.1, until=0.56)]}},
     {"id": "s12", "line": "The sea route is open. And India will never be the same.", "hold": 1.4,
      "visual": {"type": "voyage", "mood": "sunset", "camera": cam((0, [6, -34, 3.0], [-2, 10, 9]), (1, [2, -40, 7.0], [-4, 10, 10]), lens=30, shake=0.05),
-                "texts": [T("1453  Constantinople falls", 0.84, 0.17, WHITE, 0.25), T("1487  Dias rounds the Cape", 0.75, 0.17, WHITE, 0.4), T("1498  Da Gama reaches Calicut", 0.66, 0.17, GOLD, 0.55)]}},
+                "texts": [T("1453 Constantinople", 0.84, 0.17, WHITE, 0.22), T("1488 Dias at the Cape", 0.74, 0.17, WHITE, 0.36), T("1498 Gama at Calicut", 0.64, 0.17, GOLD, 0.5)]}},
 ]
 for s in shots:   # Speko: Azure en-IN Dhruv (MAI-Voice-2.1)
     s["audio"] = f"voice/{s['id']}.wav"

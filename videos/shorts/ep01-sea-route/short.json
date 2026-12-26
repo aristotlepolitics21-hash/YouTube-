@@ -378,7 +378,8 @@
        0.55,
        0.06
       ],
-      "pop": 0.08
+      "pop": 0.08,
+      "until": 0.655
      }
     ]
    },
@@ -923,7 +924,8 @@
        0.55,
        0.06
       ],
-      "pop": 0.1
+      "pop": 0.1,
+      "until": 0.56
      }
     ]
    },
@@ -970,7 +972,7 @@
     },
     "texts": [
      {
-      "text": "1453  Constantinople falls",
+      "text": "1453 Constantinople",
       "at": [
        0,
        0.84
@@ -981,13 +983,13 @@
        0.95,
        0.86
       ],
-      "pop": 0.25
+      "pop": 0.22
      },
      {
-      "text": "1487  Dias rounds the Cape",
+      "text": "1488 Dias at the Cape",
       "at": [
        0,
-       0.75
+       0.74
       ],
       "size": 0.17,
       "color": [
@@ -995,13 +997,13 @@
        0.95,
        0.86
       ],
-      "pop": 0.4
+      "pop": 0.36
      },
      {
-      "text": "1498  Da Gama reaches Calicut",
+      "text": "1498 Gama at Calicut",
       "at": [
        0,
-       0.66
+       0.64
       ],
       "size": 0.17,
       "color": [
@@ -1009,7 +1011,7 @@
        0.55,
        0.06
       ],
-      "pop": 0.55
+      "pop": 0.5
      }
     ]
    },

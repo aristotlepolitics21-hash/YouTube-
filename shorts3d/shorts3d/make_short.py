@@ -460,8 +460,9 @@ def title_events(spec: dict, plan: list[dict], font: str) -> list[str]:
         for t in v.get("texts", []):
             rgb = [round(255 * max(0, min(1, c)) ** (1 / 2.2)) for c in t.get("color", (1, 0.55, 0.06))]
             a = p["start"] + (p["end"] - p["start"]) * (t.get("pop") or 0)
+            z = p["start"] + (p["end"] - p["start"]) * t.get("until", 1)      # a title can leave before the shot ends
             pop = "\\fad(80,0)\\fscx125\\fscy125\\t(0,160,\\fscx100\\fscy100)" if t.get("pop") else ""
-            out.append(f"Dialogue: 1,{ts(a)},{ts(p['end'])},Cap,{{\\an5\\pos({540 + 540 * t['at'][0]:.0f},{960 - 960 * t['at'][1]:.0f})"
+            out.append(f"Dialogue: 1,{ts(a)},{ts(z)},Cap,{{\\an5\\pos({540 + 540 * t['at'][0]:.0f},{960 - 960 * t['at'][1]:.0f})"
                        f"\\fs{min(t['size'] * 648, 1550 / len(t['text'])):.0f}\\bord5\\shad4\\c&H{rgb[2]:02X}{rgb[1]:02X}{rgb[0]:02X}&{pop}}}{t['text']}")
     return out
 
