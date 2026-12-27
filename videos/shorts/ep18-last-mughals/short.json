@@ -54,9 +54,9 @@
     ],
     "crowds": [
      {
-      "who": "redcoat",
-      "do": "march_spear",
-      "hold": "spear",
+      "who": "redcoat57",
+      "do": "march",
+      "hold": "musket_up",
       "rate": 0.62,
       "start": 0.15,
       "spots": [
@@ -1268,8 +1268,8 @@
     "crowds": [
      {
       "who": [
-       "redcoat",
-       "sepoy_red"
+       "redcoat19",
+       "sepoy19"
       ],
       "do": "march",
       "hold": "musket_up",
@@ -1299,7 +1299,7 @@
     ],
     "actors": [
      {
-      "who": "red_officer",
+      "who": "red_officer19",
       "at": [
        0.9,
        5.6
@@ -1614,7 +1614,7 @@
     ],
     "actors": [
      {
-      "who": "en_grey",
+      "who": "gentleman",
       "at": [
        -0.98,
        4.35
@@ -1630,7 +1630,7 @@
       "hold": "scroll"
      },
      {
-      "who": "red_officer",
+      "who": "red_officer19",
       "at": [
        0.0,
        4.47
@@ -1645,7 +1645,7 @@
       ]
      },
      {
-      "who": "en_red",
+      "who": "gentleman2",
       "at": [
        0.98,
        4.35
@@ -1768,9 +1768,9 @@
     "crowds": [
      {
       "who": [
-       "sepoy_red",
+       "sepoy19",
        "sowar",
-       "sepoy_red"
+       "sepoy19"
       ],
       "do": "march",
       "hold": "musket_up",
@@ -1931,7 +1931,7 @@
         null
        ],
        [
-        "redcoat",
+        "redcoat57",
         "idle",
         null
        ]
@@ -1948,7 +1948,7 @@
       "row": "en_sailor",
       "crew": [
        [
-        "redcoat",
+        "redcoat57",
         "idle",
         null
        ]

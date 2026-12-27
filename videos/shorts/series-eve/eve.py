@@ -30,11 +30,11 @@ def court(a, b, king=None, light="late", style="mughal", view="side", lords=("no
     return v
 
 
-def seized(king, guards="sowar", light="dusk", style="mughal", **kw):
+def seized(king, guards="sowar", light="dusk", style="mughal", do="march_spear", hold="spear", **kw):
     """Soldiers lead a fallen ruler away from the throne, toward us and out of frame."""
     return {"type": "scene", "set": "hall", "style": style, "light": light,
             "actors": [act(king, -0.1, 6.0, 180, [0, "idle", 0.4], [0.15, "walk", 0.5, [0.1, 1.9]])],
-            "crowds": [{"who": guards, "do": "march_spear", "hold": "spear", "rate": 0.62, "start": 0.15, "spots": [[-1.15, 6.4, 180], [0.75, 7.0, 180], [-1.5, 5.0, 180], [-0.2, 7.6, 180]], "spread": 0},
+            "crowds": [{"who": guards, "do": do, "hold": hold, "rate": 0.62, "start": 0.15, "spots": [[-1.15, 6.4, 180], [0.75, 7.0, 180], [-1.5, 5.0, 180], [-0.2, 7.6, 180]], "spread": 0},
                        {"who": ["noble", "noble2", "clerk", "noble3"], "do": "idle", "rate": 0.4, "spots": [[-2.9, 5.0, -70], [-3.1, 3.4, -80], [3.0, 5.0, 70], [3.1, 3.4, 80]]}],
             "camera": cam([0, [1.7, -1.6, 1.6], [-0.1, 6, 1.6]], [1, [2.0, -2.2, 1.55], [-0.3, 5, 1.5]], lens=27), **kw}
 

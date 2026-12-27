@@ -64,6 +64,11 @@ OUTFITS = {
     # the eighteenth century: long coat, tricorne
     "officer": dict(top="coat", skirt=(0.52, 0.17, 0.03), legs="hose", feet="boot", head="tricorne", beard="", hair=True, sash=True, trim="front cuff hem"),
     "soldier": dict(top="coat", skirt=(0.46, 0.15, 0.03), legs="hose", feet="shoe", head="tricorne", beard="", hair=True, sash=True, trim="cuff"),
+    # the nineteenth century: short coatee and trousers under a shako, a covered forage cap for the hot weather, a top hat for civilians
+    "linesman": dict(top="coat", skirt=(0.13, 0.03, 0.008), legs="trouser", feet="shoe", head="shako", beard="", hair=True, sash=True, trim="front cuff"),
+    "campaigner": dict(top="coat", skirt=(0.18, 0.04, 0.008), legs="trouser", feet="shoe", head="forage", beard="moustache", hair=True, sash=True, trim="cuff"),
+    "sepoy19": dict(top="coat", skirt=(0.13, 0.03, 0.008), legs="trouser", feet="shoe", head="shako", beard="moustache", hair=True, sash=True, trim="front cuff"),
+    "gentleman": dict(top="coat", skirt=(0.42, 0.10, 0.02), legs="trouser", feet="shoe", head="tophat", beard="", hair=True),
     "sepoy": dict(top="coat", skirt=(0.30, 0.09, 0.02), legs="bare", feet="bare", head="turban", beard="moustache", sash=True, trim="front"),
 }
 
@@ -318,6 +323,21 @@ def _build(key, bundle):
                 return 0.085 * up * max(0, q - 1.15) / 0.75
             lathe([(1.12, 0), (1.18, 0.01), (1.9, 0.02), (1.92, 0.032), (1.18, 0.03), (1.10, 0.05), (1.0, 0.10), (0.6, 0.125), (0.01, 0.128)], 13, hc.z - 0.005, wave=brim, nn=60)
             re3.tube(bm, [(hc.x + rx * 1.93 * math.cos(a), hc.y + ry * 1.93 * math.sin(a), hc.z + 0.022 + brim(a, 1.93)) for a in np.linspace(0, 2 * math.pi, 60, endpoint=False)], 0.007, 12, 6)
+        elif h in ("shako", "forage"):   # stiff cap, a little wider at the top; the forage cap is low; both have a peak
+            prof = [(1.12, 0), (1.15, 0.03), (1.13, 0.10), (1.20, 0.165), (1.18, 0.175), (0.01, 0.178)] if h == "shako" else \
+                [(1.12, 0), (1.16, 0.03), (1.17, 0.07), (1.02, 0.095), (0.6, 0.105), (0.01, 0.107)]
+            lathe(prof, 13, hc.z - 0.005)
+            rows = [[bm.verts.new((hc.x + rx * q * math.cos(t), hc.y + ry * q * math.sin(t), hc.z + z)) for t in np.linspace(R(28), R(152), 20)]
+                    for q, z in ((1.10, 0.012), (1.62, -0.018), (1.62, -0.024), (1.10, 0.004))]
+            for r0, r1 in zip(rows, rows[1:]):
+                for k in range(19):
+                    f = bm.faces.new((r0[k], r0[k + 1], r1[k + 1], r1[k]))
+                    f.smooth, f.material_index = True, 13
+            if h == "shako":             # brass plate on the front
+                re3.ell(bm, (hc.x, hc.y + ry * 1.14, hc.z + 0.085), (0.026, 0.008, 0.034), mi=12)
+        elif h == "tophat":
+            lathe([(1.12, 0), (1.18, 0.005), (1.72, 0.012), (1.74, 0.02), (1.17, 0.018), (1.10, 0.05), (1.10, 0.15), (1.16, 0.19), (1.12, 0.198), (0.01, 0.20)], 13, hc.z - 0.005,
+                  wave=lambda a, q: 0.02 * abs(math.cos(a)) * max(0, q - 1.2))
         elif h == "topknot":  # hair tied in a knot to one side of the front, as Malabar travellers described
             re3.ell(bm, (hc.x + 0.03, hc.y + ry * 0.45, hc.z + 0.085), (0.035, 0.035, 0.03), mi=9)
     add("head", hat)

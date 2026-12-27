@@ -114,11 +114,18 @@ WARDROBE = {   # name: (outfit, coat, sash, turban, trouser, cap, skin)
     "en_guard": ("marine", (0.12, 0.008, 0.008), (0.45, 0.34, 0.12), None, None, None, A.FAIR),
     "en_sailor": ("sailor", (0.42, 0.38, 0.30), (0.12, 0.01, 0.01), None, (0.03, 0.035, 0.07), None, A.FAIR),
     "sepoy_red": ("sepoy", (0.17, 0.006, 0.005), (0.03, 0.05, 0.16), (0.03, 0.05, 0.14), None, None, A.BROWN),
+    # the nineteenth century: Company and Crown troops with shako and trousers, 1857 dress with a white cap cover, civilians
+    "redcoat19": ("linesman", (0.17, 0.006, 0.005), (0.60, 0.55, 0.45), None, (0.55, 0.52, 0.46), (0.015, 0.015, 0.018), A.FAIR),
+    "red_officer19": ("linesman", (0.20, 0.006, 0.006), (0.22, 0.01, 0.02), None, (0.16, 0.16, 0.17), (0.015, 0.015, 0.018), A.FAIR),
+    "redcoat57": ("campaigner", (0.17, 0.006, 0.005), (0.03, 0.025, 0.02), None, (0.55, 0.52, 0.46), (0.62, 0.60, 0.55), A.FAIR),
+    "sepoy19": ("sepoy19", (0.17, 0.006, 0.005), (0.60, 0.55, 0.45), None, (0.55, 0.52, 0.46), (0.015, 0.015, 0.018), A.BROWN),
+    "gentleman": ("gentleman", (0.02, 0.022, 0.03), (0.03, 0.025, 0.02), None, (0.20, 0.19, 0.17), (0.012, 0.012, 0.014), A.FAIR),
+    "gentleman2": ("gentleman", (0.05, 0.03, 0.02), (0.03, 0.025, 0.02), None, (0.26, 0.23, 0.18), (0.012, 0.012, 0.014), A.FAIR),
     "sepoy_blue": ("sepoy", (0.03, 0.06, 0.16), (0.30, 0.02, 0.02), (0.60, 0.55, 0.45), None, None, A.BROWN),
 }
 
 
-UNIFORM = {"redcoat", "red_officer", "blue_officer", "whitecoat", "fr_officer", "dupleix", "sepoy_red", "sepoy_blue", "jesuit", "emperor", "emperor_w", "sultan", "dutchcoat"}
+UNIFORM = {"redcoat19", "red_officer19", "redcoat57", "sepoy19", "redcoat", "red_officer", "blue_officer", "whitecoat", "fr_officer", "dupleix", "sepoy_red", "sepoy_blue", "jesuit", "emperor", "emperor_w", "sultan", "dutchcoat"}
 
 
 def cloth(name):
