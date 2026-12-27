@@ -112,10 +112,10 @@ rbox("front", (1.4, .07, 1.3), (-.08, -1.60, .65), SHELL, .03); rbox("front_t", 
 rbox("bezel", (.62, .03, .38), (-.06, -1.55, 1.02), DARK, .015)
 scr = mat("screen", (.12, .02, .05), .2, emit=1.0); rbox("screen", (.58, .01, .335), (-.06, -1.533, 1.02), scr, .004)
 def label(txt, loc, size, m, rot=(math.pi/2, 0, math.pi)):
-    c = bpy.data.curves.new("t", "FONT"); c.body = txt; c.size = size; c.align_x = "CENTER"; c.extrude = .0005
+    c = bpy.data.curves.new("t", "FONT"); c.body = txt; c.size = size; c.align_x = "CENTER"; c.extrude = 0
     o = bpy.data.objects.new("t", c); o.location = loc; o.rotation_euler = rot; c.materials.append(m); sc.collection.objects.link(o); return o
 SCRT = mat("scrtxt", (1, .92, .86), emit=2.5)
-label("Welcome aboard", (-.06, -1.526, 1.06), .055, SCRT); label("Next stop: Doha", (-.06, -1.526, .97), .036, SCRT)
+label("Welcome aboard", (-.06, -1.524, 1.06), .066, SCRT); label("Next stop: Doha", (-.06, -1.524, .95), .056, SCRT)
 # side console, lamp, water
 rbox("console", (.30, 1.25, .62), (-.61, -.42, .31), SHELL, .03); rbox("console_top", (.31, 1.25, .02), (-.61, -.42, .63), WOOD, .008); rbox("console_e", (.315, 1.255, .008), (-.61, -.42, .617), ROSE, .003)
 def cyl(n, r, h, loc, m, r2=None):
