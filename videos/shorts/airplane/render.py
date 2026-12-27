@@ -83,13 +83,14 @@ def plane(gear=False,flaps=0.):
 _r=np.random.default_rng(5)
 def clouds(z=-6,L=120.,n=420,w=1,col=(.80,.81,.86)):
     """tiled billowy cloud deck; returns scroll(distance)"""
-    m=300; g=np.arange(m)*L/m; X,Y=np.meshgrid(g,g,indexing="ij"); H=np.full((m,m),-1.5)
+    m=300; g=np.arange(m)*L/m; X,Y=np.meshgrid(g,g,indexing="ij"); H=np.zeros((m,m))
     for r0,r1,cnt,am in((7,13,46,1.0),(2.6,5,260,.75),(1.1,2.1,1300,.62)):
         H0=H.copy()
         for i in range(cnt):
-            cx,cy=_r.random(2)*L; r=_r.uniform(r0,r1); ix=np.arange(int((cx-r)/L*m),int((cx+r)/L*m)+2); iy=np.arange(int((cy-r)/L*m),int((cy+r)/L*m)+2); dx=ix*L/m-cx; dy=iy*L/m-cy; d2=(dx[:,None]**2+dy[None]**2)/r**2; b=np.sqrt(np.clip(1-d2,0,1))*r*am; I=np.ix_(ix%m,iy%m)
+            cx,cy=_r.random(2)*L; r=_r.uniform(r0,r1); ix=np.arange(int((cx-r)/L*m),int((cx+r)/L*m)+2); iy=np.arange(int((cy-r)/L*m),int((cy+r)/L*m)+2); dx=ix*L/m-cx; dy=iy*L/m-cy; d2=(dx[:,None]**2+dy[None]**2)/r**2; b=np.clip(1-d2,0,1)**.85*r*am; I=np.ix_(ix%m,iy%m)
             H[I]=np.where(d2<1,np.maximum(H[I],(b*.55 if r0>5 else H0[I]+b*.7)),H[I])
-    H=H*.62; M=m+1; Xi=np.arange(M); co=np.stack([np.repeat(Xi*L/m,M),np.tile(Xi*L/m,M),H[np.ix_(Xi%m,Xi%m)].ravel()],1); f=[(i*M+j,(i+1)*M+j,(i+1)*M+j+1,i*M+j+1) for i in range(m) for j in range(m)]
+    for _ in range(2): H=(2*H+np.roll(H,1,0)+np.roll(H,-1,0)+np.roll(H,1,1)+np.roll(H,-1,1))/6
+    H=H*.66-.5; M=m+1; Xi=np.arange(M); co=np.stack([np.repeat(Xi*L/m,M),np.tile(Xi*L/m,M),H[np.ix_(Xi%m,Xi%m)].ravel()],1); f=[(i*M+j,(i+1)*M+j,(i+1)*M+j+1,i*M+j+1) for i in range(m) for j in range(m)]
     def b_(nn): return nn("ShaderNodeBsdfPrincipled",Base_Color=c4(col),Roughness=1.,Emission_Color=(.35,.48,.85,1),Emission_Strength=.16)
     mt=mat("cloud",b_); o=obj("deck",co,f,mt); T=[]
     for i in(-2,-1,0,1):
@@ -104,7 +105,7 @@ def day(k=.0026,sun_e=4.8): env((.50,.64,.82),(.12,.34,.76),k*.8,.62,(.55,.66,.8
 def dusk(k=.0030): env((1.0,.42,.16),(.26,.26,.52),k,.62,(1.0,.36,.10),(.04,.09,.36)); sun(5.2,(70,0,-60),(1,.60,.32),.04)
 def wisps(n=26,al=.5):
     P=Puffs(n,.95,(1,.97,.95)); r=np.random.default_rng(9).random((n,5))
-    def up(t,cam,v=46,box_=(90,26,12),z=-2):
+    def up(t,cam,v=46,box_=(90,26,5),z=1.5):
         x=((r[:,0]*box_[0]-v*t)%box_[0])-box_[0]*.5; y=5+r[:,1]*box_[1]; q=np.stack([x,y,z+(r[:,2]-.5)*box_[2]],1); d=np.linalg.norm(q-np.array(cam),axis=1); P.set(q,2+3.2*r[:,3],al*np.clip((d-3)/5,0,1)*np.clip((box_[0]*.5-np.abs(x))/12,0,1),cam)
     return up
 def streaks(n,m,L=1.6,r=.012):
