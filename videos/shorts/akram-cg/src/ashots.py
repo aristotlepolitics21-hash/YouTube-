@@ -63,13 +63,16 @@ def cup(s=1.):
 def confet(N, c, n=170, f0=1):
     confetti(n, c, f0, N + 40, spread=(3.2, 2.5)); [setattr(bpy.data.materials[f'cf{i}'].node_tree.nodes['Principled BSDF'].inputs['Base Color'], 'default_value', (*q, 1)) for i, q in enumerate((PAKG, (.9, .9, .9), DGRN, (.95, .7, .1)))]
 
+def unhide_at(o, f):
+    for q in [o] + list(o.children_recursive):
+        for g, k in ((0, True), (f - 1, True), (f, False)): q.hide_render = k; q.keyframe_insert('hide_render', frame=g)
 def a01(N):   # Melbourne, 1992, under lights
     mcg(N, near=(0, -9, 4), wk=True, grass=6000); Wicket(); a = man('akram', face_=False); runner(a, N, 1.0, 11.5, travel=.35, speed=.6); b = man('lamb', True, False); batter(b, N, ((1, 'stance'), (N, 'stance')))
-    t = text('MELBOURNE', (0, 0, 0), 1.25, WT(), .15); drop(t, 9, (0, 9.6, GZ + 7.7), 5); u = text('1992', (0, 0, 0), 2.1, YT(), .22); drop(u, 20, (0, 9.4, GZ + 5.55), 5); v = text('WORLD CUP FINAL', (0, 0, 0), .84, WT(), .1); drop(v, 58, (0, 9.2, GZ + 4.5), 5)
+    t = text('MELBOURNE', (0, 0, 0), 1.25, WT(), .15); drop(t, 9, (0, 9.6, GZ + 7.7), 5); unhide_at(t, 8); u = text('1992', (0, 0, 0), 2.1, YT(), .22); drop(u, 20, (0, 9.4, GZ + 5.55), 5); unhide_at(u, 19); v = text('WORLD CUP FINAL', (0, 0, 0), .84, WT(), .1); drop(v, 58, (0, 9.2, GZ + 4.5), 5); unhide_at(v, 57)
     cam([(1, (5.2, -19.5, 8.5), (0, 2, 4.0), 34), (N, (.8, -14.6, 3.6), (0, 4, 3.9), 34)])
 def a02(N):   # the two flags
     mcg(N, near=(0, -8, 4), wk=False, grass=5000)
-    for k, x, n, m, f in (('pak', -1.42, 'PAKISTAN', YT, 5), ('eng', .12, 'ENGLAND', WT, 26)): pole(0, 0, (x, -7, GZ)); waving(k, 1.32, N, (x + .02, -7, GZ + 3.15), 0, .09, .30); t = text(n, (0, 0, 0), .235, m(), .03); drop(t, f, (x + .66, -7.2, GZ + 2.32), 2.5, 6)
+    for k, x, n, m, f in (('pak', -1.42, 'PAKISTAN', YT, 5), ('eng', .12, 'ENGLAND', WT, 26)): pole(0, 0, (x, -7, GZ)); waving(k, 1.32, N, (x + .02, -7, GZ + 3.15), 0, .09, .30); t = text(n, (0, 0, 0), .235, m(), .03); drop(t, f, (x + .66, -7.2, GZ + 2.32), 2.5, 6); unhide_at(t, f - 1)
     cam([(1, (.5, -14.2, 1.5), (0.02, -7, 2.5), 40), (N, (-.15, -13.4, 1.6), (0.02, -7, 2.55), 40)])
 def toss(a, N, o, fs, side='L', h=.42):
     """hand in front, ball flicked up and caught"""
