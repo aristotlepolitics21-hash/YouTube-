@@ -29,7 +29,7 @@ SHOTS = [
     ("Then the Peshwa's young son, Vishwasrao, was shot dead. Abdali threw in his reserves.", 0.5, melee(AF, MA, horses=3, light="dusk", view=1, elephants=()), [T("VISHWASRAO FALLS", 0.86, 0.36)]),
     ("The army broke and ran. Tens of thousands died, Bhau among them. The Peshwa, Balaji Baji Rao, died within months.", 0.6, flight, []),
     ("But Abdali went home. So who won? With both rivals weakened, the road was clearer for the English Company.", 0.5, march("redcoat", "musket_up", flag="company", officer="red_officer", light="late", build=[["palms", 6, -44, 44, 60, 90]]), [T("WHO GAINED?", 0.88, 0.45), T("THE COMPANY", 0.76, 0.4, WHITE, 0.5)]),
-    ("For the exam. First Panipat, fifteen twenty-six: Babur beat Ibrahim Lodi. Second, fifteen fifty-six: Akbar beat Hemu. Third, seventeen sixty-one: Abdali beat the Marathas.", 1.8, march(AF, "spear", officer="afghan2", light="grey", do="march_spear", riders=4), exam("UPSC: PANIPAT", "1526 BABUR v LODI", "1556 AKBAR v HEMU", "1761 ABDALI v MARATHAS")),
+    ("For the exam. First Panipat, fifteen twenty-six: Babur beat Ibrahim Lodi. Second, fifteen fifty-six: Akbar beat Hemu. Third, seventeen sixty-one: Abdali beat the Marathas.", 1.8, march(AF, "spear", officer="afghan2", light="grey", do="march_spear", rows=15, riders=4), exam("UPSC: PANIPAT", "1526 BABUR v LODI", "1556 AKBAR v HEMU", "1761 ABDALI v MARATHAS")),
 ]
 if __name__ == "__main__":
     episode(17, "ep17-panipat-1761", "Why the Marathas Lost at Panipat, 1761", "The Third Battle of Panipat: Ahmad Shah Abdali against Sadashivrao Bhau, why the Marathas stood alone, and who really gained. For UPSC Prelims and Mains.", SHOTS,
