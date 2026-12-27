@@ -149,7 +149,7 @@ def s7():
         u=sm((t-.3)/(T-.6));cam(lerp((1.1,-4.7,1.75),(1.0,-2.15,2.32),u),lerp((-.35,-.3,1.62),(.0,-.15,2.22),u),lerp(32,44,u))
     return up
 if __name__=='__main__':
-    a=sys.argv;shot=a[1];W,Hh,S_=int(a[2]),int(a[3]),int(a[4]);out=a[5];st,step=int(a[6]),int(a[7]);th=int(a[8]) if len(a)>8 else 0;os.makedirs(out,exist_ok=True);up=setup(shot,W,Hh,S_);n=N[shot];r=bpy.context.scene.render
+    a=sys.argv;shot=a[1];W,Hh,S_=int(a[2]),int(a[3]),int(a[4]);S_=S_ if shot in('s4','s7') else min(S_,4);out=a[5];st,step=int(a[6]),int(a[7]);th=int(a[8]) if len(a)>8 else 0;os.makedirs(out,exist_ok=True);up=setup(shot,W,Hh,S_);n=N[shot];r=bpy.context.scene.render
     if th: r.threads_mode='FIXED';r.threads=th
     for f in range(st,n,step):
         p=f'{out}/{shot}_{f:04d}.jpg'

@@ -40,7 +40,7 @@ def audio():
     vo=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',VO,'-af','volume=6dB','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).astype(float)
     # first word starts .05 s in: silence trimmed from the clip front is measured against the word timings
     v=np.zeros(NS);v[:min(NS,len(vo))]=vo[:NS];env=np.convolve(abs(v),np.ones(4800)/4800,'same');duck=1-.45*np.clip(env/.03,0,1);duck=np.convolve(duck,np.ones(7200)/7200,'same')
-    out=m*duck[:,None]*.75+v[:,None];out*=np.clip((DUR-t)/.5,0,1)[:,None];out=np.tanh(out*1.05)
+    out=m*duck[:,None]*1.55+v[:,None];out*=np.clip((DUR-t)/.5,0,1)[:,None];out=np.tanh(out*1.05)
     return out
 def rain(n,dens,L,wid,a,sc,seed):
     r=np.random.RandomState(seed);W,H=960+200,540;im=Image.new('L',(W,H),0);d=ImageDraw.Draw(im)
