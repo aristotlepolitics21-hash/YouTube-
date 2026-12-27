@@ -3,7 +3,7 @@ import sys,json,subprocess,os
 import numpy as np
 from scipy.signal import butter,sosfilt
 from scipy.io import wavfile
-nar,frames,work,out=sys.argv[1:5]; what=sys.argv[5] if len(sys.argv)>5 else "all"; HERE=os.path.dirname(os.path.abspath(__file__))
+nar,frames,work,out=sys.argv[1:5]; what=sys.argv[5] if len(sys.argv)>5 else "all"; HERE=os.path.dirname(os.path.abspath(__file__)); HI=os.environ.get("LANG_CODE")=="hi"
 SR=48000; DUR=61.5; n=int(SR*DUR); rng=np.random.default_rng(1); CUTS=[5.2,7.75,15.2,21.6,27.5,35.4,37.4,41.2,46.7,54.9,57.8]
 def bp(x,lo,hi): return sosfilt(butter(2,[lo,hi],"band",fs=SR,output="sos"),x)
 def noise(s,lo,hi): x=bp(rng.standard_normal(int(s*SR)+4000),lo,hi)[4000:]; return x/np.abs(x).max()
@@ -55,16 +55,18 @@ def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
 LAB=[(1.2,5.1,540,330,"7,000 TONS","W"),(10.3,12.4,540,1210,"BALLAST TANKS","C"),(12.5,15.1,540,1210,"FULL OF AIR","C"),(17.3,19.0,540,1400,"OPEN HOLES","O"),(19.6,21.5,540,300,"TRAPPED AIR","C"),
  (22.7,24.2,540,1090,"","O"),(25.0,27.0,540,300,"SEAWATER IN","O"),(28.8,35.3,0,0,"WEIGHT","O"),(30.4,35.3,0,0,"BUOYANCY","C"),(37.9,39.4,540,330,"DIVE PLANES","W"),(45.0,46.6,540,480,"300 TONS PER m²","O"),
  (48.2,49.1,540,330,"VENTS SHUT","O"),(49.6,51.6,540,330,"COMPRESSED AIR","W"),(52.0,54.3,540,330,"WATER OUT","O")]
+HIN={"7,000 TONS":"7,000 टन","BALLAST TANKS":"बैलास्ट टैंक","FULL OF AIR":"हवा से भरे","OPEN HOLES":"खुले छेद","TRAPPED AIR":"फँसी हुई हवा","SEAWATER IN":"पानी अंदर","WEIGHT":"वज़न","BUOYANCY":"उछाल बल","DIVE PLANES":"डाइव प्लेन","300 TONS PER m²":"300 टन प्रति वर्ग मीटर","VENTS SHUT":"वेंट बंद","COMPRESSED AIR":"दबी हुई हवा","WATER OUT":"पानी बाहर"}
+if HI: LAB=[(19.0,b,*q) if q[2]=="TRAPPED AIR" else (17.0,18.5,*q) if q[2]=="OPEN HOLES" else (a,b,*q) for a,b,*q in LAB]
 XY={"WEIGHT":(690,1290),"BUOYANCY":(460,440)}
 def ass():
-    w=json.load(open(HERE+"/words.json")); W=[]
+    w=json.load(open(HERE+"/words"+("_hi" if HI else "")+".json")); W=[]
     for a,b,t in w:
         if t.startswith(",") and W: W[-1]=[W[-1][0],b,W[-1][2]+t]
         else: W.append([a,b,t])
     cues=[];cur=[]
     for i,x in enumerate(W):
         cur.append(x); L=len(" ".join(q[2] for q in cur)); nx=W[i+1] if i+1<len(W) else None
-        if nx is None or x[2][-1] in ".,?" or len(cur)==3 or L+len(nx[2])>18: cues.append(cur);cur=[]
+        if nx is None or x[2][-1] in ".,?।" or len(cur)==3 or L+len(nx[2])>18: cues.append(cur);cur=[]
     COL={"W":"&HFFFFFF&","C":"&HFFE36B&","O":"&H2E9BFF&"}
     o="[Script Info]\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: C,Inter Display,104,&H00FFFFFF,&H00100800,&H80000000,-1,1,6,2,5,40,40,0,1\nStyle: L,Inter Display,90,&H00FFFFFF,&H00100800,&H80000000,-1,1,5,2,5,40,40,0,1\n[Events]\nFormat: Layer,Start,End,Style,Text\n"
     srt=""; 
@@ -75,12 +77,13 @@ def ass():
             o+=f"Dialogue: 0,{ts(x[0])},{ts(e)},C,{{\\pos(540,1560)}}{pop}{tx}\n"
     for a,b,x,y,t,c in LAB:
         if not t: continue
-        x,y=XY.get(t,(x,y)); o+=f"Dialogue: 1,{ts(a)},{ts(b)},L,{{\\pos({x},{y})\\c{COL[c]}\\fad(80,120)\\fscx70\\fscy70\\t(0,140,\\fscx100\\fscy100)}}{t}\n"
+        x,y=XY.get(t,(x,y)); o+=f"Dialogue: 1,{ts(a)},{ts(b)},L,{{\\pos({x},{y})\\c{COL[c]}\\fad(80,120)\\fscx70\\fscy70\\t(0,140,\\fscx100\\fscy100)}}{HIN[t] if HI else t}\n"
     for k in range(26):  # depth counter
-        a=41.35+k*.055; d=round(300*(k/25)**.8); o+=f"Dialogue: 1,{ts(a)},{ts(a+.055 if k<25 else 46.6)},L,{{\\pos(540,340)\\fs120}}{d} m\n"
-    open(work+"/subs.ass","w").write(o); open(HERE+"/captions.srt","w").write(srt)
+        a=41.35+k*.055; d=round(300*(k/25)**.8); o+=f"Dialogue: 1,{ts(a)},{ts(a+.055 if k<25 else 46.6)},L,{{\\pos(540,340)\\fs120}}{d} {"मीटर" if HI else "m"}\n"
+    if HI: o=o.replace("Inter Display","Mukta ExtraBold").replace("ExtraBold,104","ExtraBold,124").replace("ExtraBold,90","ExtraBold,112").replace(",-1,1,6,",",0,1,6,").replace(",-1,1,5,",",0,1,5,")
+    open(work+"/subs.ass","w").write(o); open(HERE+"/captions"+("_hi" if HI else "")+".srt","w").write(srt)
 nar48=work+"/nar48.wav"; subprocess.run(["ffmpeg","-v","error","-y","-i",nar,"-ar",str(SR),"-ac","1","-c:a","pcm_s16le",nar48],check=True)
 if what in("audio","all"): audio()
 ass()
 if what=="all":
-    subprocess.run(["ffmpeg","-v","error","-y","-framerate","24","-i",frames+"/%05d.jpg","-i",work+"/mix.wav","-vf",f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,ass={work}/subs.ass,format=yuv420p","-af","loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000","-c:v","libx264","-crf","17","-preset","medium","-c:a","aac","-b:a","256k","-movflags","+faststart","-shortest",out],check=True)
+    subprocess.run(["ffmpeg","-v","error","-y","-framerate","24","-i",frames+"/%05d.jpg","-i",work+"/mix.wav","-vf",f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,ass={work}/subs.ass:fontsdir={HERE}/fonts,format=yuv420p","-af","loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000","-c:v","libx264","-crf","17","-preset","medium","-c:a","aac","-b:a","256k","-movflags","+faststart","-shortest",out],check=True)

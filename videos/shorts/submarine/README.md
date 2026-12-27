@@ -8,3 +8,7 @@
     python finish.py narration.mp3 FRAMES WORK submarine.mp4
 
 Shown: a double-hull submarine, with ballast tanks between the hulls. 300 m of seawater is about 3 MPa, or roughly 300 tonnes-force per square metre.
+
+Hindi version: Speko, Google voice "Charon"; `narration_hi.mp3` is already placed on the shot grid by `hindi_align.py`. Font: Mukta (licence in `fonts/`).
+
+    LANG_CODE=hi python finish.py narration_hi.mp3 FRAMES WORK submarine_hindi.mp4
