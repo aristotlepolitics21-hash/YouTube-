@@ -28,7 +28,7 @@ import mathutils
 import numpy as np
 
 from . import actors as A, clash, history as H, kit, realism as re3, sea
-from .story import begin, block, camera, drift, fire_glow, fireball, gulls, haze_of, house, hut, sack_open, wear
+from .story import begin, block, bolts, camera, drift, fire_glow, fireball, gulls, haze_of, house, hut, rain, sack_open, wear
 
 V, M = mathutils.Vector, mathutils.Matrix
 R = math.radians
@@ -738,6 +738,13 @@ def build_scene(spec, frames, ctx):
         drift((x, y, z), n, smoke, (s * 0.6, s * 1.4), (sx, sy, sz), (0.7, 0, 0.15), fps, 40 + i, 0.06)
     if spec.get("gulls"):
         gulls(8, tuple(spec["gulls"]), fps)
+    if spec.get("rain"):                      # "rain": [centre x, centre y]
+        c = bpy.data.objects.new("rain_centre", None)
+        c.location = (*spec["rain"], 0)
+        sc.collection.objects.link(c)
+        rain(frames, fps, c, 1500, (9, 13, 11))
+    if spec.get("bolt"):                      # "bolt": {"at": 0..1}, thunder is added with the sound
+        bolts(sc, frames, fps, [spec["bolt"]["at"]], spec.get("flash", 0.5))
     return sc
 
 

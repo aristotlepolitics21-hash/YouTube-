@@ -9,7 +9,8 @@ quarrel = {"type": "scene", "set": "hall", "style": "white", "light": "late", "j
            "actors": [act("nawab", -0.95, 4.6, -85, [0, "talk", 1.0], [0.45, "point", 0.8]), act("sultan", 0.95, 4.6, 85, [0, "point", 0.8], [0.4, "talk", 1.0])],
            "crowds": [{"who": ["noble", "noble3", "clerk"], "do": "idle", "rate": 0.4, "spots": [[-2.0, 5.6, -70], [-2.6, 4.4, -80], [-2.3, 3.2, -70]]}, {"who": ["noble2", "clerk", "noble"], "do": "idle", "rate": 0.4, "spots": [[2.0, 5.6, 70], [2.6, 4.4, 80], [2.3, 3.2, 70]]}],
            "camera": cam([0, [0.5, -1.4, 1.75], [0, 6.5, 1.7]], [1, [-0.2, -0.2, 1.7], [0, 6.5, 1.65]], lens=27)}
-storm = march(["redcoat", "sepoy_red"], "musket_up", officer="red_officer", light="grey", rows=8, build=[["wall", 0, 34, 50, 7, "stone", 0, 0], ["palms", 6, -30, 30, 24, 32]])
+storm = march(["redcoat", "sepoy_red"], "musket_up", officer="red_officer", light="grey", rows=8, build=[["wall", 0, 34, 50, 7, "stone", 0, 0], ["palms", 6, -30, 30, 24, 32]],
+              dust=[], exposure=-1.1, rain=[0, 15.5], bolt={"at": 0.45})
 siege = {"type": "scene", "set": "land", "ground": "soil", "light": "smoke", "build": [["fort", 0, 25, 34, 6, "company", "stone"]],
          "riders": [{"at": [-1.6, 2.0], "turn": 0, "v": 1.7, "mount": "elephant"}, {"at": [3.4, 0.4], "turn": 0, "v": 1.7, "mount": "elephant"}, {"at": [-6.5, -0.5], "turn": 0, "v": 1.7, "mount": "elephant"}],
          "crowds": [{"who": ["sowar", "sowar2", "noble2"], "do": "charge", "hold": "sabre", "n": 26, "box": [-10, 10, -4, 9], "to": [0, 22], "line": 20.5, "gap": 1.2, "rate": 0.95}],
