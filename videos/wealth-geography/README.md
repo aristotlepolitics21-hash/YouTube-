@@ -21,6 +21,11 @@ A 7-minute 16:9 documentary in cinematic 3D with animated maps, narrated in a dr
 ## Engine
 
 - `engine/film.js`: every set, in three.js: the night globe, tilted regional maps with glowing rivers and gold "wealth towers", and the cinematic sets (cart and ship, the Congo rapids, a growing city, the Fairchild family tree, the fall line portage, Nogales, Korea, Detroit, the recap stack). It renders at 1280×720 under a 1920×1080 overlay with letterbox, grain, vignette, chapter cards and labels.
+- `engine/look.js`: the cinematic look, applied to every shot.
+  - Surfaces: procedural world-space surfaces (noise bump/normal, roughness and albedo variation that fade below pixel size, so distance never glitters), subsurface scattering on skin and foliage, and moving water ripples.
+  - Light: a golden-hour sky environment per set for reflections. Each stage has a low warm key throwing long soft VSM shadows and a low sun behind the set. Maps get raking golden light, so the towers cast shadows.
+  - Post: one pass for depth-based ambient occlusion, raymarched volumetric height fog lit by the sun (anisotropic scattering), god rays, a sun disc and halo, and camera motion blur (180° shutter, by reprojection).
+  - Finish: 4× MSAA, bloom and ACES tone mapping close the chain.
 - `engine/geo.json`: Natural Earth 1:50m countries and GeoNames cities of 25,000+ people, packed by `engine/prep_geo.cjs` from the `world-atlas`, `topojson-client` and `all-the-cities` npm packages.
 - `engine/render.sh` voices the script with `../tech-shorts/engine/voice.py`, builds the page, renders 24 fps segments in parallel, adds a low drone bed, and muxes:
 
