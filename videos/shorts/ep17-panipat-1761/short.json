@@ -1,0 +1,2374 @@
+{
+ "title": "Why the Marathas Lost at Panipat, 1761 | Modern Indian History Ep. 17",
+ "slug": "ep17-panipat-1761",
+ "description": "The Third Battle of Panipat: Ahmad Shah Abdali against Sadashivrao Bhau, why the Marathas stood alone, and who really gained. For UPSC Prelims and Mains. A dramatised 3D film.",
+ "render": {
+  "width": 540,
+  "height": 960,
+  "samples": 6,
+  "fps": 12
+ },
+ "output_fps": 24,
+ "voice": {
+  "piper_voice": "en_US-ryan-high",
+  "length_scale": 1.0,
+  "sentence_silence": 0.25,
+  "pronunciations": {}
+ },
+ "music_mood": "epic",
+ "shots": [
+  {
+   "id": "s01",
+   "line": "Fourteenth January, seventeen sixty-one. Panipat, for the third time. In one day, the Marathas lose an army.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "smoke",
+    "build": [
+     [
+      "palms",
+      6,
+      -44,
+      44,
+      60,
+      90
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "maratha",
+       "maratha2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 26,
+      "box": [
+       -9,
+       9,
+       -3,
+       9
+      ],
+      "to": [
+       0,
+       30
+      ],
+      "pull": 0.2,
+      "line": 16.4,
+      "rate": 0.95,
+      "gap": 1.15
+     },
+     {
+      "who": [
+       "afghan",
+       "afghan2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 34,
+      "box": [
+       -12,
+       12,
+       21,
+       36
+      ],
+      "to": [
+       0,
+       0
+      ],
+      "pull": 0.2,
+      "line": 18.4,
+      "rate": 0.95,
+      "gap": 1.15
+     }
+    ],
+    "riders": [
+     {
+      "at": [
+       4.5,
+       34
+      ],
+      "turn": 180,
+      "v": 4.2
+     },
+     {
+      "at": [
+       -6.3,
+       37
+      ],
+      "turn": 180,
+      "v": 4.2
+     },
+     {
+      "at": [
+       8.1,
+       40
+      ],
+      "turn": 180,
+      "v": 4.2
+     },
+     {
+      "at": [
+       -9.9,
+       43
+      ],
+      "turn": 180,
+      "v": 4.2
+     }
+    ],
+    "dust": [
+     [
+      0,
+      16,
+      0.2,
+      18,
+      14,
+      9,
+      0.9,
+      1.9
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      34,
+      0.6,
+      7,
+      16,
+      4,
+      2,
+      2
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        3.4,
+        -7.0,
+        2.6
+       ],
+       [
+        0,
+        17,
+        1.5
+       ]
+      ],
+      [
+       1,
+       [
+        1.4,
+        10.0,
+        2.0
+       ],
+       [
+        0,
+        18,
+        1.2
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.09
+    },
+    "guns": [
+     [
+      -14,
+      42,
+      1.4,
+      0.2,
+      -1,
+      0.1,
+      1.3
+     ],
+     [
+      13,
+      44,
+      1.4,
+      -0.2,
+      -1,
+      0.34,
+      1.3
+     ],
+     [
+      -9,
+      45,
+      1.4,
+      0.1,
+      -1,
+      0.62,
+      1.2
+     ]
+    ],
+    "texts": [
+     {
+      "text": "PANIPAT",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.364,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "14 JANUARY 1761",
+      "at": [
+       0,
+       0.75
+      ],
+      "size": 0.17,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s01.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.1,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.34,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.62,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "line": "Four years earlier, the Afghan king Ahmad Shah Abdali had taken Delhi. He left Najib-ud-Daula, the Rohilla chief, as his agent.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "afghan2",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 44,
+          "L": 26
+         },
+         "elbow": {
+          "R": 22,
+          "L": 50
+         },
+         "roll": {
+          "R": 20,
+          "L": 14
+         },
+         "out": {
+          "R": 34,
+          "L": 8
+         },
+         "grip": {
+          "R": 6,
+          "L": 30
+         },
+         "bend": 7,
+         "nod": 7
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "noble2",
+      "at": [
+       -0.15,
+       5.55
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "present",
+        0.4
+       ],
+       [
+        0.7,
+        "salaam",
+        0.4
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "afghan",
+       "afghan2",
+       "noble"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        -2.8,
+        0.8,
+        -82
+       ]
+      ]
+     },
+     {
+      "who": "afghan",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        2.3,
+        1.7
+       ],
+       [
+        -0.35,
+        6.5,
+        1.45
+       ]
+      ],
+      [
+       1,
+       [
+        2.1,
+        2.9,
+        1.65
+       ],
+       [
+        -0.35,
+        6.5,
+        1.45
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "ABDALI",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.425,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "DELHI 1757",
+      "at": [
+       0,
+       0.76
+      ],
+      "size": 0.255,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s02.wav"
+  },
+  {
+   "id": "s03",
+   "line": "In seventeen fifty-eight, the Maratha chief Raghunath Rao threw Najib out, and took Punjab as well.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "late",
+    "build": [
+     [
+      "gate",
+      0,
+      34,
+      1.0,
+      0
+     ],
+     [
+      "town",
+      -34,
+      36,
+      36,
+      4
+     ],
+     [
+      "town",
+      34,
+      36,
+      36,
+      4
+     ],
+     [
+      "trees",
+      [
+       -13,
+       24,
+       1.1
+      ]
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "maratha",
+       "maratha2"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "maratha2",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "riders": [
+     {
+      "at": [
+       3.4,
+       15.0
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       18.4
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       3.4,
+       21.8
+      ],
+      "turn": 180,
+      "v": 1.3
+     }
+    ],
+    "texts": [
+     {
+      "text": "RAGHUNATH RAO",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.196,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "1758",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.42,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s03.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "line": "So Abdali came back, for revenge. The Peshwa sent a huge army north, under his cousin, Sadashivrao Bhau.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "smoke",
+    "build": [
+     [
+      "palms",
+      10,
+      -30,
+      30,
+      26,
+      60
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "afghan",
+       "afghan2"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "afghan2",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -4.2,
+        1.5,
+        3.4
+       ],
+       [
+        0,
+        13,
+        1.2
+       ]
+      ],
+      [
+       1,
+       [
+        -4.6,
+        0.6,
+        3.1
+       ],
+       [
+        0,
+        12,
+        1.2
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "riders": [
+     {
+      "at": [
+       3.4,
+       15.0
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       18.4
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       3.4,
+       21.8
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       25.2
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       3.4,
+       28.6
+      ],
+      "turn": 180,
+      "v": 1.3
+     }
+    ],
+    "texts": [
+     {
+      "text": "SADASHIVRAO BHAU",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s04.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "line": "Abdali found friends: Najib, and Shuja-ud-Daula, the Nawab of Awadh.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "room",
+    "style": "white",
+    "light": "late",
+    "build": [
+     [
+      "table",
+      0,
+      3.2,
+      0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "nawab",
+      "at": [
+       -0.98,
+       4.35
+      ],
+      "turn": 168.24,
+      "play": [
+       [
+        0,
+        "talk",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "afghan2",
+      "at": [
+       0.0,
+       4.47
+      ],
+      "turn": 180.0,
+      "play": [
+       [
+        0,
+        "point",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "noble3",
+      "at": [
+       0.98,
+       4.35
+      ],
+      "turn": 191.76,
+      "play": [
+       [
+        0,
+        "talk",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "afghan",
+      "at": [
+       -1.35,
+       1.95
+      ],
+      "turn": 21.6,
+      "play": [
+       [
+        0,
+        "idle",
+        0.6
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.7,
+        -3.0,
+        1.75
+       ],
+       [
+        -0.1,
+        4,
+        1.45
+       ]
+      ],
+      [
+       1,
+       [
+        1.2,
+        -1.4,
+        1.7
+       ],
+       [
+        0,
+        4,
+        1.4
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "texts": [
+     {
+      "text": "ROHILLAS + AWADH",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s05.wav"
+  },
+  {
+   "id": "s06",
+   "line": "The Marathas had almost none. Rajputs, Jats and Sikhs all stayed away, tired of Maratha taxes and raids.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "raja",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.15,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 96,
+          "L": 24
+         },
+         "elbow": {
+          "R": 62,
+          "L": 55
+         },
+         "out": {
+          "R": 34,
+          "L": 8
+         },
+         "roll": {
+          "R": 0,
+          "L": 14
+         },
+         "grip": {
+          "R": 2,
+          "L": 60
+         },
+         "look": -14
+        }
+       ],
+       [
+        0.42,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 96,
+          "L": 24
+         },
+         "elbow": {
+          "R": 62,
+          "L": 55
+         },
+         "out": {
+          "R": 34,
+          "L": 8
+         },
+         "roll": {
+          "R": 0,
+          "L": 14
+         },
+         "grip": {
+          "R": 2,
+          "L": 60
+         },
+         "look": 14
+        }
+       ],
+       [
+        0.7,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 96,
+          "L": 24
+         },
+         "elbow": {
+          "R": 62,
+          "L": 55
+         },
+         "out": {
+          "R": 34,
+          "L": 8
+         },
+         "roll": {
+          "R": 0,
+          "L": 14
+         },
+         "grip": {
+          "R": 2,
+          "L": 60
+         },
+         "look": -6
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "maratha2",
+      "at": [
+       -0.2,
+       4.6
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.9
+       ],
+       [
+        0.34,
+        "idle",
+        0.5
+       ],
+       [
+        0.55,
+        "walk",
+        1.0,
+        [
+         -1.2,
+         0.6
+        ]
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "raja",
+       "noble2",
+       "noble3"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        2.75,
+        3.1,
+        74
+       ],
+       [
+        3.1,
+        2.0,
+        78
+       ],
+       [
+        -2.8,
+        0.8,
+        -82
+       ],
+       [
+        2.8,
+        0.8,
+        82
+       ]
+      ]
+     },
+     {
+      "who": "sowar",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.5,
+        -3.4,
+        1.9
+       ],
+       [
+        0,
+        7,
+        1.8
+       ]
+      ],
+      [
+       1,
+       [
+        1.0,
+        -1.2,
+        1.75
+       ],
+       [
+        0,
+        7,
+        1.6
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "NO ALLIES",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.283,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s06.wav"
+  },
+  {
+   "id": "s07",
+   "line": "For more than two months, the Afghans cut their supplies. The Maratha camp began to starve.",
+   "hold": 0.6,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "grey",
+    "build": [
+     [
+      "tents",
+      [
+       0,
+       21,
+       1.5,
+       0
+      ],
+      [
+       -7,
+       24,
+       1.2,
+       0
+      ],
+      [
+       8,
+       23,
+       1.2,
+       0
+      ],
+      [
+       15,
+       27,
+       1.1,
+       0
+      ],
+      [
+       -15,
+       28,
+       1.1,
+       0
+      ]
+     ]
+    ],
+    "actors": [
+     {
+      "who": "maratha2",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 150,
+      "play": [
+       [
+        0,
+        "kneel",
+        0.3
+       ]
+      ]
+     },
+     {
+      "who": "maratha",
+      "at": [
+       -1.0,
+       6.4
+      ],
+      "turn": 200,
+      "play": [
+       [
+        0,
+        "kneel",
+        0.3
+       ]
+      ]
+     },
+     {
+      "who": "maratha",
+      "at": [
+       -2.2,
+       4.0
+      ],
+      "turn": 20,
+      "play": [
+       [
+        0,
+        "walk",
+        0.55,
+        [
+         -1.4,
+         11.5
+        ]
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "maratha",
+       "maratha2"
+      ],
+      "do": "kneel",
+      "rate": 0.3,
+      "spots": [
+       [
+        -3.2,
+        8.6,
+        160
+       ],
+       [
+        2.6,
+        8.2,
+        200
+       ],
+       [
+        3.8,
+        10.4,
+        190
+       ],
+       [
+        -4.4,
+        11.4,
+        170
+       ],
+       [
+        0.4,
+        10.6,
+        180
+       ]
+      ]
+     },
+     {
+      "who": [
+       "maratha",
+       "maratha2"
+      ],
+      "do": "walk",
+      "hold": "spear",
+      "n": 10,
+      "box": [
+       -9,
+       9,
+       13,
+       18
+      ],
+      "turn": 90,
+      "spread": 12,
+      "rate": 0.6
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.4,
+        0.2,
+        1.7
+       ],
+       [
+        -0.2,
+        9,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        1.5,
+        1.2,
+        1.6
+       ],
+       [
+        -0.2,
+        9,
+        1.0
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "NO FOOD",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.364,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s07.wav"
+  },
+  {
+   "id": "s08",
+   "line": "At last they had to fight. Ibrahim Khan Gardi's trained gunners tore into the Afghan line.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "smoke",
+    "build": [
+     [
+      "palms",
+      6,
+      -44,
+      44,
+      60,
+      90
+     ]
+    ],
+    "crowds": [
+     {
+      "who": "maratha2",
+      "do": "aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.5,
+       4.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": "maratha2",
+      "do": "kneel_aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.0,
+       5.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": [
+       "afghan",
+       "afghan2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 34,
+      "box": [
+       -13,
+       13,
+       20,
+       44
+      ],
+      "to": [
+       0,
+       8
+      ],
+      "pull": 0.4,
+      "line": 13,
+      "rate": 0.95
+     }
+    ],
+    "volley": [
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.1,
+      "n": 5,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.45,
+      "n": 5,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.8,
+      "n": 5,
+      "size": 0.5
+     }
+    ],
+    "dust": [
+     [
+      0,
+      24,
+      0.2,
+      14,
+      15,
+      8,
+      1.0,
+      2.0
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      9,
+      0.6,
+      7,
+      10,
+      3,
+      1.2,
+      1.5
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        4.6,
+        0.4,
+        1.9
+       ],
+       [
+        -2.5,
+        13,
+        1.3
+       ]
+      ],
+      [
+       1,
+       [
+        4.1,
+        1.6,
+        1.8
+       ],
+       [
+        -2.0,
+        14,
+        1.3
+       ]
+      ]
+     ],
+     "lens": 27,
+     "shake": 0.06
+    },
+    "actors": [
+     {
+      "who": "maratha",
+      "at": [
+       3.0,
+       5.4
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "cheer",
+        0.7
+       ],
+       [
+        0.5,
+        "point",
+        0.6
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "texts": [
+     {
+      "text": "IBRAHIM GARDI",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.196,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s08.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.1,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.45,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.8,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "line": "Then the Peshwa's young son, Vishwasrao, was shot dead. Abdali threw in his reserves.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "dusk",
+    "build": [
+     [
+      "palms",
+      6,
+      -44,
+      44,
+      60,
+      90
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "afghan",
+       "afghan2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 26,
+      "box": [
+       -9,
+       9,
+       -3,
+       9
+      ],
+      "to": [
+       0,
+       30
+      ],
+      "pull": 0.2,
+      "line": 16.4,
+      "rate": 0.95,
+      "gap": 1.15
+     },
+     {
+      "who": [
+       "maratha",
+       "maratha2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 34,
+      "box": [
+       -12,
+       12,
+       21,
+       36
+      ],
+      "to": [
+       0,
+       0
+      ],
+      "pull": 0.2,
+      "line": 18.4,
+      "rate": 0.95,
+      "gap": 1.15
+     }
+    ],
+    "riders": [
+     {
+      "at": [
+       4.5,
+       34
+      ],
+      "turn": 180,
+      "v": 4.2
+     },
+     {
+      "at": [
+       -6.3,
+       37
+      ],
+      "turn": 180,
+      "v": 4.2
+     },
+     {
+      "at": [
+       8.1,
+       40
+      ],
+      "turn": 180,
+      "v": 4.2
+     }
+    ],
+    "dust": [
+     [
+      0,
+      16,
+      0.2,
+      18,
+      14,
+      9,
+      0.9,
+      1.9
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      34,
+      0.6,
+      7,
+      16,
+      4,
+      2,
+      2
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -10,
+        6,
+        4.6
+       ],
+       [
+        1,
+        19,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        -7.5,
+        8,
+        3.6
+       ],
+       [
+        1,
+        18,
+        1.2
+       ]
+      ]
+     ],
+     "lens": 25,
+     "shake": 0.08
+    },
+    "guns": [
+     [
+      -14,
+      42,
+      1.4,
+      0.2,
+      -1,
+      0.1,
+      1.3
+     ],
+     [
+      13,
+      44,
+      1.4,
+      -0.2,
+      -1,
+      0.34,
+      1.3
+     ],
+     [
+      -9,
+      45,
+      1.4,
+      0.1,
+      -1,
+      0.62,
+      1.2
+     ]
+    ],
+    "texts": [
+     {
+      "text": "VISHWASRAO FALLS",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s09.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.1,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.34,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.62,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "line": "The army broke and ran. Tens of thousands died, Bhau among them. The Peshwa, Balaji Baji Rao, died within months.",
+   "hold": 0.6,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "dusk",
+    "build": [
+     [
+      "palms",
+      6,
+      -44,
+      44,
+      60,
+      90
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "maratha",
+       "maratha2"
+      ],
+      "do": "run",
+      "n": 28,
+      "box": [
+       -5,
+       5,
+       5,
+       20
+      ],
+      "turn": 180,
+      "spread": 14,
+      "rate": 1.0
+     },
+     {
+      "who": [
+       "afghan",
+       "afghan2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 18,
+      "box": [
+       -8,
+       8,
+       22,
+       32
+      ],
+      "turn": 180,
+      "spread": 8,
+      "rate": 1.0
+     }
+    ],
+    "riders": [
+     {
+      "at": [
+       -5,
+       33
+      ],
+      "turn": 180,
+      "v": 4.4
+     },
+     {
+      "at": [
+       5.5,
+       35
+      ],
+      "turn": 180,
+      "v": 4.4
+     },
+     {
+      "at": [
+       9,
+       38
+      ],
+      "turn": 180,
+      "v": 4.4
+     }
+    ],
+    "dust": [
+     [
+      0,
+      20,
+      0.2,
+      18,
+      14,
+      9,
+      0.9,
+      1.9
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      40,
+      0.6,
+      9,
+      16,
+      4,
+      3,
+      2
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.6,
+        -3.5,
+        1.9
+       ],
+       [
+        0,
+        16,
+        1.4
+       ]
+      ],
+      [
+       1,
+       [
+        3.4,
+        -4.5,
+        2.1
+       ],
+       [
+        0,
+        15,
+        1.4
+       ]
+      ]
+     ],
+     "lens": 27,
+     "shake": 0.05
+    }
+   },
+   "audio": "voice/s10.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "line": "But Abdali went home. So who won? With both rivals weakened, the road was clearer for the English Company.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "late",
+    "build": [
+     [
+      "palms",
+      6,
+      -44,
+      44,
+      60,
+      90
+     ]
+    ],
+    "crowds": [
+     {
+      "who": "redcoat",
+      "do": "march",
+      "hold": "musket_up",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "red_officer",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "texts": [
+     {
+      "text": "WHO GAINED?",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.232,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "THE COMPANY",
+      "at": [
+       0,
+       0.76
+      ],
+      "size": 0.232,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.5
+     }
+    ]
+   },
+   "audio": "voice/s11.wav"
+  },
+  {
+   "id": "s12",
+   "line": "For the exam. First Panipat, fifteen twenty-six: Babur beat Ibrahim Lodi. Second, fifteen fifty-six: Akbar beat Hemu. Third, seventeen sixty-one: Abdali beat the Marathas.",
+   "hold": 1.8,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "grey",
+    "build": [
+     [
+      "palms",
+      10,
+      -30,
+      30,
+      26,
+      60
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "afghan",
+       "afghan2"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "afghan2",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "riders": [
+     {
+      "at": [
+       3.4,
+       15.0
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       18.4
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       3.4,
+       21.8
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       25.2
+      ],
+      "turn": 180,
+      "v": 1.3
+     }
+    ],
+    "texts": [
+     {
+      "text": "UPSC: PANIPAT",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.196,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.05
+     },
+     {
+      "text": "1526 BABUR v LODI",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.15,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.2
+     },
+     {
+      "text": "1556 AKBAR v HEMU",
+      "at": [
+       0,
+       0.67
+      ],
+      "size": 0.15,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.35
+     },
+     {
+      "text": "1761 ABDALI v MARATHAS",
+      "at": [
+       0,
+       0.57
+      ],
+      "size": 0.116,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.49999999999999994
+     }
+    ]
+   },
+   "audio": "voice/s12.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "A Brief History of Modern India (Rajiv Ahir), chapter 4",
+   "url": ""
+  },
+  {
+   "title": "Third Battle of Panipat",
+   "url": "https://en.wikipedia.org/wiki/Third_Battle_of_Panipat"
+  }
+ ],
+ "tags": [
+  "Third Battle of Panipat",
+  "Ahmad Shah Abdali",
+  "Sadashivrao Bhau",
+  "Marathas",
+  "Vishwasrao",
+  "UPSC Prelims",
+  "Modern Indian History",
+  "UPSC history",
+  "SSC history"
+ ]
+}
