@@ -8,7 +8,7 @@ read VOICE RATE < <(python3 -c "import json,sys;s=json.load(open(sys.argv[1]));p
 [ -f $W/durs.json ] || python3 -I $H/../../tech-shorts/engine/voice.py $1 $W $VOICE $RATE
 python3 -I $H/build_page.py $1 $W $W/page.html
 TOT=$(python3 -c "import json;print(round(sum(json.load(open('$W/durs.json')))*$FPS))"); S=$(( (TOT + N - 1) / N ))
-for i in $(seq 0 $((N-1))); do a=$((i*S)); b=$(( (i+1)*S < TOT ? (i+1)*S : TOT )); [ -s $W/seg$i.mp4 ] || NODE_PATH=$(npm root -g) node $H/seg.cjs $W/page.html $W/seg$i.mp4 $a $b $FPS > $W/seg$i.log 2>&1 & done; wait
+for i in $(seq 0 $((N-1))); do a=$((i*S)); b=$(( (i+1)*S < TOT ? (i+1)*S : TOT )); [ -s $W/seg$i.mp4 ] || (NODE_PATH=$(npm root -g) node $H/seg.cjs $W/page.html $W/seg$i.part.mp4 $a $b $FPS > $W/seg$i.log 2>&1 && mv $W/seg$i.part.mp4 $W/seg$i.mp4) & done; wait
 for i in $(seq 0 $((N-1))); do echo "file '$W/seg$i.mp4'"; done > $W/concat.txt
 ffmpeg -v error -y -f concat -safe 0 -i $W/concat.txt -c copy $W/video.mp4
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $W/narration.wav)

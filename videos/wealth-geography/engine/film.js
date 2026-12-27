@@ -9,18 +9,21 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { LookPass, procSurface, skyEnv, TIME } from './look.js';
 
 const W = window.FILM_W || 1920, H = window.FILM_H || 1080, RS = 2 / 3, VERT = H > W; // VERT: a 9:16 Short
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W * RS, H * RS, false);
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap; // soft, blurred shadows
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const ENV = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), .04).texture;
-const composer = new EffectComposer(renderer);
-const rpass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
+// HDR scene target with MSAA and a depth texture: the look pass reads depth for AO, fog, god rays and motion blur
+const RT = new THREE.WebGLRenderTarget(W * RS, H * RS, { type: THREE.HalfFloatType, samples: window.FILM_MSAA ?? 4 }); RT.depthTexture = new THREE.DepthTexture(W * RS, H * RS); RT.depthTexture.type = THREE.UnsignedIntType;
+const composer = new EffectComposer(renderer, RT);
+const rpass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera()), lpass = new LookPass();
 const bloom = new UnrealBloomPass(new THREE.Vector2(W * RS / 2, H * RS / 2), .55, .5, .85);
-composer.addPass(rpass); composer.addPass(bloom); composer.addPass(new OutputPass());
+composer.addPass(rpass); composer.addPass(lpass); composer.addPass(bloom); composer.addPass(new OutputPass());
 
 // ---------- math ----------
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -168,13 +171,17 @@ function stage(o = {}) {
   scene.background = ctex(8, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, top); g.addColorStop(.62, o.mid ?? '#1a1a26'); g.addColorStop(1, bottom); x.fillStyle = g; x.fillRect(0, 0, w, h); }).tex;
   scene.fog = new THREE.Fog(new THREE.Color(o.fog ?? '#161722'), o.fogNear ?? 18, o.fogFar ?? 60);
   scene.add(new THREE.HemisphereLight(o.sky ?? 0x8aa4d6, o.ground ?? 0x2a1d14, o.hemi ?? .55));
-  const key = new THREE.DirectionalLight(o.key ?? 0xffc98a, o.keyI ?? 2.2); key.position.set(...(o.keyPos ?? [-8, 9, 6])); key.castShadow = o.shadows !== false;
-  const b = o.shadowBox ?? 10; Object.assign(key.shadow.camera, { left: -b, right: b, top: b, bottom: -b, near: .5, far: 60 });
-  key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0005; key.shadow.normalBias = .03; scene.add(key, key.target);
-  const rim = new THREE.DirectionalLight(o.rim ?? 0x6fb6ff, o.rimI ?? 1.4); rim.position.set(7, 5, -9); scene.add(rim);
+  // golden hour: a low warm key that throws long soft shadows, and a low sun behind the set that backlights everything
+  const kp = o.keyPos ?? [-8, 9, 6], key = new THREE.DirectionalLight(o.key ?? 0xffb26a, (o.keyI ?? 2.2) * 1.15); key.position.set(kp[0], kp[1] * .62, kp[2]); key.castShadow = o.shadows !== false;
+  const b = o.shadowBox ?? 12; Object.assign(key.shadow.camera, { left: -b, right: b, top: b, bottom: -b, near: .5, far: 70 });
+  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 7; key.shadow.blurSamples = 10; key.shadow.bias = -.0004; key.shadow.normalBias = .03; scene.add(key, key.target);
+  const sunP = o.sunPos ?? [6, 2.4, -14], rim = new THREE.DirectionalLight(o.rim ?? 0xff9a50, (o.rimI ?? 1.4) * 1.3); rim.position.set(...sunP); scene.add(rim);
+  const sunDir = V(...sunP).normalize(), fogC = new THREE.Color(o.fog ?? '#161722');
+  scene.environment = skyEnv(renderer, top, o.mid ?? '#1a1a26', bottom, sunDir, 0xffa050, 5);
+  const look = { sunDir, sunCol: 0xffa25a, sunI: 1, fogCol: fogC.clone().lerp(new THREE.Color(0xffb070), .12).multiplyScalar(.8), fog: o.vol ?? .011, fogH: o.fogH ?? 2.2, fogFar: o.fogFar ?? 50, scatter: 1.2, rays: o.rays ?? .55, halo: o.halo ?? 1, ao: 1.1, aoR: .6 };
   if (o.floor !== null) scene.add(M(new THREE.CircleGeometry(80, 64), matte(o.floor ?? 0x1b1814, { roughness: .95 }), { rot: [-Math.PI / 2, 0, 0], shadow: false }));
   const cam = new THREE.PerspectiveCamera(o.fov ?? 35, W / H, .1, 300);
-  return { scene, cam, key, rim };
+  return { scene, cam, key, rim, look };
 }
 let NOW = 0;
 // a slow, weighty handheld drift, like a camera on a fluid head
@@ -191,11 +198,12 @@ function building(w, h, d, o = {}) {
 }
 function person(color = 0xe8dcc4, o = {}) {
   const g = new THREE.Group(), body = M(new THREE.CapsuleGeometry(.13, .38, 6, 12), gloss(color, { roughness: .6 }), { pos: [0, .38, 0] }), head = M(SPH(.12, 20, 14), gloss(o.skin ?? 0xd9b48f, { roughness: .7 }), { pos: [0, .78, 0] });
+  body.material.userData.sss = 0xffb090; head.material.userData.sss = 0xff6a4a; body.material.userData.bump = 0; head.material.userData.bump = 0;
   g.add(body, head); if (o.glow) g.add(glowSprite(o.glow, 1.1, .5)); g.userData = { body, head };
   g.walk = (ph) => { body.rotation.z = Math.sin(ph) * .06; g.children[0].position.y = .38 + Math.abs(Math.sin(ph)) * .04; };
   return g;
 }
-function tree(s = 1, col = 0x2f5a35) { return G(M(CYL(.05 * s, .07 * s, .5 * s, 8), matte(0x4a3524), { pos: [0, .25 * s, 0] }), M(SPH(.32 * s, 12, 10), matte(col), { pos: [0, .7 * s, 0], scale: [1, .9, 1] })); }
+function tree(s = 1, col = 0x2f5a35) { const crown = matte(col); crown.userData.sss = 0x9adf5a; return G(M(CYL(.05 * s, .07 * s, .5 * s, 8), matte(0x4a3524), { pos: [0, .25 * s, 0] }), M(new THREE.IcosahedronGeometry(.32 * s, 2), crown, { pos: [0, .7 * s, 0], scale: [1, .9, 1] })); }
 function ship(scale = 1, sailCol = 0xeadcc0) {
   const sh = new THREE.Shape(); sh.moveTo(-1.3, .35); sh.lineTo(1.5, .35); sh.quadraticCurveTo(1.25, -.1, .9, -.3); sh.lineTo(-1.0, -.3); sh.quadraticCurveTo(-1.25, -.05, -1.3, .35);
   const hull = M(new THREE.ExtrudeGeometry(sh, { depth: .7, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 2 }), gloss(0x5a3a22, { roughness: .6 })); hull.geometry.translate(0, 0, -.35);
@@ -205,7 +213,7 @@ function ship(scale = 1, sailCol = 0xeadcc0) {
 }
 function water(w, d, col = 0x0d2a3e, o = {}) {
   const geo = new THREE.PlaneGeometry(w, d, o.seg ?? 60, o.seg ?? 60); geo.rotateX(-Math.PI / 2);
-  const m = M(geo, new THREE.MeshPhysicalMaterial({ color: col, roughness: .28, metalness: .05, envMap: ENV, envMapIntensity: .35, transparent: o.op !== undefined, opacity: o.op ?? 1 }), { shadow: false });
+  const m = M(geo, new THREE.MeshPhysicalMaterial({ color: col, roughness: .28, metalness: .05, envMap: ENV, envMapIntensity: .32, transparent: o.op !== undefined, opacity: o.op ?? 1 }), { shadow: false }); m.material.userData.water = 1;
   const base = geo.attributes.position.array.slice();
   m.update = (s, amp = .06, sp = 1) => { const a = geo.attributes.position.array; for (let i = 0; i < a.length; i += 3) { const x = base[i], z = base[i + 2]; a[i + 1] = base[i + 1] + Math.sin(x * .9 + s * 1.3 * sp) * amp + Math.sin(z * 1.4 - s * 1.7 * sp + x * .3) * amp * .6; } geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); };
   return m;
@@ -265,7 +273,7 @@ BUILD.globe_night = (p) => {
     const r = rng(5); for (let i = 0; i < 18; i++) { const a = hubs[Math.floor(r() * hubs.length)], b = hubs[Math.floor(r() * hubs.length)]; if (a === b) continue; const A = ll2v(...a, 1.002), B = ll2v(...b, 1.002), mid = A.clone().add(B).multiplyScalar(.5), h = 1 + A.distanceTo(B) * .35;
       const pts = [...Array(24)].map((_, j) => { const u = j / 23, q = A.clone().lerp(B, u); return q.normalize().multiplyScalar(1.002 + Math.sin(u * Math.PI) * (h - 1)); }); const tb = tube(pts, .0035, C.goldHi, 3); tb.userData.d = r() * .4; scene.add(tb); arcs.push(tb); } }
   const sphPos = (lon, lat, d) => ll2v(lon, lat, d);
-  return { scene, cam, update(t, s) {
+  return { scene, cam, look: { ao: 0, fog: 0 }, update(t, s) {
     const k = ease(t), lon = lerp(p.from[0], p.to[0], k), lat = lerp(p.from[1], p.to[1], k), d = lerp(p.dist[0], p.dist[1], k);
     cam.position.copy(sphPos(lon, lat, d)); sun.position.copy(sphPos(lon - 70, lat + 20, 5));
     const side = V(0, 1, 0).cross(cam.position.clone().normalize()).normalize();
@@ -279,7 +287,11 @@ BUILD.map_region = (p) => {
   const reg = p.region, opts = { hl: p.hl, coast: p.coast, lights: p.lights || reg === 'korea' || reg === 'japan' || reg === 'egypt' || reg === 'bayarea', dark: reg === 'korea' ? ['408'] : p.dark, lightScale: reg === 'bayarea' ? .35 : reg === 'world' ? .55 : VERT ? clamp(22 / (REGIONS[reg][1] - REGIONS[reg][0]), .45, 1) : 1 };
   const T = mapTexture(reg, opts), P = T.P, scene = new THREE.Scene(); scene.background = new THREE.Color(0x03060c); scene.fog = new THREE.Fog(0x03060c, 14, 40);
   const plane = M(new THREE.PlaneGeometry(P.w, P.h), new THREE.MeshStandardMaterial({ map: T.tex, emissive: 0xffffff, emissiveMap: T.tex, emissiveIntensity: .55, roughness: .9 }), { rot: [-Math.PI / 2, 0, 0], shadow: false });
-  scene.add(plane); scene.add(new THREE.HemisphereLight(0x9fb8e0, 0x111111, .9)); const key = new THREE.DirectionalLight(0xffd7a0, 1.4); key.position.set(-6, 10, 6); scene.add(key);
+  scene.add(plane); scene.add(new THREE.HemisphereLight(0x9fb8e0, 0x111111, .9));
+  // a low golden sun raking across the map, so the towers throw long soft shadows
+  const key = new THREE.DirectionalLight(0xffb26a, 2.1), mb = Math.max(P.w, P.h) * .62; key.position.set(-P.w * .55, P.w * .3, P.h * .25); key.castShadow = true;
+  Object.assign(key.shadow.camera, { left: -mb, right: mb, top: mb, bottom: -mb, near: .1, far: P.w * 2 }); key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 4; key.shadow.blurSamples = 8; key.shadow.bias = -.0005; scene.add(key, key.target);
+  scene.environment = skyEnv(renderer, '#0b1424', '#3a2a24', '#05070c', key.position.clone().normalize(), 0xffa050, 6);
   const at = (lon, lat, y = 0) => { const [x, z] = P.f(lon, lat); return V(x, y, -z); };
   const rivers = (p.river || []).flatMap(n => [n, ...(n === 'nile' ? ['nile_rosetta', 'nile_damietta', 'blue_nile'] : [])]).map((n, i) => { const tb = tube(RIVERS[n].map(([a, b]) => at(a, b, .02)), reg === 'world' ? .02 : .045, C.teal, 2.6); tb.userData.d = i * .06; scene.add(tb); return tb; });
   if (reg === 'fallline') ['james', 'savannah', 'chattahoochee', 'potomac', 'susquehanna', 'delaware', 'roanoke', 'congaree'].forEach(n => scene.add(tube(RIVERS[n].map(([a, b]) => at(a, b, .02)), .035, C.teal, 2)));
@@ -300,7 +312,7 @@ BUILD.map_region = (p) => {
       .forEach(r => { const tb = tube(r.map(([a, b]) => at(a, b, .04)), .025, 0xd8dde8, 1.1); scene.add(tb); rails.push(tb); }); }
   const cam = new THREE.PerspectiveCamera(VERT ? 44 : 32, W / H, .1, 200), span = VERT ? Math.max(Math.min(P.w * 2.05, P.w * 1.35 + P.h * .6), P.h * 1.05) : Math.max(P.w, P.h * 1.6);
   const focus = p.pulse ? at(...p.pulse) : p.pins ? at(p.pins[0][0], p.pins[0][1]) : V(0, 0, 0);
-  return { scene, cam, labels, update(t, s) {
+  return { scene, cam, labels, look: { ao: .9, aoR: .25, fog: 0 }, update(t, s) {
     const k = ease(t), dist = span * lerp(.92, .74, k) * (p.zoom || 1), tilt = VERT ? lerp(1.22, 1.1, k) : lerp(.95, .8, k);
     if (seam) seam.reveal(seg(t, .1, .6));
     // a cropped vertical map pans most of the way to its focus; otherwise drift halfway there
@@ -639,11 +651,20 @@ function overlayShort(L, T, total, cur, t, s, d) {
 // ---------- frame driver ----------
 let curIdx = -1, cur = null;
 function dispose(sc) { sc.traverse(o => { if (o.geometry) o.geometry.dispose(); const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { ['map', 'emissiveMap'].forEach(k => { const tx = m[k]; if (tx && tx !== GLOW && !Object.values(mapTexCache).some(c => c.tex === tx) && !(NIGHT && (tx === NIGHT.base || tx === NIGHT.lights)) && tx !== WINDOWS) tx.dispose(); }); m.dispose(); }); }); }
+// once per shot: point materials at the shot's sky reflections and give every lit surface a procedural finish
+function prepare(c) { const env = c.scene.environment;
+  c.scene.traverse(o => { if (!o.isMesh) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (!m.isMeshStandardMaterial) return;
+    if (env && m.envMap === ENV) m.envMap = env; if (m.map || m.userData.noProc || m.color.r + m.color.g + m.color.b < .01) return;
+    procSurface(m, { water: !!m.userData.water, sss: m.userData.sss, bump: m.userData.bump ?? (o.isInstancedMesh ? .04 : undefined) }); }); }); }
 function frame(TL, T, total) {
   let i = TL.findIndex(l => T < l.end); if (i < 0) i = TL.length - 1; const L = TL[i];
-  if (i !== curIdx) { if (cur) dispose(cur.scene); cur = (BUILD[L.scene] || BUILD.quote)(L.p || {}); curIdx = i; }
-  const d = L.end - L.start, s = T - L.start, t = clamp(s / d); NOW = T;
-  cur.update(t, s, d); cur.cam.aspect = W / H; cur.cam.updateProjectionMatrix();
+  if (i !== curIdx) { if (cur) dispose(cur.scene); cur = (BUILD[L.scene] || BUILD.quote)(L.p || {}); curIdx = i; prepare(cur); }
+  const d = L.end - L.start, s = T - L.start, t = clamp(s / d);
+  // motion blur: where the camera was half a frame ago (a 180-degree shutter)
+  let prevVP = null; const sh = .5 / 24;
+  if (s > sh && (cur.look?.mb ?? 1) > 0) { NOW = T - sh; TIME.value = NOW; cur.update(clamp((s - sh) / d), s - sh, d); cur.cam.aspect = W / H; cur.cam.updateProjectionMatrix(); cur.cam.updateMatrixWorld(); prevVP = new THREE.Matrix4().multiplyMatrices(cur.cam.projectionMatrix, cur.cam.matrixWorldInverse); }
+  NOW = T; TIME.value = T; cur.update(t, s, d); cur.cam.aspect = W / H; cur.cam.updateProjectionMatrix();
+  lpass.setFrame(cur.cam, prevVP, cur.look || { ao: .7 });
   rpass.scene = cur.scene; rpass.camera = cur.cam; composer.render();
   c2.imageSmoothingQuality = 'high'; c2.fillStyle = '#000'; c2.fillRect(0, 0, W, H);
   const z = 1 + .03 * t; c2.drawImage(renderer.domElement, W * (1 - z) / 2, H * (1 - z) / 2, W * z, H * z); // a slow push on every shot
