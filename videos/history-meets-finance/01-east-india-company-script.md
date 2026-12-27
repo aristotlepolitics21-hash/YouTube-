@@ -109,7 +109,7 @@ By evening it is over. The Company has lost fewer than thirty men killed.
 
 [ON SCREEN: Torchlight. Chests carried down to river boats, one after another. A clerk ticks a list and runs out of page.]
 
-Now look at it the way a banker would. The new nawab owed the Company and its allies more than two and a half million pounds, in eighteenth-century money. Clive personally took two hundred and thirty-four thousand.
+Now look at it the way a banker would. The new nawab owed the British more than two and a half million pounds, in eighteenth-century money. Clive personally took two hundred and thirty-four thousand.
 
 The Company had learned something dangerous. Trade makes a margin. Choosing the king makes a fortune.
 
@@ -123,7 +123,7 @@ So it did it again. When Mir Jafar could not keep paying, the Company replaced h
 
 Mir Qasim joined forces with the ruler of Awadh, and with the Mughal emperor himself, Shah Alam the Second. In 1764, at Buxar, they fought the Company.
 
-This time nobody was bribed to stand still. The Company won anyway.
+This time there was no silent army on the sidelines. The Company won anyway.
 
 [ON SCREEN: Allahabad, August 1765. The emperor holds out a scroll. Clive takes it. The camera follows the scroll as roads, villages and fields across Bengal light up.]
 
@@ -161,7 +161,7 @@ The most powerful company in the world could not pay its bills.
 
 So its directors did something you may recognise. They went to the government and asked for a rescue.
 
-And they got it. In 1773, Parliament approved a loan of well over a million pounds. The company was too important to fail.
+And they got it. In 1773, Parliament approved a loan of more than a million pounds. The company was too important to fail.
 
 [ON SCREEN: Boston harbour, night. Men swing axes into tea chests and heave them over the side. Tea spreads across black water.]
 
@@ -191,11 +191,11 @@ In 1858, the British Crown took over. The Company was finished as a ruler.
 
 Which brings us to the fifth deal, the one I promised you.
 
-When Parliament ended the Company's trade in 1833, it protected the shareholders. They were guaranteed ten and a half percent a year, for the next forty years.
+When Parliament ended the Company's trade in 1833, it protected the shareholders. They were guaranteed a dividend of ten and a half percent. Every year. For doing nothing.
 
 So who paid? Not the British taxpayer. The dividend was charged to the revenues of India.
 
-Read that again slowly. People in India were taxed to pay the shareholders of the company that had conquered them. And those payments went on after the Company lost power, until the stock was bought out and the Company was dissolved, in 1874.
+Think about that. People in India were taxed to pay the shareholders of the company that had conquered them. And those payments went on after the Company lost power, until the stock was bought out and the Company was dissolved, in 1874.
 
 That is how a private company bought an empire. It found investors for the ships. It found partners for the coup. And it sent the bill to the people it ruled.
 
@@ -204,3 +204,23 @@ That is how a private company bought an empire. It found investors for the ships
 [ON SCREEN: The clerk blows out his candle. In the dark, a single coin spins on the desk, and doesn't fall.]
 
 But one question is still open. If you add it all up, how much did Britain really take from India? One famous estimate is forty-five trillion dollars, and economists are still fighting over it. That's the next video. Subscribe, so you don't miss the argument.
+
+---
+
+## Fact check (not narrated)
+
+| Claim | Source |
+|---|---|
+| Charter 31 Dec 1600; peak army about 260,000; dissolved 1 June 1874 | https://en.wikipedia.org/wiki/East_India_Company |
+| 1717 grant, 3,000 rupees a year, pass misuse | https://en.banglapedia.org/index.php/Farrukh_Siyar%E2%80%99s_Farman and https://en.banglapedia.org/index.php/Dastak |
+| Plassey: troops, 27 killed, rain, two treaties, payments | https://en.wikipedia.org/wiki/Battle_of_Plassey |
+| Clive's 234,000 pounds | https://www.ebsco.com/research-starters/military-history-and-science/battle-plassey |
+| Jagat Seth's motive | https://www.nam.ac.uk/explore/battle-plassey |
+| Diwani, 16 Aug 1765, 26 lakh rupees | https://en.wikipedia.org/wiki/Treaty_of_Allahabad |
+| 12.5% dividend and stock at 267 | https://ibiblio.org/britishraj/Jackson8/chapter10.html |
+| Famine: death range, 10% tax rise, little relief | https://en.wikipedia.org/wiki/Great_Bengal_famine_of_1770 |
+| 1773 loan (sources say 1 to 1.5 million pounds) | https://en.wikipedia.org/wiki/Regulating_Act_1773 |
+| 10.5% dividend paid from Indian revenues | https://en.wikipedia.org/wiki/Charter_Act_1833 |
+
+Confirm in a history book before recording: the forged signature, the 1657 permanent capital, the 1764 Buxar
+alliance and the $45 trillion estimate. These came from summaries or general knowledge, not a page read in full.
