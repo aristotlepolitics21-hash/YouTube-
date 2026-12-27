@@ -1,4 +1,4 @@
-"""finish.py FRAMES_DIR SOURCE_REEL OUT : 1080p upscale, original captions + tags, original soundtrack at -14 LUFS."""
+"""finish.py FRAMES_DIR SOURCE_REEL OUT : 1080p upscale, original captions + tags, original soundtrack at about -16 LUFS, peaks below -1 dBTP."""
 import sys,json,os,subprocess
 H=os.path.dirname(os.path.abspath(__file__)); fr,src,out=sys.argv[1:4]
 CAP=[(0,4.0,"Train ka steering wheel hota\\Nhi nahi. Phir ye track kaise\\Nbadalti hai?"),(4.0,11.0417,"Pahiye flat nahi hote. Kinare\\Npar ubhaar hota hai: flange."),(11.0417,18.0,"Jahan track alag hota hai,\\Nwahan do nukeeli patriyan\\Nhoti hain: switch rails."),(18.0,25.0,"Ek motor in dono ko side\\Nmein dhakelti hai."),(25.0,31.0,"Flange chipki rail ke saath\\Nchalta hai, aur train mud\\Njaati hai."),(31.0,38.0,"Train ko kisi ne mod diya nahi.\\NTrack ne raasta dikhaya.")]
@@ -24,7 +24,7 @@ Style: Lab,Mukta ExtraBold,40,&H00FFFFFF,&H00FFFFFF,&H30101010,&H30101010,0,0,0,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """+"\n".join(E)+"\n")
-L=subprocess.run(["ffmpeg","-hide_banner","-i",src,"-af","loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-vn","-f","null","-"],capture_output=True,text=True).stderr; m=json.loads(L[L.rindex("{"):])
-af=f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']},aresample=48000"
+# Plain gain + oversampled limiter. The default AAC coder overshot the sharp effects to +4.5 dBTP; the fast coder does not.
+af="aresample=48000,volume=5dB,aresample=192000,alimiter=limit=0.7:level=0:attack=2:release=60,aresample=48000"
 vf=f"scale=1080:1920:flags=lanczos,unsharp=5:5:.45:5:5:0,ass={ass}:fontsdir={H}/../submarine/fonts,format=yuv420p"
-subprocess.run(["ffmpeg","-v","error","-y","-framerate","24","-i",fr+"/%05d.jpg","-i",src,"-map","0:v","-map","1:a","-vf",vf,"-af",af,"-c:v","libx264","-preset",os.environ.get("PRESET","slow"),"-crf","17","-c:a","aac","-b:a","192k","-t","38","-movflags","+faststart",out],check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-framerate","24","-i",fr+"/%05d.jpg","-i",src,"-map","0:v","-map","1:a","-vf",vf,"-af",af,"-c:v","libx264","-preset",os.environ.get("PRESET","slow"),"-crf","17","-c:a","aac","-aac_coder","fast","-b:a","256k","-t","38","-movflags","+faststart",out],check=True)
