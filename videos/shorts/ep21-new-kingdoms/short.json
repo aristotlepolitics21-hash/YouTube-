@@ -1,0 +1,2329 @@
+{
+ "title": "Jats, Sikhs, Mysore and Travancore: Rebels Who Built Kingdoms | Modern Indian History Ep. 21",
+ "slug": "ep21-new-kingdoms",
+ "description": "Suraj Mal and Bharatpur, Banda Bahadur, the twelve misls and Ranjit Singh, Haidar Ali's Mysore, Martanda Varma's Travancore, the Rajputs and the Rohillas. For UPSC Prelims and Mains. A dramatised 3D film.",
+ "render": {
+  "width": 540,
+  "height": 960,
+  "samples": 6,
+  "fps": 12
+ },
+ "output_fps": 24,
+ "voice": {
+  "piper_voice": "en_US-ryan-high",
+  "length_scale": 1.0,
+  "sentence_silence": 0.25,
+  "pronunciations": {}
+ },
+ "music_mood": "epic",
+ "shots": [
+  {
+   "id": "s01",
+   "line": "Farmers with spears. Holy warriors on horseback. A soldier who stole a throne. As the Mughals fell, they built kingdoms.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "late",
+    "build": [
+     [
+      "palms",
+      10,
+      -30,
+      30,
+      26,
+      60
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sikh",
+       "sikh2"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "sikh2",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "riders": [
+     {
+      "at": [
+       3.4,
+       15.0
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       18.4
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       3.4,
+       21.8
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       25.2
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       3.4,
+       28.6
+      ],
+      "turn": 180,
+      "v": 1.3
+     }
+    ],
+    "texts": [
+     {
+      "text": "REBELS WHO BUILT STATES",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.111,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s01.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "line": "The Jats were farmers around Delhi, Mathura and Agra. They rose against Aurangzeb's harsh rule.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "smoke",
+    "build": [
+     [
+      "huts",
+      [
+       -8,
+       25,
+       1.3
+      ],
+      [
+       0,
+       28,
+       1.4
+      ],
+      [
+       8,
+       25,
+       1.2
+      ]
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "malabar",
+       "malabar2",
+       "malabar3",
+       "raja"
+      ],
+      "do": "charge",
+      "hold": "spear",
+      "n": 32,
+      "box": [
+       -7,
+       7,
+       6,
+       22
+      ],
+      "to": [
+       0,
+       0
+      ],
+      "pull": 0.2,
+      "line": 3,
+      "rate": 1.0,
+      "gap": 1.1
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.2,
+      14,
+      10,
+      8,
+      0.8,
+      1.5
+     ]
+    ],
+    "smoke": [
+     [
+      -6,
+      30,
+      1,
+      7,
+      14,
+      4,
+      4,
+      3
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.2,
+        -3.5,
+        1.7
+       ],
+       [
+        0,
+        15,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.6,
+        -4.2,
+        1.8
+       ],
+       [
+        0,
+        14,
+        1.6
+       ]
+      ]
+     ],
+     "lens": 27,
+     "shake": 0.07
+    },
+    "texts": [
+     {
+      "text": "THE JATS",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.319,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s02.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "line": "Churaman and Badan Singh founded the Jat state of Bharatpur. Under Suraj Mal, it reached its peak.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "emperor_w",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.45,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 44,
+          "L": 26
+         },
+         "elbow": {
+          "R": 22,
+          "L": 50
+         },
+         "roll": {
+          "R": 20,
+          "L": 14
+         },
+         "out": {
+          "R": 34,
+          "L": 8
+         },
+         "grip": {
+          "R": 6,
+          "L": 30
+         },
+         "bend": 7,
+         "nod": 7
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "raja",
+      "at": [
+       0.75,
+       4.7
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.7
+       ],
+       [
+        0.55,
+        "present",
+        0.5
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "maratha",
+       "maratha2",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        2.75,
+        3.1,
+        74
+       ],
+       [
+        3.1,
+        2.0,
+        78
+       ],
+       [
+        2.8,
+        0.8,
+        82
+       ]
+      ]
+     },
+     {
+      "who": "maratha",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -1.9,
+        -0.2,
+        1.15
+       ],
+       [
+        0.1,
+        7.6,
+        1.7
+       ]
+      ],
+      [
+       1,
+       [
+        -1.6,
+        1.0,
+        1.25
+       ],
+       [
+        0.1,
+        7.6,
+        1.65
+       ]
+      ]
+     ],
+     "lens": 28
+    },
+    "texts": [
+     {
+      "text": "BHARATPUR",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.283,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "SURAJ MAL",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.283,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.5
+     }
+    ]
+   },
+   "audio": "voice/s03.wav"
+  },
+  {
+   "id": "s04",
+   "line": "But Suraj Mal died in seventeen sixty-three, and his state broke into pieces.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "dusk",
+    "build": [
+     [
+      "palms",
+      6,
+      -44,
+      44,
+      60,
+      90
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "maratha2",
+       "raja"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 26,
+      "box": [
+       -9,
+       9,
+       -3,
+       9
+      ],
+      "to": [
+       0,
+       30
+      ],
+      "pull": 0.2,
+      "line": 16.4,
+      "rate": 0.95,
+      "gap": 1.15
+     },
+     {
+      "who": [
+       "afghan",
+       "afghan2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 34,
+      "box": [
+       -12,
+       12,
+       21,
+       36
+      ],
+      "to": [
+       0,
+       0
+      ],
+      "pull": 0.2,
+      "line": 18.4,
+      "rate": 0.95,
+      "gap": 1.15
+     }
+    ],
+    "riders": [
+     {
+      "at": [
+       -7,
+       3
+      ],
+      "turn": 0,
+      "v": 1.2,
+      "mount": "elephant"
+     }
+    ],
+    "dust": [
+     [
+      0,
+      16,
+      0.2,
+      18,
+      14,
+      9,
+      0.9,
+      1.9
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      34,
+      0.6,
+      7,
+      16,
+      4,
+      2,
+      2
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -10,
+        6,
+        4.6
+       ],
+       [
+        1,
+        19,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        -7.5,
+        8,
+        3.6
+       ],
+       [
+        1,
+        18,
+        1.2
+       ]
+      ]
+     ],
+     "lens": 25,
+     "shake": 0.08
+    },
+    "guns": [
+     [
+      -14,
+      42,
+      1.4,
+      0.2,
+      -1,
+      0.1,
+      1.3
+     ],
+     [
+      13,
+      44,
+      1.4,
+      -0.2,
+      -1,
+      0.34,
+      1.3
+     ],
+     [
+      -9,
+      45,
+      1.4,
+      0.1,
+      -1,
+      0.62,
+      1.2
+     ]
+    ],
+    "texts": [
+     {
+      "text": "1763",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.51,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s04.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.1,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.34,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.62,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "line": "The Sikhs. Guru Gobind Singh had made them a fighting people. From seventeen oh eight, Banda Bahadur led them against the Mughals. He was captured, and killed.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "smoke",
+    "build": [
+     [
+      "palms",
+      6,
+      -44,
+      44,
+      60,
+      90
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sikh",
+       "sikh2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 26,
+      "box": [
+       -9,
+       9,
+       -3,
+       9
+      ],
+      "to": [
+       0,
+       30
+      ],
+      "pull": 0.2,
+      "line": 16.4,
+      "rate": 0.95,
+      "gap": 1.15
+     },
+     {
+      "who": [
+       "sowar",
+       "sowar2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 34,
+      "box": [
+       -12,
+       12,
+       21,
+       36
+      ],
+      "to": [
+       0,
+       0
+      ],
+      "pull": 0.2,
+      "line": 18.4,
+      "rate": 0.95,
+      "gap": 1.15
+     }
+    ],
+    "riders": [
+     {
+      "at": [
+       -7,
+       -3
+      ],
+      "turn": 0,
+      "v": 1.2,
+      "mount": "elephant"
+     },
+     {
+      "at": [
+       8,
+       34
+      ],
+      "turn": 180,
+      "v": 1.2,
+      "mount": "elephant"
+     },
+     {
+      "at": [
+       4.5,
+       34
+      ],
+      "turn": 180,
+      "v": 4.2
+     },
+     {
+      "at": [
+       -6.3,
+       37
+      ],
+      "turn": 180,
+      "v": 4.2
+     },
+     {
+      "at": [
+       8.1,
+       40
+      ],
+      "turn": 180,
+      "v": 4.2
+     }
+    ],
+    "dust": [
+     [
+      0,
+      16,
+      0.2,
+      18,
+      14,
+      9,
+      0.9,
+      1.9
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      34,
+      0.6,
+      7,
+      16,
+      4,
+      2,
+      2
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        3.4,
+        -7.0,
+        2.6
+       ],
+       [
+        0,
+        17,
+        1.5
+       ]
+      ],
+      [
+       1,
+       [
+        1.4,
+        10.0,
+        2.0
+       ],
+       [
+        0,
+        18,
+        1.2
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.09
+    },
+    "guns": [
+     [
+      -14,
+      42,
+      1.4,
+      0.2,
+      -1,
+      0.1,
+      1.3
+     ],
+     [
+      13,
+      44,
+      1.4,
+      -0.2,
+      -1,
+      0.34,
+      1.3
+     ],
+     [
+      -9,
+      45,
+      1.4,
+      0.1,
+      -1,
+      0.62,
+      1.2
+     ]
+    ],
+    "texts": [
+     {
+      "text": "THE SIKHS",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.283,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "BANDA BAHADUR 1708",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.142,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s05.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.1,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.34,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.62,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "line": "After the raids of Nadir Shah and Abdali, they came back, in twelve bands called misls.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "room",
+    "style": "white",
+    "light": "late",
+    "build": [
+     [
+      "table",
+      0,
+      3.2,
+      0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "sikh",
+      "at": [
+       -0.98,
+       4.35
+      ],
+      "turn": 168.24,
+      "play": [
+       [
+        0,
+        "talk",
+        0.5
+       ],
+       [
+        0.5,
+        "point",
+        0.6
+       ]
+      ]
+     },
+     {
+      "who": "sikh2",
+      "at": [
+       0.0,
+       4.47
+      ],
+      "turn": 180.0,
+      "play": [
+       [
+        0,
+        "point",
+        0.5
+       ],
+       [
+        0.5,
+        "talk",
+        0.6
+       ]
+      ]
+     },
+     {
+      "who": "sikh",
+      "at": [
+       0.98,
+       4.35
+      ],
+      "turn": 191.76,
+      "play": [
+       [
+        0,
+        "talk",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "sikh2",
+      "at": [
+       -1.35,
+       1.95
+      ],
+      "turn": 21.6,
+      "play": [
+       [
+        0,
+        "idle",
+        0.6
+       ]
+      ]
+     },
+     {
+      "who": "sikh",
+      "at": [
+       1.35,
+       1.75
+      ],
+      "turn": -21.6,
+      "play": [
+       [
+        0,
+        "idle",
+        0.6
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.7,
+        -3.0,
+        1.75
+       ],
+       [
+        -0.1,
+        4,
+        1.45
+       ]
+      ],
+      [
+       1,
+       [
+        1.2,
+        -1.4,
+        1.7
+       ],
+       [
+        0,
+        4,
+        1.4
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "texts": [
+     {
+      "text": "12 MISLS",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.319,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s06.wav"
+  },
+  {
+   "id": "s07",
+   "line": "Ranjit Singh, of the Sukarchakiya misl, united them. He took Lahore in seventeen ninety-nine, then Amritsar.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "late",
+    "build": [
+     [
+      "gate",
+      0,
+      32,
+      0.9,
+      0
+     ],
+     [
+      "town",
+      -32,
+      34,
+      36,
+      4
+     ],
+     [
+      "town",
+      32,
+      34,
+      36,
+      4
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sikh",
+       "sikh2"
+      ],
+      "do": "march",
+      "hold": "musket_up",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "ranjit",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "riders": [
+     {
+      "at": [
+       3.4,
+       15.0
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       18.4
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       3.4,
+       21.8
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       25.2
+      ],
+      "turn": 180,
+      "v": 1.3
+     }
+    ],
+    "texts": [
+     {
+      "text": "RANJIT SINGH",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.212,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "LAHORE 1799",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.232,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.5
+     }
+    ]
+   },
+   "audio": "voice/s07.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "line": "By the Treaty of Amritsar, in eighteen oh nine, he left the land south of the Sutlej to the British. His army was trained by Europeans.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "ranjit",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.45,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 44,
+          "L": 26
+         },
+         "elbow": {
+          "R": 22,
+          "L": 50
+         },
+         "roll": {
+          "R": 20,
+          "L": 14
+         },
+         "out": {
+          "R": 34,
+          "L": 8
+         },
+         "grip": {
+          "R": 6,
+          "L": 30
+         },
+         "bend": 7,
+         "nod": 7
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "red_officer",
+      "at": [
+       -0.15,
+       4.9
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "present",
+        0.7
+       ],
+       [
+        0.55,
+        "present",
+        0.5
+       ]
+      ],
+      "hold": "charter"
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sikh",
+       "sikh2"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        -2.8,
+        0.8,
+        -82
+       ]
+      ]
+     },
+     {
+      "who": "sikh",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        2.3,
+        1.7
+       ],
+       [
+        -0.35,
+        6.5,
+        1.45
+       ]
+      ],
+      [
+       1,
+       [
+        2.1,
+        2.9,
+        1.65
+       ],
+       [
+        -0.35,
+        6.5,
+        1.45
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "TREATY OF AMRITSAR",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.142,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "1809",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.42,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s08.wav"
+  },
+  {
+   "id": "s09",
+   "line": "Mysore. The Wodeyar kings lost control to their own general, Haidar Ali. He and his son, Tipu Sultan, fought the British again and again.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "smoke",
+    "build": [
+     [
+      "palms",
+      9,
+      -46,
+      46,
+      48,
+      80
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "mysore",
+       "mysore2"
+      ],
+      "do": "aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.5,
+       4.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": [
+       "mysore",
+       "mysore2"
+      ],
+      "do": "kneel_aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       9,
+       1,
+       1.0,
+       1.2,
+       -1.0,
+       5.0
+      ],
+      "spread": 0
+     },
+     {
+      "who": "redcoat",
+      "do": "aim",
+      "hold": "musket",
+      "rate": 0.4,
+      "grid": [
+       13,
+       2,
+       1.0,
+       1.2,
+       0,
+       26
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "volley": [
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.1,
+      "n": 5,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.45,
+      "n": 5,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -5.5,
+       2.5
+      ],
+      "y": 4.4,
+      "t": 0.8,
+      "n": 5,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -6,
+       6
+      ],
+      "y": 25.4,
+      "dir": -1,
+      "t": 0.22,
+      "n": 6,
+      "size": 0.5
+     },
+     {
+      "x": [
+       -6,
+       6
+      ],
+      "y": 25.4,
+      "dir": -1,
+      "t": 0.5700000000000001,
+      "n": 6,
+      "size": 0.5
+     }
+    ],
+    "dust": [
+     [
+      0,
+      24,
+      0.2,
+      14,
+      15,
+      8,
+      1.0,
+      2.0
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      9,
+      0.6,
+      7,
+      10,
+      3,
+      1.2,
+      1.5
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        4.6,
+        0.4,
+        1.9
+       ],
+       [
+        -2.5,
+        13,
+        1.3
+       ]
+      ],
+      [
+       1,
+       [
+        4.1,
+        1.6,
+        1.8
+       ],
+       [
+        -2.0,
+        14,
+        1.3
+       ]
+      ]
+     ],
+     "lens": 27,
+     "shake": 0.06
+    },
+    "actors": [
+     {
+      "who": "sultan",
+      "at": [
+       3.0,
+       5.4
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "cheer",
+        0.7
+       ],
+       [
+        0.5,
+        "point",
+        0.6
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "texts": [
+     {
+      "text": "MYSORE",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.425,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "HAIDAR ALI AND TIPU",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.134,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.5
+     }
+    ]
+   },
+   "audio": "voice/s09.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.1,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.45,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.8,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.22,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.57,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "line": "In the far south, Martanda Varma built Travancore, from Kanyakumari to Cochin, and drilled his army in the Western way.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "day",
+    "build": [
+     [
+      "palms",
+      14,
+      -26,
+      26,
+      18,
+      50
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "nayar",
+       "nayar"
+      ],
+      "do": "march",
+      "hold": "musket_up",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "raja",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "texts": [
+     {
+      "text": "TRAVANCORE",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.255,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "MARTANDA VARMA",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.182,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s10.wav"
+  },
+  {
+   "id": "s11",
+   "line": "The Rajputs, led by Ajit Singh and Jai Singh, tried to break free too. And Afghans carved out Rohilkhand and Farrukhabad.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "noble3",
+      "at": [
+       -0.95,
+       4.4
+      ],
+      "turn": -78,
+      "play": [
+       [
+        0,
+        "talk",
+        0.8
+       ],
+       [
+        0.5,
+        "point",
+        0.8
+       ]
+      ]
+     },
+     {
+      "who": "noble",
+      "at": [
+       0.95,
+       4.4
+      ],
+      "turn": 78,
+      "play": [
+       [
+        0,
+        "point",
+        0.8
+       ],
+       [
+        0.5,
+        "talk",
+        0.8
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "maratha",
+       "maratha2",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.4,
+      "spots": [
+       [
+        -2.2,
+        5.8,
+        -70
+       ],
+       [
+        -2.8,
+        4.4,
+        -80
+       ],
+       [
+        -2.5,
+        3.1,
+        -70
+       ],
+       [
+        2.2,
+        5.8,
+        70
+       ],
+       [
+        2.8,
+        4.4,
+        80
+       ],
+       [
+        2.5,
+        3.1,
+        70
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        0.5,
+        -1.4,
+        1.75
+       ],
+       [
+        0,
+        6.5,
+        1.7
+       ]
+      ],
+      [
+       1,
+       [
+        -0.2,
+        0.1,
+        1.7
+       ],
+       [
+        0,
+        6.5,
+        1.65
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "RAJPUTS",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.364,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "ROHILKHAND",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.255,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.6
+     }
+    ]
+   },
+   "audio": "voice/s11.wav"
+  },
+  {
+   "id": "s12",
+   "line": "For the exam. Bharatpur, Suraj Mal. Punjab, Ranjit Singh. Mysore, Haidar Ali. Travancore, Martanda Varma.",
+   "hold": 1.8,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "dusk",
+    "build": [
+     [
+      "palms",
+      10,
+      -30,
+      30,
+      26,
+      60
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sikh",
+       "sikh2"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "riders": [
+     {
+      "at": [
+       3.4,
+       15.0
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       18.4
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       3.4,
+       21.8
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       25.2
+      ],
+      "turn": 180,
+      "v": 1.3
+     }
+    ],
+    "texts": [
+     {
+      "text": "BHARATPUR: SURAJ MAL",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.128,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.05
+     },
+     {
+      "text": "PUNJAB: RANJIT SINGH",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.128,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.2
+     },
+     {
+      "text": "MYSORE: HAIDAR ALI",
+      "at": [
+       0,
+       0.67
+      ],
+      "size": 0.142,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.35
+     },
+     {
+      "text": "TRAVANCORE: M. VARMA",
+      "at": [
+       0,
+       0.57
+      ],
+      "size": 0.128,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.49999999999999994
+     }
+    ]
+   },
+   "audio": "voice/s12.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "A Brief History of Modern India (Rajiv Ahir), chapter 4",
+   "url": ""
+  },
+  {
+   "title": "Suraj Mal",
+   "url": "https://en.wikipedia.org/wiki/Suraj_Mal"
+  },
+  {
+   "title": "Ranjit Singh",
+   "url": "https://en.wikipedia.org/wiki/Ranjit_Singh"
+  },
+  {
+   "title": "Marthanda Varma",
+   "url": "https://en.wikipedia.org/wiki/Marthanda_Varma"
+  }
+ ],
+ "tags": [
+  "Suraj Mal",
+  "Ranjit Singh",
+  "12 misls",
+  "Haidar Ali",
+  "Martanda Varma",
+  "UPSC Prelims",
+  "Modern Indian History",
+  "UPSC history",
+  "SSC history"
+ ]
+}

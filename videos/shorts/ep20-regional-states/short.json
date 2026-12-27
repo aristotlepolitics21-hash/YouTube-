@@ -1,0 +1,2583 @@
+{
+ "title": "Hyderabad, Bengal and Awadh: Governors Who Became Kings | Modern Indian History Ep. 20",
+ "slug": "ep20-regional-states",
+ "description": "The three kinds of eighteenth-century states, and how Nizam-ul-Mulk, Murshid Quli Khan and Saadat Khan founded Hyderabad, Bengal and Awadh. For UPSC Prelims and Mains. A dramatised 3D film.",
+ "render": {
+  "width": 540,
+  "height": 960,
+  "samples": 6,
+  "fps": 12
+ },
+ "output_fps": 24,
+ "voice": {
+  "piper_voice": "en_US-ryan-high",
+  "length_scale": 1.0,
+  "sentence_silence": 0.25,
+  "pronunciations": {}
+ },
+ "music_mood": "epic",
+ "shots": [
+  {
+   "id": "s01",
+   "line": "Three governors. Sent by the Mughals to collect taxes. They stayed, and became kings in all but name.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "late",
+    "build": [
+     [
+      "gate",
+      0,
+      34,
+      1.0,
+      0
+     ],
+     [
+      "town",
+      -34,
+      36,
+      36,
+      4
+     ],
+     [
+      "town",
+      34,
+      36,
+      36,
+      4
+     ],
+     [
+      "trees",
+      [
+       -13,
+       24,
+       1.1
+      ]
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sowar",
+       "sowar2",
+       "noble"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "nawab",
+      "at": [
+       0.9,
+       5.6
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "walk",
+        1.0,
+        [
+         0.9,
+         -1.4
+        ]
+       ]
+      ],
+      "hold": "sword"
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "riders": [
+     {
+      "at": [
+       3.4,
+       15.0
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       18.4
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       3.4,
+       21.8
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       25.2
+      ],
+      "turn": 180,
+      "v": 1.3
+     }
+    ],
+    "texts": [
+     {
+      "text": "GOVERNORS TO KINGS",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.142,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s01.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "line": "First, learn the three kinds of new states. Successor states: Hyderabad, Bengal and Awadh. These were Mughal provinces that broke away.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "room",
+    "style": "white",
+    "light": "late",
+    "build": [
+     [
+      "table",
+      0,
+      3.2,
+      0
+     ]
+    ],
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.98,
+       4.35
+      ],
+      "turn": 168.24,
+      "play": [
+       [
+        0,
+        "talk",
+        0.5
+       ],
+       [
+        0.5,
+        "point",
+        0.6
+       ]
+      ]
+     },
+     {
+      "who": "noble2",
+      "at": [
+       0.0,
+       4.47
+      ],
+      "turn": 180.0,
+      "play": [
+       [
+        0,
+        "read",
+        0.5
+       ]
+      ],
+      "hold": "scroll"
+     },
+     {
+      "who": "noble3",
+      "at": [
+       0.98,
+       4.35
+      ],
+      "turn": 191.76,
+      "play": [
+       [
+        0,
+        "talk",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "clerk",
+      "at": [
+       -1.35,
+       1.95
+      ],
+      "turn": 21.6,
+      "play": [
+       [
+        0,
+        "idle",
+        0.6
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.7,
+        -3.0,
+        1.75
+       ],
+       [
+        -0.1,
+        4,
+        1.45
+       ]
+      ],
+      [
+       1,
+       [
+        1.2,
+        -1.4,
+        1.7
+       ],
+       [
+        0,
+        4,
+        1.4
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "texts": [
+     {
+      "text": "SUCCESSOR STATES",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "HYDERABAD BENGAL AWADH",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.116,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s02.wav"
+  },
+  {
+   "id": "s03",
+   "line": "Independent kingdoms: Mysore, Kerala and the Rajput states. And new states, built by rebels: the Marathas, the Sikhs and the Jats.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "cloud",
+    "build": [
+     [
+      "palms",
+      6,
+      -44,
+      44,
+      60,
+      90
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "maratha",
+       "maratha2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 26,
+      "box": [
+       -9,
+       9,
+       -3,
+       9
+      ],
+      "to": [
+       0,
+       30
+      ],
+      "pull": 0.2,
+      "line": 16.4,
+      "rate": 0.95,
+      "gap": 1.15
+     },
+     {
+      "who": [
+       "sowar",
+       "sowar2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 34,
+      "box": [
+       -12,
+       12,
+       21,
+       36
+      ],
+      "to": [
+       0,
+       0
+      ],
+      "pull": 0.2,
+      "line": 18.4,
+      "rate": 0.95,
+      "gap": 1.15
+     }
+    ],
+    "riders": [
+     {
+      "at": [
+       -7,
+       -3
+      ],
+      "turn": 0,
+      "v": 1.2,
+      "mount": "elephant"
+     },
+     {
+      "at": [
+       8,
+       34
+      ],
+      "turn": 180,
+      "v": 1.2,
+      "mount": "elephant"
+     }
+    ],
+    "dust": [
+     [
+      0,
+      16,
+      0.2,
+      18,
+      14,
+      9,
+      0.9,
+      1.9
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      34,
+      0.6,
+      7,
+      16,
+      4,
+      2,
+      2
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -10,
+        6,
+        4.6
+       ],
+       [
+        1,
+        19,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        -7.5,
+        8,
+        3.6
+       ],
+       [
+        1,
+        18,
+        1.2
+       ]
+      ]
+     ],
+     "lens": 25,
+     "shake": 0.08
+    },
+    "guns": [
+     [
+      -14,
+      42,
+      1.4,
+      0.2,
+      -1,
+      0.1,
+      1.3
+     ],
+     [
+      13,
+      44,
+      1.4,
+      -0.2,
+      -1,
+      0.34,
+      1.3
+     ],
+     [
+      -9,
+      45,
+      1.4,
+      0.1,
+      -1,
+      0.62,
+      1.2
+     ]
+    ],
+    "texts": [
+     {
+      "text": "INDEPENDENT KINGDOMS",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.128,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.08
+     },
+     {
+      "text": "NEW STATES: REBELS",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.142,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.5
+     }
+    ]
+   },
+   "audio": "voice/s03.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.1,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.34,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.62,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "line": "Hyderabad. Its founder was Kilich Khan, better known as Nizam-ul-Mulk. He walked out on a weak court in Delhi, and went south.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "emperor",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.18,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 104,
+          "L": 30
+         },
+         "elbow": {
+          "R": 12,
+          "L": 60
+         },
+         "out": {
+          "R": 8,
+          "L": 10
+         },
+         "grip": {
+          "R": 40,
+          "L": 70
+         },
+         "bend": 12,
+         "nod": 4
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "noble2",
+      "at": [
+       -0.2,
+       4.6
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.9
+       ],
+       [
+        0.34,
+        "idle",
+        0.5
+       ],
+       [
+        0.55,
+        "walk",
+        1.0,
+        [
+         -1.2,
+         0.6
+        ]
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble2",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        2.75,
+        3.1,
+        74
+       ],
+       [
+        3.1,
+        2.0,
+        78
+       ],
+       [
+        -2.8,
+        0.8,
+        -82
+       ],
+       [
+        2.8,
+        0.8,
+        82
+       ]
+      ]
+     },
+     {
+      "who": "sowar",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.5,
+        -3.4,
+        1.9
+       ],
+       [
+        0,
+        7,
+        1.8
+       ]
+      ],
+      [
+       1,
+       [
+        1.0,
+        -1.2,
+        1.75
+       ],
+       [
+        0,
+        7,
+        1.6
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "HYDERABAD",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.283,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "NIZAM-UL-MULK",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.196,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s04.wav"
+  },
+  {
+   "id": "s05",
+   "line": "The emperor sent Mubariz Khan to replace him. In seventeen twenty-four, at Shakr-Kheda, the Nizam beat him, and killed him.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "smoke",
+    "build": [
+     [
+      "palms",
+      6,
+      -44,
+      44,
+      60,
+      90
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sowar",
+       "sowar2"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 26,
+      "box": [
+       -9,
+       9,
+       -3,
+       9
+      ],
+      "to": [
+       0,
+       30
+      ],
+      "pull": 0.2,
+      "line": 16.4,
+      "rate": 0.95,
+      "gap": 1.15
+     },
+     {
+      "who": [
+       "noble2",
+       "noble3",
+       "sowar"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 34,
+      "box": [
+       -12,
+       12,
+       21,
+       36
+      ],
+      "to": [
+       0,
+       0
+      ],
+      "pull": 0.2,
+      "line": 18.4,
+      "rate": 0.95,
+      "gap": 1.15
+     }
+    ],
+    "riders": [
+     {
+      "at": [
+       -7,
+       -3
+      ],
+      "turn": 0,
+      "v": 1.2,
+      "mount": "elephant"
+     },
+     {
+      "at": [
+       8,
+       34
+      ],
+      "turn": 180,
+      "v": 1.2,
+      "mount": "elephant"
+     },
+     {
+      "at": [
+       4.5,
+       34
+      ],
+      "turn": 180,
+      "v": 4.2
+     },
+     {
+      "at": [
+       -6.3,
+       37
+      ],
+      "turn": 180,
+      "v": 4.2
+     },
+     {
+      "at": [
+       8.1,
+       40
+      ],
+      "turn": 180,
+      "v": 4.2
+     },
+     {
+      "at": [
+       -9.9,
+       43
+      ],
+      "turn": 180,
+      "v": 4.2
+     }
+    ],
+    "dust": [
+     [
+      0,
+      16,
+      0.2,
+      18,
+      14,
+      9,
+      0.9,
+      1.9
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      34,
+      0.6,
+      7,
+      16,
+      4,
+      2,
+      2
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        3.4,
+        -7.0,
+        2.6
+       ],
+       [
+        0,
+        17,
+        1.5
+       ]
+      ],
+      [
+       1,
+       [
+        1.4,
+        10.0,
+        2.0
+       ],
+       [
+        0,
+        18,
+        1.2
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.09
+    },
+    "guns": [
+     [
+      -14,
+      42,
+      1.4,
+      0.2,
+      -1,
+      0.1,
+      1.3
+     ],
+     [
+      13,
+      44,
+      1.4,
+      -0.2,
+      -1,
+      0.34,
+      1.3
+     ],
+     [
+      -9,
+      45,
+      1.4,
+      0.1,
+      -1,
+      0.62,
+      1.2
+     ]
+    ],
+    "texts": [
+     {
+      "text": "SHAKR-KHEDA 1724",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s05.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.1,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.34,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.62,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "line": "A year later he was viceroy of the Deccan, with a new title: Asaf Jah.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "nawab",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.35,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 44,
+          "L": 26
+         },
+         "elbow": {
+          "R": 22,
+          "L": 50
+         },
+         "roll": {
+          "R": 20,
+          "L": 14
+         },
+         "out": {
+          "R": 34,
+          "L": 8
+         },
+         "grip": {
+          "R": 6,
+          "L": 30
+         },
+         "bend": 7,
+         "nod": 7
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "noble",
+      "at": [
+       -0.15,
+       4.9
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.7
+       ],
+       [
+        0.55,
+        "present",
+        0.5
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble2",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        3.1,
+        2.0,
+        78
+       ],
+       [
+        -2.8,
+        0.8,
+        -82
+       ],
+       [
+        2.8,
+        0.8,
+        82
+       ]
+      ]
+     },
+     {
+      "who": "sowar",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        1.25,
+        3.3,
+        1.65
+       ],
+       [
+        0.0,
+        7.9,
+        1.62
+       ]
+      ],
+      [
+       1,
+       [
+        0.95,
+        4.1,
+        1.62
+       ],
+       [
+        0.0,
+        7.9,
+        1.62
+       ]
+      ]
+     ],
+     "lens": 33
+    },
+    "texts": [
+     {
+      "text": "ASAF JAH",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.319,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "1725",
+      "at": [
+       0,
+       0.76
+      ],
+      "size": 0.42,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s06.wav"
+  },
+  {
+   "id": "s07",
+   "line": "Bengal. Murshid Quli Khan became governor in seventeen seventeen. He raised the revenue, and made Bengal the richest province of all.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "late",
+    "build": [
+     [
+      "sacks",
+      [
+       -0.35,
+       2.3,
+       0.36
+      ],
+      [
+       0.5,
+       2.05,
+       0.33,
+       "ginger"
+      ],
+      [
+       1.3,
+       2.35,
+       0.34
+      ]
+     ],
+     [
+      "palms",
+      [
+       -12,
+       20,
+       10
+      ],
+      [
+       12,
+       22,
+       11
+      ],
+      [
+       -18,
+       26,
+       9
+      ],
+      [
+       17,
+       17,
+       9
+      ],
+      [
+       6,
+       28,
+       10
+      ]
+     ],
+     [
+      "goods",
+      [
+       "crate",
+       3.4,
+       6.2,
+       20
+      ],
+      [
+       "barrels",
+       -4.0,
+       6.4,
+       0
+      ]
+     ],
+     [
+      "shed",
+      0,
+      10,
+      15,
+      6,
+      3.3,
+      0,
+      1
+     ]
+    ],
+    "actors": [
+     {
+      "who": "clerk",
+      "at": [
+       0.95,
+       3.4
+      ],
+      "turn": 78,
+      "play": [
+       [
+        0,
+        "talk",
+        0.6
+       ],
+       [
+        0.5,
+        "present",
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "malabar",
+      "at": [
+       -0.75,
+       3.5
+      ],
+      "turn": -82,
+      "play": [
+       [
+        0,
+        "present",
+        0.4
+       ],
+       [
+        0.45,
+        "talk",
+        0.7
+       ]
+      ]
+     },
+     {
+      "who": "noble3",
+      "at": [
+       1.9,
+       4.4
+      ],
+      "turn": 110,
+      "play": [
+       [
+        0,
+        "read",
+        0.4
+       ]
+      ],
+      "hold": "charter"
+     },
+     {
+      "who": "malabar2",
+      "at": [
+       -1.7,
+       4.6
+      ],
+      "turn": -70,
+      "play": [
+       [
+        0,
+        "idle",
+        0.4
+       ],
+       [
+        0.6,
+        "talk",
+        0.6
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "malabar",
+       "malabar2",
+       "malabar3"
+      ],
+      "do": "walk",
+      "hold": "sack",
+      "rate": 0.9,
+      "spots": [
+       [
+        -6,
+        7.6,
+        -82
+       ],
+       [
+        -9,
+        7.2,
+        -84
+       ],
+       [
+        -3,
+        8.2,
+        -80
+       ],
+       [
+        7,
+        8.8,
+        96
+       ],
+       [
+        4,
+        8.6,
+        92
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        0.5,
+        -2.4,
+        1.75
+       ],
+       [
+        0.0,
+        5,
+        1.55
+       ]
+      ],
+      [
+       1,
+       [
+        0.2,
+        -0.9,
+        1.65
+       ],
+       [
+        0.05,
+        5,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "BENGAL 1717",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.232,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "MURSHID QULI KHAN",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.15,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.3
+     }
+    ]
+   },
+   "audio": "voice/s07.wav"
+  },
+  {
+   "id": "s08",
+   "line": "In seventeen forty, Alivardi Khan, the deputy governor of Bihar, killed the new Nawab, Sarfaraz Khan, at Gheria, and took Bengal for himself.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "soil",
+    "light": "dusk",
+    "build": [
+     [
+      "palms",
+      6,
+      -44,
+      44,
+      60,
+      90
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sowar",
+       "noble"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 26,
+      "box": [
+       -9,
+       9,
+       -3,
+       9
+      ],
+      "to": [
+       0,
+       30
+      ],
+      "pull": 0.2,
+      "line": 16.4,
+      "rate": 0.95,
+      "gap": 1.15
+     },
+     {
+      "who": [
+       "sowar2",
+       "noble3"
+      ],
+      "do": "charge",
+      "hold": "sabre",
+      "n": 34,
+      "box": [
+       -12,
+       12,
+       21,
+       36
+      ],
+      "to": [
+       0,
+       0
+      ],
+      "pull": 0.2,
+      "line": 18.4,
+      "rate": 0.95,
+      "gap": 1.15
+     }
+    ],
+    "riders": [
+     {
+      "at": [
+       -7,
+       -3
+      ],
+      "turn": 0,
+      "v": 1.2,
+      "mount": "elephant"
+     },
+     {
+      "at": [
+       4,
+       27
+      ],
+      "turn": 180,
+      "v": 1.2,
+      "mount": "elephant"
+     },
+     {
+      "at": [
+       4.5,
+       34
+      ],
+      "turn": 180,
+      "v": 4.2
+     },
+     {
+      "at": [
+       -6.3,
+       37
+      ],
+      "turn": 180,
+      "v": 4.2
+     }
+    ],
+    "dust": [
+     [
+      0,
+      16,
+      0.2,
+      18,
+      14,
+      9,
+      0.9,
+      1.9
+     ]
+    ],
+    "smoke": [
+     [
+      0,
+      34,
+      0.6,
+      7,
+      16,
+      4,
+      2,
+      2
+     ]
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        3.4,
+        -7.0,
+        2.6
+       ],
+       [
+        0,
+        17,
+        1.5
+       ]
+      ],
+      [
+       1,
+       [
+        1.4,
+        10.0,
+        2.0
+       ],
+       [
+        0,
+        18,
+        1.2
+       ]
+      ]
+     ],
+     "lens": 26,
+     "shake": 0.09
+    },
+    "guns": [
+     [
+      -14,
+      42,
+      1.4,
+      0.2,
+      -1,
+      0.1,
+      1.3
+     ],
+     [
+      13,
+      44,
+      1.4,
+      -0.2,
+      -1,
+      0.34,
+      1.3
+     ],
+     [
+      -9,
+      45,
+      1.4,
+      0.1,
+      -1,
+      0.62,
+      1.2
+     ]
+    ],
+    "texts": [
+     {
+      "text": "GHERIA 1740",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.232,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "ALIVARDI KHAN",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.196,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s08.wav",
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0.1,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.34,
+     "gain": 0.75
+    },
+    {
+     "type": "thunder",
+     "at": 0.62,
+     "gain": 0.75
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "line": "Awadh. Saadat Khan, also called Burhan-ul-Mulk, was made its governor in seventeen twenty-two.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "noble3",
+      "at": [
+       -0.95,
+       4.4
+      ],
+      "turn": -78,
+      "play": [
+       [
+        0,
+        "talk",
+        0.8
+       ],
+       [
+        0.5,
+        "salaam",
+        0.8
+       ]
+      ]
+     },
+     {
+      "who": "noble",
+      "at": [
+       0.95,
+       4.4
+      ],
+      "turn": 78,
+      "play": [
+       [
+        0,
+        "point",
+        0.8
+       ],
+       [
+        0.5,
+        "talk",
+        0.8
+       ]
+      ]
+     },
+     {
+      "who": "sultan",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ]
+      ],
+      "seat": "throne"
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble2",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.4,
+      "spots": [
+       [
+        -2.2,
+        5.8,
+        -70
+       ],
+       [
+        -2.8,
+        4.4,
+        -80
+       ],
+       [
+        -2.5,
+        3.1,
+        -70
+       ],
+       [
+        2.2,
+        5.8,
+        70
+       ],
+       [
+        2.8,
+        4.4,
+        80
+       ],
+       [
+        2.5,
+        3.1,
+        70
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        0.5,
+        -1.4,
+        1.75
+       ],
+       [
+        0,
+        6.5,
+        1.7
+       ]
+      ],
+      [
+       1,
+       [
+        -0.2,
+        0.1,
+        1.7
+       ],
+       [
+        0,
+        6.5,
+        1.65
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "AWADH 1722",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.255,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "SAADAT KHAN",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.232,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.4
+     }
+    ]
+   },
+   "audio": "voice/s09.wav"
+  },
+  {
+   "id": "s10",
+   "line": "Then came Nadir Shah, demanding a huge payment. Saadat Khan killed himself in seventeen thirty-nine. Safdar Jang followed him.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "nadir",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        "sit"
+       ],
+       [
+        0.18,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 104,
+          "L": 30
+         },
+         "elbow": {
+          "R": 12,
+          "L": 60
+         },
+         "out": {
+          "R": 8,
+          "L": 10
+         },
+         "grip": {
+          "R": 40,
+          "L": 70
+         },
+         "bend": 12,
+         "nod": 4
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "noble3",
+      "at": [
+       0.75,
+       4.3999999999999995
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "talk",
+        0.9
+       ],
+       [
+        0.34,
+        "idle",
+        0.5
+       ],
+       [
+        0.55,
+        "walk",
+        1.0,
+        [
+         1.7,
+         1.4
+        ]
+       ]
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "persian",
+       "persian2"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        2.75,
+        3.1,
+        74
+       ],
+       [
+        3.1,
+        2.0,
+        78
+       ],
+       [
+        2.8,
+        0.8,
+        82
+       ]
+      ]
+     },
+     {
+      "who": "persian",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        -1.9,
+        -0.2,
+        1.15
+       ],
+       [
+        0.1,
+        7.6,
+        1.7
+       ]
+      ],
+      [
+       1,
+       [
+        -1.6,
+        1.0,
+        1.25
+       ],
+       [
+        0.1,
+        7.6,
+        1.65
+       ]
+      ]
+     ],
+     "lens": 28
+    },
+    "texts": [
+     {
+      "text": "1739",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.5,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     },
+     {
+      "text": "SAFDAR JANG",
+      "at": [
+       0,
+       0.76
+      ],
+      "size": 0.232,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.6
+     }
+    ]
+   },
+   "audio": "voice/s10.wav"
+  },
+  {
+   "id": "s11",
+   "line": "But not one of them threw off the emperor's name. They sent him gifts, used his titles, and obeyed nobody. And none could unite India.",
+   "hold": 0.5,
+   "visual": {
+    "type": "scene",
+    "set": "hall",
+    "style": "mughal",
+    "light": "late",
+    "actors": [
+     {
+      "who": "emperor_w",
+      "at": [
+       0,
+       7.75
+      ],
+      "turn": 180,
+      "play": [
+       [
+        0,
+        {
+         "base": "sit",
+         "arm": {
+          "R": 44,
+          "L": 26
+         },
+         "elbow": {
+          "R": 22,
+          "L": 50
+         },
+         "roll": {
+          "R": 20,
+          "L": 14
+         },
+         "out": {
+          "R": 34,
+          "L": 8
+         },
+         "grip": {
+          "R": 6,
+          "L": 30
+         },
+         "bend": 7,
+         "nod": 7
+        }
+       ]
+      ],
+      "seat": "throne"
+     },
+     {
+      "who": "noble",
+      "at": [
+       -0.15,
+       5.55
+      ],
+      "turn": 0,
+      "play": [
+       [
+        0,
+        "present",
+        0.4
+       ],
+       [
+        0.7,
+        "present",
+        0.4
+       ]
+      ],
+      "hold": "scroll"
+     }
+    ],
+    "crowds": [
+     {
+      "who": [
+       "noble",
+       "noble2",
+       "noble3",
+       "clerk"
+      ],
+      "do": "idle",
+      "rate": 0.35,
+      "spots": [
+       [
+        -2.7,
+        5.2,
+        -62
+       ],
+       [
+        -3.0,
+        4.2,
+        -68
+       ],
+       [
+        -2.75,
+        3.1,
+        -74
+       ],
+       [
+        -3.1,
+        2.0,
+        -78
+       ],
+       [
+        2.7,
+        5.2,
+        62
+       ],
+       [
+        3.0,
+        4.2,
+        68
+       ],
+       [
+        -2.8,
+        0.8,
+        -82
+       ]
+      ]
+     },
+     {
+      "who": "sowar",
+      "do": "march_spear",
+      "hold": "spear",
+      "still": 1,
+      "spots": [
+       [
+        -1.75,
+        6.5,
+        180
+       ],
+       [
+        1.75,
+        6.5,
+        180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        2.3,
+        1.7
+       ],
+       [
+        -0.35,
+        6.5,
+        1.45
+       ]
+      ],
+      [
+       1,
+       [
+        2.1,
+        2.9,
+        1.65
+       ],
+       [
+        -0.35,
+        6.5,
+        1.45
+       ]
+      ]
+     ],
+     "lens": 27
+    },
+    "texts": [
+     {
+      "text": "LOYAL IN NAME ONLY",
+      "at": [
+       0,
+       0.86
+      ],
+      "size": 0.142,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.15
+     }
+    ]
+   },
+   "audio": "voice/s11.wav"
+  },
+  {
+   "id": "s12",
+   "line": "For the exam. Bengal, seventeen seventeen, Murshid Quli Khan. Awadh, seventeen twenty-two, Saadat Khan. Hyderabad, seventeen twenty-four, Nizam-ul-Mulk.",
+   "hold": 1.8,
+   "visual": {
+    "type": "scene",
+    "set": "land",
+    "ground": "earth",
+    "light": "dusk",
+    "build": [
+     [
+      "gate",
+      0,
+      34,
+      1.0,
+      0
+     ],
+     [
+      "town",
+      -34,
+      36,
+      36,
+      4
+     ],
+     [
+      "town",
+      34,
+      36,
+      36,
+      4
+     ],
+     [
+      "trees",
+      [
+       -13,
+       24,
+       1.1
+      ]
+     ]
+    ],
+    "crowds": [
+     {
+      "who": [
+       "sowar",
+       "sowar2"
+      ],
+      "do": "march_spear",
+      "hold": "spear",
+      "grid": [
+       4,
+       7,
+       1.0,
+       -1.45,
+       -0.6,
+       7.5
+      ],
+      "turn": 180,
+      "spread": 0
+     }
+    ],
+    "dust": [
+     [
+      0,
+      14,
+      0.1,
+      12,
+      6,
+      10,
+      0.5,
+      1.0
+     ]
+    ],
+    "actors": [],
+    "camera": {
+     "keys": [
+      [
+       0,
+       [
+        2.5,
+        -1.8,
+        1.35
+       ],
+       [
+        -0.7,
+        10,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        2.7,
+        -2.4,
+        1.45
+       ],
+       [
+        -0.9,
+        9,
+        1.5
+       ]
+      ]
+     ],
+     "lens": 26
+    },
+    "riders": [
+     {
+      "at": [
+       3.4,
+       15.0
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       5.1,
+       18.4
+      ],
+      "turn": 180,
+      "v": 1.3
+     },
+     {
+      "at": [
+       3.4,
+       21.8
+      ],
+      "turn": 180,
+      "v": 1.3
+     }
+    ],
+    "texts": [
+     {
+      "text": "SUCCESSOR STATES",
+      "at": [
+       0,
+       0.88
+      ],
+      "size": 0.159,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.05
+     },
+     {
+      "text": "1717 BENGAL: MURSHID QULI",
+      "at": [
+       0,
+       0.77
+      ],
+      "size": 0.102,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.2
+     },
+     {
+      "text": "1722 AWADH: SAADAT KHAN",
+      "at": [
+       0,
+       0.67
+      ],
+      "size": 0.111,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.35
+     },
+     {
+      "text": "1724 HYDERABAD: NIZAM",
+      "at": [
+       0,
+       0.57
+      ],
+      "size": 0.121,
+      "color": [
+       1,
+       0.55,
+       0.06
+      ],
+      "pop": 0.49999999999999994
+     }
+    ]
+   },
+   "audio": "voice/s12.wav",
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "A Brief History of Modern India (Rajiv Ahir), chapter 4",
+   "url": ""
+  },
+  {
+   "title": "Nizam-ul-Mulk, Asaf Jah I",
+   "url": "https://en.wikipedia.org/wiki/Nizam-ul-Mulk,_Asaf_Jah_I"
+  },
+  {
+   "title": "Murshid Quli Khan",
+   "url": "https://en.wikipedia.org/wiki/Murshid_Quli_Khan"
+  },
+  {
+   "title": "Saadat Ali Khan I",
+   "url": "https://en.wikipedia.org/wiki/Saadat_Ali_Khan_I"
+  }
+ ],
+ "tags": [
+  "Successor states",
+  "Nizam-ul-Mulk",
+  "Murshid Quli Khan",
+  "Saadat Khan",
+  "Awadh",
+  "UPSC Prelims",
+  "Modern Indian History",
+  "UPSC history",
+  "SSC history"
+ ]
+}

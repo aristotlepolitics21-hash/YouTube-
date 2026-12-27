@@ -89,6 +89,11 @@ WARDROBE = {   # name: (outfit, coat, sash, turban, trouser, cap, skin)
     "persian2": ("ottoman", (0.10, 0.09, 0.07), (0.32, 0.05, 0.02), (0.42, 0.05, 0.03), None, None, A.OLIVE),
     "afghan": ("arab", (0.16, 0.10, 0.05), (0.05, 0.05, 0.05), (0.10, 0.10, 0.11), None, None, A.OLIVE),
     "afghan2": ("arab", (0.07, 0.08, 0.06), (0.30, 0.06, 0.03), (0.50, 0.45, 0.36), None, None, A.OLIVE),
+    "sikh": ("arab", (0.03, 0.06, 0.17), (0.52, 0.30, 0.03), (0.04, 0.07, 0.20), None, None, (0.30, 0.15, 0.085)),
+    "sikh2": ("arab", (0.58, 0.53, 0.42), (0.05, 0.08, 0.20), (0.50, 0.24, 0.02), None, None, (0.30, 0.15, 0.085)),
+    "ranjit": ("arab", (0.56, 0.36, 0.06), (0.30, 0.02, 0.02), (0.52, 0.10, 0.03), None, None, (0.30, 0.15, 0.085)),
+    "mysore": ("mughal", (0.10, 0.05, 0.16), (0.52, 0.36, 0.06), (0.45, 0.05, 0.03), CREAM, None, A.BROWN),
+    "mysore2": ("mughal", (0.46, 0.28, 0.05), (0.10, 0.05, 0.16), (0.45, 0.05, 0.03), CREAM, None, A.BROWN),
     # Europe 1600-1690
     "en_blue": ("cavalier", (0.02, 0.035, 0.09), (0.03, 0.025, 0.03), CREAM, (0.10, 0.07, 0.05), (0.025, 0.02, 0.02), A.FAIR),
     "en_red": ("cavalier", (0.12, 0.008, 0.008), (0.04, 0.03, 0.03), CREAM, (0.10, 0.07, 0.05), (0.03, 0.02, 0.02), A.FAIR),
@@ -480,6 +485,48 @@ def p_trees(cx, a):
             o = kit.sph("crown", (x + rng.uniform(-1.9, 1.9) * s, y + rng.uniform(-1.9, 1.9) * s, z + (4.0 + rng.uniform(-0.6, 1.5)) * s), r, leaf, scale=(1, 1, 0.75))
             d = o.modifiers.new("d", "DISPLACE")
             d.texture, d.strength, d.texture_coords = tex, 0.9 * s, "GLOBAL"
+
+
+def p_yantra(cx, a):
+    """[x, y, scale, turn]: a great masonry sundial, a stair-backed wall between two marble quadrants."""
+    x, y, s, turn = (*a, *(0, 22, 1, 0)[len(a):])
+    q = group("yantra", x, y, cx.z(x, y), turn)
+    me = bpy.data.meshes.new("gnomon")
+    w, n, h = 0.9 * s, 12 * s, 9.5 * s
+    me.from_pydata([(sd * w, py, pz) for sd in (-1, 1) for py, pz in ((0, 0), (n, 0), (n, h))], [], [(0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (0, 3, 5, 2)])
+    me.materials.append(mat("tiles_red"))
+    link("gnomon", me, q)
+    for k in range(22):                                # the stair runs up the slope
+        block("step", (0, (k + 0.6) / 22 * n, (k + 0.6) / 22 * h + 0.05 * s), (1.0 * s, n / 24, 0.32 * s), mat("lime"), 0.01, q)
+    kit.cyl("kiosk", (0, n * 0.95, h + 0.9 * s), 0.8 * s, 1.8 * s, mat("lime"), parent=q, verts=8)
+    kit.sph("dome", (0, n * 0.95, h + 1.8 * s), 0.95 * s, mat("lime")).parent = q
+    for sd in (-1, 1):                                 # quarter circles that catch the shadow
+        for k in range(16):
+            t = R(3 + 87 * k / 15)
+            o = block("quadrant", (sd * (w + 5.4 * s * math.sin(t)), n * 0.45, 5.7 * s - 5.4 * s * math.cos(t)), (0.72 * s, 2.0 * s, 0.35 * s), mat("marble"), 0.01, q)
+            o.rotation_euler.y = -sd * t
+        block("pier", (sd * (w + 5.5 * s), n * 0.45, 2.7 * s), (0.7 * s, 1.6 * s, 5.4 * s), mat("tiles_red"), 0.03, q)
+
+
+def p_loom(cx, a):
+    """[[x, y, turn], ...]: a handloom with a white warp and a roll of finished cloth."""
+    for x, y, t in a:
+        q = group("loom", x, y, cx.z(x, y), t)
+        for u in (-0.75, 0.75):
+            for v, hh in ((-0.7, 0.75), (0.9, 1.9)):
+                block("post", (u, v, hh / 2), (0.09, 0.09, hh), mat("teak"), 0.01, q)
+            block("side", (u, 0.1, 0.62), (0.07, 1.7, 0.08), mat("teak"), 0.01, q)
+        for v, zz in ((-0.7, 0.70), (0.9, 1.85), (0.9, 0.66)):
+            kit.cyl("beam", (0, v, zz), 0.06, 1.6, mat("teak"), parent=q, verts=12).rotation_euler.y = R(90)
+        block("warp", (0, 0.1, 0.70), (1.25, 1.6, 0.012), mat("canvas"), 0.002, q)
+        kit.cyl("roll", (0, -0.7, 0.66), 0.13, 1.28, mat("canvas"), parent=q, verts=18).rotation_euler.y = R(90)
+        reed = kit.empty("reed")                       # the swinging comb that beats the weft home
+        reed.parent = q
+        for zz in (-0.16, 0.22):
+            block("rail", (0, 0, zz), (1.4, 0.05, 0.06), mat("teak"), 0.01, reed)
+        for k in range(20):
+            block("dent", ((k - 9.5) * 0.068, 0, 0.03), (0.012, 0.02, 0.36), mat("teak"), 0.001, reed)
+        TICKS.append(lambda f, o=reed, ph=x: setattr(o, "location", (0, 0.10 + 0.24 * math.sin(f / cx.fps * 5 + ph), 0.86)))
 
 
 PIECES = {k[2:]: v for k, v in list(globals().items()) if k.startswith("p_")}
