@@ -462,9 +462,9 @@ def stack_titles(texts: list[dict]) -> list[tuple[int, int, int]]:
         size = min(t["size"] * 648, 1550 / len(t["text"]))
         half = 0.30 * size                              # half the height of a capital
         top, base = above.get(round(x), (0, 60))
-        if y >= top:                                    # listed from the top down
-            y = max(y, base + half)
-            above[round(x)] = (y, y + half + 30)
+        if y >= top:                                    # listed from the top down; compare with where the last one was asked for
+            top, y = y, max(y, base + half)
+            above[round(x)] = (top, y + half + 30)
         out.append((round(x), round(y), round(size)))
     return out
 
