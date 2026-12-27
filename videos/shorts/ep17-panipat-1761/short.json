@@ -797,18 +797,32 @@
     ],
     "texts": [
      {
-      "text": "SADASHIVRAO BHAU",
+      "text": "ABDALI RETURNS",
       "at": [
        0,
-       0.86
+       0.88
       ],
-      "size": 0.159,
+      "size": 0.182,
       "color": [
        1,
        0.55,
        0.06
       ],
       "pop": 0.15
+     },
+     {
+      "text": "v SADASHIVRAO BHAU",
+      "at": [
+       0,
+       0.76
+      ],
+      "size": 0.142,
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "pop": 0.72
      }
     ]
    },
