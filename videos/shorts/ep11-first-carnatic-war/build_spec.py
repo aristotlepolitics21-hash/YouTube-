@@ -12,7 +12,7 @@ escape = {"type": "scene", "set": "land", "ground": "paving", "light": "night", 
 SHOTS = [
     ("The seventeen forties. In Europe, Britain and France are at war.", 0.5, lines("redcoat", ["whitecoat"], far_do="aim", officer="red_officer", ground="grass", light="cloud", rows=3), [T("FIRST", 0.88, 0.45), T("CARNATIC WAR", 0.75, 0.4, pop=0.3)]),
     ("In India, their trading posts sit on the same coast. English Madras, and French Pondicherry.", 0.4, raising("france", ["whitecoat"], ("france", "white"), "fr_officer", light="day"), [T("MADRAS", 0.88, 0.32), T("PONDICHERRY", 0.77, 0.32, WHITE, 0.4)]),
-    ("In seventeen forty-five, the English navy strikes first, against French ships.", 0.5, seafight("england", "france", light="late", view=1), [T("1745", 0.86, 0.6)]),
+    ("In seventeen forty-five, the English navy strikes first, against French ships.", 0.5, seafight("england", "france", light="late", view=0), [T("1745", 0.86, 0.6)]),
     ("Dupleix calls for help. La Bourdonnais sails in from Mauritius with a fleet.", 0.4, sail("france", ("great", "galleon"), light="day", view=0), [T("LA BOURDONNAIS", 0.86, 0.34)]),
     ("In September seventeen forty-six, the French shell Madras until it gives up.", 0.6, fight((["whitecoat"], "musket_up"), (["redcoat"], "musket_up"), ("company", "white"), light="smoke"), [T("MADRAS FALLS", 0.86, 0.36), T("1746", 0.73, 0.45, WHITE, 0.35)]),
     ("That night... no, a few nights later, a young English clerk slips out in disguise. His name is Robert Clive.", 0.5, escape, [T("ROBERT CLIVE", 0.86, 0.38)]),
