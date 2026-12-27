@@ -26,5 +26,5 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """+"\n".join(E)+"\n")
 L=subprocess.run(["ffmpeg","-hide_banner","-i",src,"-af","loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-vn","-f","null","-"],capture_output=True,text=True).stderr; m=json.loads(L[L.rindex("{"):])
 af=f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']},aresample=48000"
-vf=f"scale=1080:1920:flags=lanczos,unsharp=5:5:.45:5:5:0,vignette=PI/7,ass={ass}:fontsdir={H}/../submarine/fonts,format=yuv420p"
+vf=f"scale=1080:1920:flags=lanczos,unsharp=5:5:.45:5:5:0,ass={ass}:fontsdir={H}/../submarine/fonts,format=yuv420p"
 subprocess.run(["ffmpeg","-v","error","-y","-framerate","24","-i",fr+"/%05d.jpg","-i",src,"-map","0:v","-map","1:a","-vf",vf,"-af",af,"-c:v","libx264","-preset",os.environ.get("PRESET","slow"),"-crf","17","-c:a","aac","-b:a","192k","-t","38","-movflags","+faststart",out],check=True)
