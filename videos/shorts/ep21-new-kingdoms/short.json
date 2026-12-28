@@ -611,10 +611,10 @@
     "riders": [
      {
       "at": [
-       -7,
-       3
+       8,
+       30
       ],
-      "turn": 0,
+      "turn": 180,
       "v": 1.2,
       "mount": "elephant"
      }

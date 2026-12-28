@@ -17,7 +17,7 @@ SHOTS = [
     ("Seventeen nineteen. Farrukhsiyar is dragged out, blinded, and killed. The first Mughal emperor murdered by his own nobles.", 0.6, seized("emperor"), [T("1719", 0.86, 0.6)]),
     ("The brothers crown Rafi-ud-Darajat, then Rafi-ud-Daula. Both are dead within the year.", 0.5, audience("nawab", "noble2", "talk", "low", more=("noble3",)), [T("RAFI-UD-DARAJAT", 0.88, 0.32), T("RAFI-UD-DAULA", 0.77, 0.32, WHITE, 0.4)]),
     ("Next comes Muhammad Shah, called Rangila, the pleasure lover. But this puppet bites back.", 0.5, audience("sultan", "noble2", "angry", "king"), [T("MUHAMMAD SHAH", 0.88, 0.36), T("RANGILA", 0.76, 0.36, WHITE, 0.4)]),
-    ("With Nizam-ul-Mulk and other nobles, he breaks the Sayyids by seventeen twenty.", 0.5, melee(["sowar", "noble"], ["sowar2"], view=1, light="late"), [T("SAYYIDS FALL 1720", 0.86, 0.34)]),
+    ("With Nizam-ul-Mulk and other nobles, he breaks the Sayyids by seventeen twenty.", 0.5, melee(["sowar", "noble"], ["sowar2"], view=1, light="late", elephants=((-7, -3, 0), (8, 34, 180))), [T("SAYYIDS FALL 1720", 0.86, 0.34)]),
     ("Remember the order. Bahadur, Jahandar, Farrukhsiyar, the two Rafis, then Muhammad Shah. Six emperors, in twelve years.", 1.8, march(["sowar", "sowar2", "noble"], "spear", light="dusk", do="march_spear", build=palace, riders=2), [T("UPSC: IN ORDER", 0.90, 0.32, WHITE, 0.05), T("1 BAHADUR SHAH I", 0.81, 0.23, pop=0.18), T("2 JAHANDAR SHAH", 0.74, 0.23, pop=0.26), T("3 FARRUKHSIYAR", 0.67, 0.23, pop=0.34), T("4-5 THE TWO RAFIS", 0.60, 0.23, pop=0.44), T("6 MUHAMMAD SHAH", 0.53, 0.23, pop=0.54)]),
 ]
 if __name__ == "__main__":

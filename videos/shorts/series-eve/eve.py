@@ -8,8 +8,10 @@ from kit import *  # noqa: E402,F403
 BOOK = {"title": "A Brief History of Modern India (Rajiv Ahir), chapter 4", "url": ""}
 
 
-def melee(a, b, ah="sabre", bh="sabre", light="smoke", ground="soil", view=0, elephants=((-7, -3, 0), (8, 34, 180)), horses=0, build=None, n=26, guns=True, **kw):
+def melee(a, b, ah="sabre", bh="sabre", light="smoke", ground="soil", view=0, elephants=None, horses=0, build=None, n=26, guns=True, **kw):
     """Two armies run into each other. a comes from behind the camera, b comes toward it."""
+    if elephants is None:  # in view 1 the camera stands where the near elephant would walk
+        elephants = ((8, 34, 180),) if view else ((-7, -3, 0), (8, 34, 180))
     v = {"type": "scene", "set": "land", "ground": ground, "light": light, "build": build or [["palms", 6, -44, 44, 60, 90]],
          "crowds": [{"who": a, "do": "charge", "hold": ah, "n": n, "box": [-9, 9, -3, 9], "to": [0, 30], "pull": 0.2, "line": 16.4, "rate": 0.95, "gap": 1.15},
                     {"who": b, "do": "charge", "hold": bh, "n": n + 8, "box": [-12, 12, 21, 36], "to": [0, 0], "pull": 0.2, "line": 18.4, "rate": 0.95, "gap": 1.15}],
