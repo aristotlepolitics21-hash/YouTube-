@@ -8,6 +8,7 @@ the flag on the chest is an added design choice, not confirmed as part of the or
     python narrate.py                      # narration + word timings -> ../audio
     ./all.sh /root/work/aframes 576 8      # render every shot (resumable)
     python finish.py ../final/Akram-1992-CG-English.mp4
+    python narrate_hi.py; python finish.py ../final/Akram-1992-CG-Hindi.mp4 --hi   # Hindi voice, same pictures
 
 `kit92.py`: kits, flags, night ground, wicket, bowling and batting movement, ball paths. `ashots.py`: shots. `atable.py`: timing.
 Uses the toolkits in `../pele-cg/src` and `../cronje-cg/src`; see their READMEs for setup and asset credits.

@@ -2,7 +2,7 @@
 import subprocess, sys, os, json, numpy as np
 from atable import SHOTS
 SHOTS = {k: v for k, v in SHOTS.items() if k != "cv"}; COVER = 10   # the film opens on the cover for 0.4 s
-OUT = sys.argv[1]; F = sys.argv[2] if len(sys.argv) > 2 else '/root/work/aframes'; HERE = os.path.dirname(os.path.abspath(__file__)); NAR = HERE + '/../audio/narration.mp3'; W = '/root/work/'; SR = 44100; DUR = max(b for a, b in SHOTS.values()) / 24
+OUT = sys.argv[1]; F = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2][0] != '-' else '/root/work/aframes'; HERE = os.path.dirname(os.path.abspath(__file__)); NAR = HERE + '/../audio/narration.mp3'; W = '/root/work/'; SR = 44100; DUR = max(b for a, b in SHOTS.values()) / 24
 # captions follow the narration word by word: (number of spoken words, caption)
 CAP = [(1, 'Melbourne'), (1, '1992'), (4, 'the World Cup final'), (1, 'Pakistan'), (2, 'against England'), (3, 'and the ball'), (4, 'is in the hand'), (3, 'of Wasim Akram...'), (4, 'the Sultan of Swing'),
        (2, 'England need'), (4, '250'), (5, 'they are 141-4'), (3, 'and fighting back'), (2, 'Allan Lamb'), (3, 'is on strike'), (2, 'Akram comes'), (4, 'from round the wicket'),
@@ -12,6 +12,7 @@ CAP = [(1, 'Melbourne'), (1, '1992'), (4, 'the World Cup final'), (1, 'Pakistan'
 w = json.load(open(HERE + '/../audio/narration.words.json')); i = 0; L = []
 for n, t in CAP: L.append([w[i][2], w[i + n - 1][3], t, ' '.join(x[1] for x in w[i:i + n])]); i += n
 assert i == len(w), (i, len(w))
+if '--hi' in sys.argv: NAR = HERE + '/../audio/narration.hi.mp3'; L = [[*x, ''] for x in json.load(open(HERE + '/../audio/narration.hi.caps.json'))]      # Hindi voice, captions in English letters
 for a, b in zip(L, L[1:]): a[1] = b[0] if b[0] - a[1] < .3 else a[1] + .15
 if '--list' in sys.argv: [print(x) for x in L]; sys.exit()
 ts = lambda t: (lambda t: f'{int(t // 3600)}:{int(t // 60) % 60:02d}:{t % 60:05.2f}')(t + COVER / 24)
