@@ -35,7 +35,7 @@ def p04(N):   # Madeira
     madeira(N); a = kid(); d = R(-24); P = runner(a, N, 1.5, .4, '09_01', 0, .66, yaw=d); a.arm.location.z = GM; P = runner(a, N, 1.5, .4, '09_01', 0, .66, yaw=d); face(a, 1, smile=.9, open=.3)
     dr = V((math.sin(d), -math.cos(d), 0)); lift = GM - GZ
     for q in P: [q[k].__setattr__('z', q[k].z + 0) for k in ('head',)]
-    a.arm.location.z = GM; pts = [p + V((0, 0, lift)) for p in dribble(P, d=dr, ahead=.5, r=.10)]; b = ball(r=.10); follow(b, pts, spin=ballspin(pts, .10)); G_ = GT(); title('MADEIRA', G_, .80, (-.9, .9, GM + 3.95), at('p04', 8.45), 4); title('1985', WW(), .62, (-.9, .9, GM + 3.4), at('p04', 9.45), 4)
+    a.arm.location.z = GM; pts = [p + V((0, 0, lift)) for p in dribble(P, d=dr, ahead=.5, r=.10)]; b = ball(r=.10); follow(b, pts, spin=ballspin(pts, .10)); G_ = GT(); title('MADEIRA', G_, .80, (-.9, .9, GM + 3.95), at('p04', 8.45), 4); title('BORN 1985', WW(), .50, (-.9, .9, GM + 3.4), at('p04', 9.45), 4)
     cam([(1, (6.5, -21, 8.5), (0, 1, 1.9), 38), (62, (yy(P, 62).x + 1.5, yy(P, 62).y - 7.0, 2.4), (yy(P, 62).x + .3, yy(P, 62).y + .3, 2.1), 38), (N, (yy(P, N).x + .7, yy(P, N).y - 5.4, 1.8), (yy(P, N).x + .3, yy(P, N).y, 2.1), 38)])
 def family(N):
     m = civil('mum', 'female_casualsuit01', skin='ycf', gender=0., age=.55, hair='bob01', weight=.55); f = civil('dad', 'male_casualsuit01', age=.62, hair='short04', hk=(.14, .11, .09)); return m, f
@@ -116,7 +116,7 @@ def p12(N):   # back on the pitch
 def p13(N):   # eighteen, Manchester
     night(N, near=(0, 0, 4.5)); a = foot('young', 'red', stage='young'); P = runner(a, N, 0, 3.9, speed=1.); face(a, 1, open=.25, smile=.3); rollball(dribble(P, ahead=.52, sway=.15, wob=.7)); a_, b_ = yy(P, 1).y, yy(P, N).y
     for i, (x, y, c) in enumerate(((-1.1, 3.0, '35_17'), (1.2, 4.6, '16_35'))): d = mate(i, (5, 3)[i], 'blue', face_=False); runner(d, N, x, y, c, .3, (.55, .95)[i], travel=1.2, loop=(.2, .9))
-    title('18', RT(), 1.4, (0, 7.2, GZ + 3.6), at('p13', 31.7), 4); cam([(1, (1.0, a_ - 4.4, .5), (0, a_, 1.45), 38), (N, (-.5, b_ - 4.0, .5), (0, b_, 1.5), 38)])
+    title('18', RT(), 1.4, (0, 6.4, GZ + 4.2), at('p13', 31.7), 4); cam([(1, (1.0, a_ - 4.4, .5), (0, a_, 1.45), 38), (N, (-.5, b_ - 4.0, .5), (0, b_, 1.5), 38)])
 def p14(N):   # Madrid, eighty million pounds
     night(N, near=(0, 0, 3), goal_=False); a = foot('man', 'white', stage='man', age=.48); P, k, tp, d, pts = shoot(a, N, 0, .8, 0, 1.55, .72, bs=.42, lift=.18); face(a, 1, browdn=.7, open=.2); face(a, min(N, k + 12), smile=.9, open=.6, browdn=0); X = lambda f: yy(P, f).x; Y_ = lambda f: yy(P, f).y
     title('£80M', GT(), 1.15, (.0, 5.0, GZ + 4.05), at('p14', 34.85), 4); cam([(1, (X(1) - 1.2, Y_(1) - 4.6, .5), (X(1), Y_(1), 1.5), 36), (k, (X(k) - .6, Y_(k) - 4.6, .45), (X(k), Y_(k), 1.75), 36), (N, (X(N), Y_(N) - 5.2, .5), (X(N) - .05, Y_(N), 2.05), 36)])
