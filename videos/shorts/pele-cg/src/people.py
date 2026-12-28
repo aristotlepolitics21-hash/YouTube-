@@ -132,13 +132,11 @@ def shirt(arm, add, col, trim, num=None, num_col=(.02, .12, .04)):
     if num:
         me = o.data; uv = me.uv_layers.new(name='num'); s = H * .72
         top = bone(arm, 'spine01').z
-        for lp in me.loops:
-            p = o.matrix_world @ me.vertices[lp.vertex_index].co
-            back = p.y > bone(arm, 'spine02').y - .02
-            k = s if back else s * .55; zc = top - H * (.27 if back else .25)
-            u = (p.x if not back else -p.x) / k + .5; v = (p.z - zc) / k + .5
-            u = min(max(u, 0), 1) if abs(p.x) < H * .4 else 0
-            uv.data[lp.index].uv = (u, min(max(v, 0), 1))
+        for f in me.polygons:   # front or back is chosen per face, so no face stretches across the number
+            back = (o.matrix_world @ f.center).y > bone(arm, 'spine02').y - .02; k = s if back else s * .55; zc = top - H * (.27 if back else .25)
+            for li in f.loop_indices:
+                p = o.matrix_world @ me.vertices[me.loops[li].vertex_index].co
+                uv.data[li].uv = (min(max((p.x if not back else -p.x) / k + .5, 0), 1), min(max((p.z - zc) / k + .5, 0), 1))
         nt = m.node_tree; N = nt.nodes.new; L = nt.links.new
         im = N('ShaderNodeTexImage'); im.image = number_img(num); im.extension = 'EXTEND'
         u = N('ShaderNodeUVMap'); u.uv_map = 'num'; L(u.outputs[0], im.inputs[0])

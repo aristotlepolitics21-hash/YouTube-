@@ -22,7 +22,7 @@ def eyes(parts):
 BASE = dict(gender=1., age=.5, muscle=.62, weight=.42, height=.5, proportions=.7)
 def player(name, kit='yellow', num=10, skin='yaf', race=AF, hair='culturalibre_hair_02', hk=(.25, .25, .25), brow='eyebrow001', face=True, **mac):
     arm, body, parts, add = human(name, {**BASE, 'race': dict(race), **mac}, SK[skin], hair=hair, brow=brow)
-    k = {'yellow': (Y, G, B, W, W, [(0, .018, G), (.018, .036, Y)], G), 'blue': (RB, W, W, None, W, [(0, .02, RB)], W), 'arg': (LB, W, K, None, K, [(0, .02, LB)], K), 'keeper': ((.02, .22, .07), K, K, None, K, None, W),
+    k = {'yellow': (Y, G, B, W, W, [(0, .018, G), (.018, .036, Y)], G), 'blue': (RB, W, W, None, W, [(0, .02, RB)], W), 'arg': (LB, W, K, None, K, [(0, .02, LB)], K), 'fra': (W, RB, W, None, W, [(0, .02, RB)], (.012, .03, .22)), 'ita': ((.010, .065, .42), W, W, None, (.010, .065, .42), [(0, .02, W)], (.80, .58, .20)), 'ref': ((.014, .014, .016), (.75, .62, .05), K, None, K, [(0, .02, W)], W), 'keeper': ((.02, .22, .07), K, K, None, K, None, W),
          'old': ((.75, .72, .62), (.35, .02, .02), (.55, .53, .46), None, (.35, .02, .02), [(0, .02, W)], (.35, .02, .02))}[kit]
     sh = shirt(arm, add, k[0], k[1], num, k[6])
     if kit == 'arg':   # sky-blue and white vertical stripes
