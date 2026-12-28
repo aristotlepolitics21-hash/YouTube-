@@ -111,10 +111,12 @@ def c24(N):   # PUSH: one captain had the last ball rolled along the ground
         if f <= hit: q.append(P[f - 1]['finger3-1.R'] + V((0, -.03, -.03)))
         else: u = (f - hit) / (N - hit); g_ = r0.lerp(e, u); g_.z = max(GZ + .075, r0.z - .05 * (f - hit)); q.append(g_)
     path_ball(o, q, spin=.35); trail([q[hit]] * hit + q[hit:], N, (1, .5, .06), r=.014, tail=1.6)
-    for s_, f, z_, sz, m_ in (('NEXT VIDEO', 58, 6.0, 1.05, WT()), ('LAST BALL', 74, 4.6, 1.25, RT())): t = title(s_, f, (0, 0, 0), sz, m_, 1.6, 4); e_ = link(bpy.data.objects.new('e', None)); e_.location = (0, -13.2, GZ + z_); e_.rotation_euler.z = PI; t.parent = e_
-    K_ = [(1, (1.15, 1.9, .95), (.10, 5.8, 1.15), 40), (hit, (1.05, 2.2, .60), (-.25, 5.2, .75), 40)]
-    # swing round behind the ball and follow it down the pitch
-    K_ += [(hit + 14, (1.7, q[hit + 13].y + 1.6, .62), (-.1, q[hit + 13].y - .6, .45), 40), (hit + 26, (.75, q[hit + 25].y + 2.9, .66), (-.05, q[hit + 25].y - 5, .95), 38), (N, (.28, q[-1].y + 4.4, .62), (-.02, -8, 1.95), 36)]; cam(K_)
+    for s_, f, z_, sz, m_ in (('NEXT VIDEO', 58, 6.0, 1.05, WT()), ('LAST BALL', 74, 4.6, 1.25, RT())): t = title(s_, f, (0, 0, 0), sz, m_, .9, 4); e_ = link(bpy.data.objects.new('e', None)); e_.location = (0, -13.2, GZ + z_); e_.rotation_euler.z = PI; t.parent = e_
+    cut = hit + 9; K_ = []
+    for f in range(1, N + 1):      # his hand, then a cut to a low camera rolling along behind the ball
+        if f <= cut: u = smooth(f / hit); K_.append((f, (1.15 - .1 * u, 1.9 + .1 * u, .95 - .25 * u), (.10 - .45 * u - .40 * smooth((f - hit + 4) / 12), 5.8 - .6 * u, 1.15 - .30 * u), 38))
+        else: u = smooth((f - cut) / (N - cut)); g_ = q[f - 1]; K_.append((f, (g_.x + .38 - .1 * u, g_.y + 1.45 + 1.5 * u, .50 + .12 * u), (g_.x + .02, g_.y - 3.0, .72 + .75 * u), 36))
+    cam(K_)
 def cv(N):
     lords(2, near=(0, 0, 3), strip=False, rows=4); a = man('kapil'); P = dash(a, 12, 0, .3, .5, lambda f: .12, post=catcher(a, -30, -10, .30, d=(0, -.40, -.10))); face(a, 1, browdn=.3, open=.45); bpy.context.scene.frame_set(1); o = redball(2.2); o.location = mid(P)[0] + V((.16, -.02, .62)); title('1 GEND', 1, (0, 4.4, GZ + 5.35), 1.0, YT()); title('POORA INDIA', 1, (0, 4.3, GZ + 4.55), .56, WT()); h = P[0]['head']; cam([(1, (.35, h.y - 3.5, 1.1), (.0, h.y, 2.15), 40)])
 if __name__ == '__main__':
