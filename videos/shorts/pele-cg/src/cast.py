@@ -22,7 +22,7 @@ def eyes(parts):
 BASE = dict(gender=1., age=.5, muscle=.62, weight=.42, height=.5, proportions=.7)
 def player(name, kit='yellow', num=10, skin='yaf', race=AF, hair='culturalibre_hair_02', hk=(.25, .25, .25), brow='eyebrow001', face=True, **mac):
     arm, body, parts, add = human(name, {**BASE, 'race': dict(race), **mac}, SK[skin], hair=hair, brow=brow)
-    k = {'yellow': (Y, G, B, W, W, [(0, .018, G), (.018, .036, Y)], G), 'blue': (RB, W, W, None, W, [(0, .02, RB)], W), 'arg': (LB, W, K, None, K, [(0, .02, LB)], K), 'fra': (W, RB, W, None, W, [(0, .02, RB)], (.012, .03, .22)), 'ita': ((.010, .065, .42), W, W, None, (.010, .065, .42), [(0, .02, W)], (.80, .58, .20)), 'ref': ((.014, .014, .016), (.75, .62, .05), K, None, K, [(0, .02, W)], W), 'keeper': ((.02, .22, .07), K, K, None, K, None, W),
+    k = {'yellow': (Y, G, B, W, W, [(0, .018, G), (.018, .036, Y)], G), 'blue': (RB, W, W, None, W, [(0, .02, RB)], W), 'arg': (LB, W, K, None, K, [(0, .02, LB)], K), 'fra': (W, RB, W, None, W, [(0, .02, RB)], (.012, .03, .22)), 'ita': ((.010, .065, .42), W, W, None, (.010, .065, .42), [(0, .02, W)], (.80, .58, .20)), 'ref': ((.014, .014, .016), (.75, .62, .05), K, None, K, [(0, .02, W)], W), 'arg86': ((.030, .11, .56), (.9, .9, .9), K, None, W, None, (.72, .74, .78)), 'eng': (W, (.02, .04, .22), W, None, W, [(0, .02, (.02, .04, .22))], (.02, .04, .22)), 'gk86': ((.36, .39, .43), (.03, .10, .42), W, None, W, None, (.03, .06, .30)), 'keeper': ((.02, .22, .07), K, K, None, K, None, W),
          'old': ((.75, .72, .62), (.35, .02, .02), (.55, .53, .46), None, (.35, .02, .02), [(0, .02, W)], (.35, .02, .02))}[kit]
     sh = shirt(arm, add, k[0], k[1], num, k[6])
     if kit == 'arg':   # sky-blue and white vertical stripes
@@ -30,6 +30,11 @@ def player(name, kit='yellow', num=10, skin='yaf', race=AF, hair='culturalibre_h
         for v in sh.data.vertices:
             c = a.data[v.index].color
             if abs(c[0] - LB[0]) < .02 and int(math.floor((v.co.x + 5) / .055)) % 2: a.data[v.index].color = (*W, 1)
+    if kit == 'arg86':   # two blues in vertical stripes, as bought in Mexico City
+        a = sh.data.color_attributes['cloth']
+        for v in sh.data.vertices:
+            c = a.data[v.index].color
+            if abs(c[2] - .56) < .03 and int(math.floor((v.co.x + 5) / .05)) % 2: a.data[v.index].color = (.010, .035, .25, 1)
     tr = trousers(arm, add, k[2], k[3]); boots(arm, add, sock=k[4]); unhide(body); bake_keys(body); socks(arm, body, k[4], k[5]); tuck(body, [sh, tr]); fin(parts, hk); 
     if face: expressions(body)
     a = Actor(arm); a.curl(.35); a.body = body; a.parts = parts; return a
