@@ -48,7 +48,7 @@ def aloft(a, fs=(1, 14), w=.26, dz=.56, pump=.03):
         return p
     return f
 def runner(a, N, x, y, t0=0, speed=1., post=None, yaw=0, travel=1.0):
-    c = cycle(); place(a, x, y, yaw); T_ = c[1] - c[0]; h0 = a.play(RUN, c[0], c[0] + t0, loop=c, travel=1.1)[1]; lo = min(a.sole(a.play(RUN, c[0], c[0] + T_ * i / 12, loop=c, travel=1.1)) for i in range(12)); out = []; Mw = M.Translation(a.arm.location) @ M.Rotation(yaw, 4, 'Z')
+    c = cycle(); place(a, x, y, yaw=yaw); T_ = c[1] - c[0]; h0 = a.play(RUN, c[0], c[0] + t0, loop=c, travel=1.1)[1]; lo = min(a.sole(a.play(RUN, c[0], c[0] + T_ * i / 12, loop=c, travel=1.1)) for i in range(12)); out = []; Mw = M.Translation(a.arm.location) @ M.Rotation(yaw, 4, 'Z')
     for f in range(1, N + 1):
         p = a.play(RUN, c[0], c[0] + t0 + (f - 1) / 24 * speed, loop=c, travel=1.1); p = (dict(p[0]), V(((p[1].x - h0.x) * .5, (p[1].y - h0.y) * travel, p[1].z - lo))); p = post(f, p, 0) if post else p; w, P = a.key(f, p); out.append({k: Mw @ P[k] for k in ('head', 'root', 'spine02', 'wrist.L', 'wrist.R', 'finger3-1.L', 'finger3-1.R')})
     return out
