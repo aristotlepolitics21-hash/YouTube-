@@ -1,10 +1,11 @@
 """python render.py SHOT [--still t,t,..] [--from f --to f] [--out DIR] [--pct N] [--samples N] [--threads N]"""
 import sys, os, time, argparse; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import warnings; warnings.filterwarnings("ignore")
 import shots; from shots import *
-ap = argparse.ArgumentParser(); ap.add_argument("shot"); ap.add_argument("--still"); ap.add_argument("--from", dest="a", type=int); ap.add_argument("--to", dest="b", type=int); ap.add_argument("--out", default="/tmp/m/frames"); ap.add_argument("--pct", type=int, default=50); ap.add_argument("--samples", type=int, default=6); ap.add_argument("--threads", type=int, default=0); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("shot"); ap.add_argument("--still"); ap.add_argument("--from", dest="a", type=int); ap.add_argument("--to", dest="b", type=int); ap.add_argument("--out", default="/tmp/m/frames"); ap.add_argument("--pct", type=int, default=50); ap.add_argument("--samples", type=int, default=6); ap.add_argument("--threads", type=int, default=0); ap.add_argument("--step", type=int, default=1); a = ap.parse_args()
 FPS = 24; reset(); light(); t0 = time.time(); dur, up, cam = getattr(shots, a.shot)(); n = round(dur * FPS); sc = bpy.context.scene; sc.frame_set(0)
 fr = range(n) if not a.still else [min(n - 1, round(float(x) * FPS)) for x in a.still.split(",")]
 if a.a is not None: fr = range(a.a, min(n, a.b))
+fr = fr[::a.step]
 cd = bpy.data.cameras.new("cam"); co = link(bpy.data.objects.new("cam", cd)); co.rotation_mode = "QUATERNION"; sc.camera = co; cd.sensor_fit = "HORIZONTAL"; cd.sensor_width = 24; cd.clip_end = 3000; cd.clip_start = .02; pq = [None]
 def ck(f, t):
     p, g, l, ap_ = cam(t); q = (g - p).to_track_quat("-Z", "Y")

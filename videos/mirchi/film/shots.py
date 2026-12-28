@@ -36,7 +36,7 @@ def a2():   # the chase, seen from the front
     def up(t):
         x = x0 + SPEED * t; c.drive(x, t); camel_go(q, c, t * 1.75); b.rest(); drive_bear(b, c, t, 24 * smooth(1.2, 1.7, t) * -1); b.face(.28, 14, look=(-20 * smooth(1.1, 1.6, t), 0)); b.flap(t); b.jaw.rot = E(0, 8 + 6 * math.sin(t * 9), 0); reins(rs, b, q)
         k.gallop(t * 2.5 + .3); k.root.loc = V(hx(t), -2.35, 0); h.rest(); ride(h, k, t); h.wag(t, 14, 2, 14, 10); h.flap(t, 1.2); h.face(.22, 12)
-    def cam(t): x = x0 + SPEED * t; return V(x + lerp(9.0, 7.6, t / 3), -3.3, .85) + shake(t, .9), V(x + .3, -.95, 1.72), 40, 0
+    def cam(t): x = x0 + SPEED * t; return V(x + lerp(9.0, 7.6, t / 3), -5.3, 1.05) + shake(t, .9), V(x + .3, -1.5, 1.70), 40, 0
     return 3., up, cam
 def a3():   # the bear turns and hurls a sack
     x0 = 10; c, b, q, rs = rig(24); s = sack(None, (0, 0, 0), None, 7, 1.05); c.sacks[1].vis = False; wheel_dust(c, x0, 3, a=.35); rel = 2.22; rd = {}
@@ -59,7 +59,7 @@ def a4():   # red cloud, then the leap
         g = max(0, hit - t); s.loc = V(7.5 * g * 1.0, 0, .2 + 5.5 * g - 1.5 * g * g); s.rot = E(200 * t, 300 * t, 0); s.vis = t < hit
         u = (t - T0) / 1.95; x = -1.6 + 8.6 * u; k.root.loc = V(x, .15 * math.sin(u * 3), 2.15 * 4 * u * (1 - u) * (.85) if 0 < u < 1 else 0); k.leap(clamp(u)); vis = t > T0; k.root.vis = vis; h.root.vis = vis; h.rest(); ride(h, k, t); h.hips.rot = E(0, 50, 0); h.wag(t, 16, 1.2, -6, -12); h.flap(t, .6); h.face(.0, 0, wide=.12, look=(0, 0))
         for kk, y in (("L", 1), ("R", -1)): h.reach(kk, k.neck.pos((.13, y * .075, .10)))
-    def cam(t): return V(10.6, -4.4, .85) + shake(t, 2.4 * math.exp(-max(0, t - hit) * 4) * (t > hit)), V(lerp(.6, 6.6, smooth(1.15, 3.0, t)), 0, 2.0), 31, 0
+    def cam(t): return V(10.6, -4.4, .85) + shake(t, 2.4 * math.exp(-max(0, t - hit) * 4) * (t > hit)), V(lerp(.6, 6.6, smooth(1.15, 3.0, t)), 0, lerp(2.0, 1.75, smooth(1.4, 2.6, t))), lerp(31, 52, smooth(1.35, 2.5, t)), 0
     return 3., up, cam
 def a5():   # dusted red, one tiny sneeze, eyes narrow
     x0 = 20; build(32); h = Biped("hero", .85); k = Quad("buck"); sn = 1.42; hx = lambda t: x0 + SPEED * t; trail(lambda t: (hx(t) - .3, 0, 1.3), 3, rate=9, s0=.03, s1=.22, a=.5, seed=8, m=chili(), life=.7, back=(SPEED * .55, 0, .1), spread=.2, pre=.6); trail(lambda t: (hx(t) - .3, 0, .1), 3, rate=12, s1=.6, a=.45, seed=6)
@@ -67,7 +67,7 @@ def a5():   # dusted red, one tiny sneeze, eyes narrow
     def up(t):
         k.gallop(t * 2.5, .7); k.root.loc = V(hx(t), 0, 0); h.rest(); ride(h, k, t); inh = smooth(.75, sn - .06, t) * (1 - smooth(sn - .05, sn + .03, t)); ex = smooth(sn - .05, sn + .03, t) * (1 - smooth(sn + .15, sn + .5, t)); an = smooth(2.0, 2.35, t); h.hips.rot = E(0, 26 + 16 * an, 0)
         h.head.rot = E(0, -14 - 24 * inh + 22 * ex - 14 * an, -14); h.wag(t, 14, 2, 14, 10); h.flap(t); bl = max(max(0, math.sin(t * 13)) ** 8 * (t < .8), smooth(sn - .2, sn - .08, t) * (1 - smooth(sn + .2, sn + .35, t))); h.face(max(.05 + .16 * smooth(.4, .9, t) + .26 * an, bl), 22 * an, .35 * an + .25 * inh, wide=.08 * (1 - an)); [setattr(e, "rot", E(0, 0, 0) @ E(0, -30 * an + 25 * inh, 0)) for e in h.ears]
-    def cam(t): x = hx(t); k_ = smooth(0, 3, t); return V(x + lerp(1.12, .92, k_), -lerp(1.34, 1.10, k_), 1.56) + shake(t, .3), V(x + .16, -.02, 1.47), 58, .02
+    def cam(t): x = hx(t); k_ = smooth(0, 3, t); return V(x + lerp(1.12, .92, k_), -lerp(1.34, 1.10, k_), 1.56) + shake(t, .3), V(x + lerp(.16, .23, k_), -.02, lerp(1.44, 1.31, k_)), 56, .02
     return 3., up, cam
 def b1():   # alongside: he stands on the blackbuck
     x0 = -20; c, b, q, rs = rig(-4); h = Biped("hero", .5); k = Quad("buck"); wheel_dust(c, x0, 4, a=.35); hx = lambda t: x0 + SPEED * t + lerp(-3.4, -.55, smooth(0, 1.7, t)); trail(lambda t: (hx(t) - .3, -2.3, .05), 4, rate=12, s1=.6, a=.4, seed=6)
@@ -147,7 +147,7 @@ def c3a():   # a pawful of chilli, thrown up
         r.rest(); r.root.sc = HS; r.root.loc = W @ V(-.22, -.36, 1.03); r.root.rot = E(0, 0, 10); wi = smooth(.1, .6, t); f = smooth(.70, th + .06, t); r.hips.rot = E(0, 18 * wi - 34 * f, 30 * wi - 46 * f); r.head.rot = E(0, -22, -20 * wi + 26 * f)
         for kk, y in (("L", 1), ("R", -1)): r.step(kk, r.root.pos((.03 + .07 * y, .08 * y, .03)))
         r.reach("R", r.root.pos((-.14, -.30, .34)).lerp(r.root.pos((.26, -.06, 1.08)), f), None, E(0, -30, 0)); r.reach("L", r.chest.pos((.12, .20, .12))); r.wag(t, 14, 1.6, 14, 6); r.flap(t, .6 + f); r.face(.12 * (1 - f), 20, .1, look=(0, -14))
-    def cam(t): x = x0 + SPEED * t; return V(x - .25, -2.75, 2.12) + shake(t, .5), V(x + .30, -.22, lerp(1.72, 2.02, smooth(.7, 1.3, t))), 31, 0
+    def cam(t): x = x0 + SPEED * t; return V(x - .25, -2.75, 2.42) + shake(t, .5), V(x + .30, -.22, lerp(1.72, 2.02, smooth(.7, 1.3, t))), 31, 0
     return 1.7, up, cam
 def c3b():   # the bear's face: it is coming
     x0 = 14; c, b, q, rs = rig(24, camel=False); trail(lambda t: (x0 + SPEED * t - .35, .1, 2.95), 2.3, rate=6, s0=.04, s1=.26, a=.28, seed=8, m=chili(), life=.8, back=(SPEED * .85, 0, .1), spread=.5, pre=.6)
@@ -158,17 +158,17 @@ def c3b():   # the bear's face: it is coming
     return 2.3, up, cam
 def jet(b, t0, dur, vx, n=70):
     p = V(*t0[1]); rng = np.random.default_rng(4); it = []
-    for i in range(n): tb = t0[0] + dur * (i / n) ** 1.2; d = V(-1, rng.normal(0, .14), rng.normal(-.02, .14)); it.append((tb, p + V(vx * (tb - t0[0]), 0, 0), d * rng.uniform(5, 15), rng.uniform(.9, 1.9), .08, rng.uniform(.5, 1.3), 1.))
+    for i in range(n): tb = t0[0] + dur * (i / n) ** 1.2; d = V(-1, rng.normal(0, .14), rng.normal(-.02, .14)); it.append((tb, p + V(vx * (tb - t0[0]), 0, 0), d * rng.uniform(5, 15), rng.uniform(1.3, 2.4), .10, rng.uniform(.8, 2.0), 1.))
     return Puffs(it, chili(), 2.0)
 def c4():   # the sneeze launches the cart
-    x0 = -17; EDGE = 24; c, b, q, rs = rig(4, edge=EDGE); r = Biped("hero", 1.); sn = .85; xs = lambda t: x0 + 6 * min(t, sn) + (13.5 * (t - sn) - 1.3 * (t - sn) ** 2 if t > sn else 0); jet(b, (sn, (xs(sn) - .15, 0, 2.75)), .55, 13); [trail(lambda t, y=y: (xs(t) - .3, y, .1), 4, rate=15, s1=1., a=.5, seed=int(10 + y)) for y in (-1.08, 1.08)]; Grit(sn + .05, (xs(sn) + 2.6, 0, 1.2), 24, 4, mat("wood"), .035, 4, (1, 0, .8), .6)
+    x0 = -17; EDGE = 24; c, b, q, rs = rig(4, edge=EDGE); r = Biped("hero", 1.); sn = .85; xs = lambda t: x0 + 6 * min(t, sn) + (13.5 * (t - sn) - 1.3 * (t - sn) ** 2 if t > sn else 0); jet(b, (sn, (xs(sn) - .15, 0, 2.75)), .7, 13, 95); [trail(lambda t, y=y: (xs(t) - .3, y, .1), 4, rate=15, s1=1., a=.5, seed=int(10 + y)) for y in (-1.08, 1.08)]; Grit(sn + .05, (xs(sn) + 2.6, 0, 1.2), 24, 4, mat("wood"), .035, 4, (1, 0, .8), .6)
     def up(t):
         x = xs(t); c.drive(x, t, 1.2); g = max(0, t - sn); W = c.body.world(); b.rest(); stand_bear(b, W, .6, 0, .08); a = smooth(.1, sn - .08, t) * (1 - smooth(sn - .06, sn + .04, t)); e = smooth(sn - .06, sn + .04, t) * (1 - smooth(sn + .55, sn + 1.2, t)); b.hips.rot = E(0, 6 - 18 * a + 34 * e, 0); b.head.rot = E(0, -24 * a + 26 * e, 0); b.jaw.rot = E(0, 20 * a + 34 * e + 6, 0); b.face(1 if .4 < t < 1.9 else .1, 0, wide=.15); b.flap(t)
         for k, y in (("L", 1), ("R", -1)): b.reach(k, b.root.pos((.35, y * (.7 + .3 * e), 1.3 + .5 * a + (.5 * math.sin(t * 14 + y) if t > 2 else 0))), None, E(0, -40, 0))
         # the camel peels away towards the camera side
         xc = xs(min(t, sn)) + 4.6 + 7.2 * g - .9 * g * g * .6; yc = 4.4 * smooth(0, 1.3, g); q.gallop(t * 1.75, .85); q.root.loc = V(xc, yc, 0); q.root.rot = E(0, 0, 34 * smooth(0, .45, g) * (1 - .6 * smooth(1.0, 1.8, g))); q.look(.0, .15 * (g > 0)); [setattr(s_.n, "vis", False) for s_ in rs]
         r.rest(); r.root.sc = HS; r.root.loc = W @ V(1.05, -.2, 1.35); r.root.rot = E(0, 0, 0); r.hips.rot = E(0, -14 * (g > 0), 0); [r.step(kk, r.root.pos((.04, .08 * y, .03))) for kk, y in (("L", 1), ("R", -1))]; [r.reach(kk, W @ V(1.44, -.2 + .15 * y, 1.50) if t < 2.2 else r.chest.pos((.05, y * .3, .5 + .05 * math.sin(t * 25 + y)))) for kk, y in (("L", 1), ("R", -1))]; r.wag(t, 14, 2, 14, 0); r.flap(t, 1.3); r.face(0, wide=.22); c.box.n.loc = c.box.n.rest
-    def cam(t): x = xs(t); k_ = smooth(.7, 2.0, t); return V(x + lerp(5.4, 6.8, k_), lerp(-5.0, -4.6, k_), lerp(1.5, 2.3, k_)) + shake(t, .8 + 2 * (t > sn) * math.exp(-(t - sn) * 3)), V(x + lerp(1.0, .8, k_), 0, 1.75), 29, 0
+    def cam(t): x = xs(t); k_ = smooth(.7, 2.0, t); return V(x - lerp(3.9, 6.6, k_), lerp(-4.4, -3.4, k_), lerp(1.7, 2.7, k_)) + shake(t, .8 + 2 * (t > sn) * math.exp(-(t - sn) * 3)), V(x + lerp(.1, 1.6, k_), lerp(-.2, .2, k_), lerp(1.95, 1.75, k_)), 30, 0
     return 4., up, cam
 EDGE = 24.; XSTOP = EDGE - .75
 def ledge():
@@ -190,13 +190,13 @@ def d2():   # the answer
     def up(t):
         W = park(c, b, t); b.root.vis = False; beside(r, W); o = smooth(.35, 1.35, t); a = smooth(op, op + .12, t); r.hips.rot = E(0, 24 - 20 * a, 0); r.head.rot = E(0, 14 - 6 * a, 10 * smooth(3.7, 4.1, t) * 1)
         lid(c.box, 112 * o); r.step("L", r.root.pos((.04, .075, .03))); r.step("R", r.root.pos((.04, -.075, .03))); [r.reach(kk, c.box.lid.pos((.40 + .04 * y, .19, .02)).lerp(r.chest.pos((.17, y * .10, .12)), smooth(.75, 1.2, t)), None, E(0, -55 + 50 * o, 0)) for kk, y in (("L", 1), ("R", -1))]
-        w = sum(math.exp(-(t - q) * 7) * math.sin((t - q) * 38) for q in (1.75, 2.2, 2.6) if t > q); cr = .012 * smooth(1.75, 1.8, t) + .02 * smooth(2.2, 2.25, t) + .03 * smooth(2.6, 2.65, t); m.n.rot = E(9 * w, 5 * w, 20); pop = smooth(op, op + .28, t); H = m.halves[0]; H.loc = V(-.05 * pop, .09 * pop, cr * .5 + .20 * math.sin(pop * pi * .62)); H.rot = E(-10 * pop, -96 * pop, 0) ; m.halves[1].loc = V(0, 0, 0)
+        w = sum(math.exp(-(t - q) * 7) * math.sin((t - q) * 38) for q in (1.75, 2.2, 2.6) if t > q); cr = .012 * smooth(1.75, 1.8, t) + .02 * smooth(2.2, 2.25, t) + .03 * smooth(2.6, 2.65, t); m.n.rot = E(9 * w, 5 * w, 20); m.n.loc = V(0, 0, lerp(.140, .225, smooth(.85, 1.5, t))); pop = smooth(op, op + .28, t); H = m.halves[0]; H.loc = V(-.05 * pop, .09 * pop, cr * .5 + .20 * math.sin(pop * pi * .62)); H.rot = E(-10 * pop, -96 * pop, 0) ; m.halves[1].loc = V(0, 0, 0)
         ri = smooth(op + .1, op + .6, t); k.n.vis = t > op - .1; k.n.loc = V(0, 0, lerp(.13, .222, ri)); k.n.rot = E(0, 0, -50 + 30 * math.sin((t - op) * 2.6) * smooth(3.7, 4, t)); k.head.rot = E(14 * math.sin(t * 5) * ri, -14 * ri, 0); k.look(max(0, math.sin((t - 3.95) * 11)) ** 10 * (t > 3.6)); k.crest.rot = E(0, lerp(-80, 0, smooth(op + .5, op + .85, t)), 0); ch = max(0, math.sin((t - 4.2) * 14)) * (4.2 < t < 4.65); k.b1.rot = E(0, -16 * ch, 0); k.b2.rot = E(0, 26 * ch, 0)
         r.wag(t, 8, .8, 14, 6); r.flap(t, .15, .8); r.face(.05 + .95 * max(0, math.sin((t - 3.6) * 12)) ** 8 * (3.6 < t < 3.9), 0, wide=.10 + .16 * a, look=(0, 20)); [setattr(e, "rot", E(0, -14 * a, 0)) for e in r.ears]
     def cam(t): k_ = smooth(0, 4.4, t); return V(XSTOP + lerp(.78, .56, k_), -.32 - lerp(1.16, .84, k_), lerp(2.02, 1.86, k_)), V(XSTOP + lerp(.08, .13, k_), -.16, lerp(1.45, 1.47, k_)), 32, .008
     return 5., up, cam
 def pair(c, b, r, W, t, up_=0.):
-    b.rest(); b.root.rot = E(0, 0, -112); b.root.loc = W @ V(.62, .62, 1.0); b.hips.loc = V(0, 0, .56); [b.step(k, b.root.pos((.45, y * .42, .06)), b.root.rot @ V(1, y * .8, 1)) for k, y in (("L", 1), ("R", -1))]; b.hips.rot = E(0, 26 - 24 * up_, 0); b.neck.rot = E(0, 14 - 24 * up_, 0); b.head.rot = E(0, 16 - 46 * up_, 0); [b.reach(k, b.root.pos((.60, y * .34, .55)), None, E(0, -50, 0)) for k, y in (("L", 1), ("R", -1))]; b.flap(t, .12, 1.); r.flap(t, .12, .9); r.wag(t, 9, .8, 14, 6)
+    b.rest(); b.root.rot = E(0, 0, -112); b.root.loc = W @ V(.62, .62, 1.0); b.hips.loc = V(0, 0, .56); [b.step(k, b.root.pos((.45, y * .42, .06)), b.root.rot @ V(1, y * .8, 1)) for k, y in (("L", 1), ("R", -1))]; b.hips.rot = E(0, 26 - 24 * up_, 0); b.neck.rot = E(0, 4 - 14 * up_, 0); b.head.rot = E(0, 2 - 32 * up_, 0); [b.reach(k, b.root.pos((.60, y * .34, .55)), None, E(0, -50, 0)) for k, y in (("L", 1), ("R", -1))]; b.flap(t, .12, 1.); r.flap(t, .12, .9); r.wag(t, 9, .8, 14, 6)
 def d3():   # two enemies, one chick
     c, b, r = ledge(); m = Mango(c.box.n, (0, 0, .225), .135, split=True); m.halves[0].vis = False; k = Chick(c.box.n, (0, 0, .222))
     def up(t):
@@ -220,7 +220,7 @@ def d4():   # something enormous flies over
         W = park(c, b, t); lid(c.box, 112); lu = smooth(1.15, 1.75, t); pair(c, b, r, W, t, lu); beside(r, W, -.10, .02, -58, .29 + .04 * lu); r.hips.rot = E(0, 18 - 26 * lu, 0); r.head.rot = E(0, 10 - 48 * lu, -20 * lu); r.step("L", r.root.pos((.04, .075, .03))); r.step("R", r.root.pos((.04, -.075, .03))); [r.reach(kk, r.chest.pos((.17, y * .06, .16)), None, E(0, 20, 0)) for kk, y in (("L", 1), ("R", -1))]
         b.face(.08, -16, wide=.1 + .18 * lu, look=(0, 14 - 40 * lu)); r.face(.04, -6, wide=.1 + .16 * lu, look=(0, 26 - 46 * lu)); b.jaw.rot = E(0, 22 * lu, 0); k.n.rot = E(0, 0, -62); k.head.rot = E(0, -20 - 34 * lu, 0); k.look()
         u = (t - .55) / 2.0; bird.loc = V(XSTOP - .2, -.3, 1.5) + SUNPOS * 34 + V(lerp(-26, 26, u), lerp(9, -9, u), 0); bird.rot = E(0, 0, -19); bird.vis = -.1 < u < 1.3
-        g = clamp((t - 2.0) / 2.0, 0, 1.2); f.sc = .55; f.loc = V(EDGE + 1.62 + .26 * math.sin(g * 6.2), -1.55 + .2 * math.cos(g * 5), lerp(4.6, 1.55, g)); f.rot = E(26 * math.sin(g * 6.2 + 1), 20 * math.cos(g * 6.2), 60 + 40 * g); f.vis = t > 1.9
-    def cam(t): k_ = smooth(0, 4, t); return V(EDGE + 2.6, -lerp(4.9, 5.4, k_), 1.75), V(EDGE - .10, 0, lerp(1.95, 2.2, k_)), 31, 0
+        g = clamp((t - 2.0) / 2.0, 0, 1.2); f.sc = .44; f.loc = V(EDGE + .98 + .26 * math.sin(g * 6.2), -1.35 + .2 * math.cos(g * 5), lerp(4.6, 1.55, g)); f.rot = E(48 + 26 * math.sin(g * 6.2 + 1), 20 * math.cos(g * 6.2), 60 + 40 * g); f.vis = t > 1.9
+    def cam(t): k_ = smooth(0, 4, t); return V(EDGE + 1.35, -lerp(4.3, 4.7, k_), 2.75), V(EDGE - .42, 0, lerp(1.95, 2.12, k_)), 30, 0
     return 4., up, cam
 ORDER = "a1 a2 a3 a4 a5 b1 b2 b3 b4 c1 c2 c3a c3b c4 d1 d2 d3 d4".split()
