@@ -24,3 +24,7 @@ Mocap GLBs: huggingface.co/datasets/codepawl/cmu-mocap-glb, `skeleton` folder. E
 
 Sources: https://messixronaldo.com/ , https://en.wikipedia.org/wiki/Messi%E2%80%93Ronaldo_rivalry ,
 https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_top_goalscorers . Career and international goals change with every match: recheck before posting later.
+
+## Hindi version
+`src/narrate_hi.py` records the Hindi voice and places each line on the English film's timing; then, from `src`:
+`python finish.py ../final/Ronaldo-vs-Messi-3D-Hindi-Instagram.mp4 --hi` (same frames, Hindi captions and round names; needs the Mukta ExtraBold font in `/root/.fonts`).

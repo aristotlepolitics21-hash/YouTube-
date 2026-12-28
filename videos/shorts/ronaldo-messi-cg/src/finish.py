@@ -1,8 +1,9 @@
-"""frames + narration + sound design + captions -> final mp4.   python finish.py <out.mp4> [frames dir]"""
+"""frames + narration + sound design + captions -> final mp4.   python finish.py <out.mp4> [frames dir] [--hi for the Hindi voice and captions]"""
 import subprocess, sys, os, json, numpy as np
+HI = '--hi' in sys.argv; sys.argv = [x for x in sys.argv if x != '--hi']
 from rtable import SHOTS
 SHOTS = {k: v for k, v in SHOTS.items() if k != "cv"}; COVER = 10   # the film opens on the cover for 0.4 s
-OUT = sys.argv[1]; F = sys.argv[2] if len(sys.argv) > 2 else '/root/work/rframes'; HERE = os.path.dirname(os.path.abspath(__file__)); NAR = HERE + '/../audio/narration.mp3'; W = '/root/work/'; SR = 44100; DUR = max(b for a, b in SHOTS.values()) / 24
+OUT = sys.argv[1]; F = sys.argv[2] if len(sys.argv) > 2 else '/root/work/rframes'; HERE = os.path.dirname(os.path.abspath(__file__)); NAR = HERE + ('/../audio/narration.hi.mp3' if HI else '/../audio/narration.mp3'); W = '/root/work/'; SR = 44100; DUR = max(b for a, b in SHOTS.values()) / 24
 # captions follow the narration word by word: (number of spoken words, caption)
 CAP = [(1, 'Ronaldo...'), (2, 'or Messi?'), (2, 'six rounds'), (2, 'ONE WINNER'), (2, 'round one'), (2, 'career goals'), (1, 'Ronaldo'), (1, '992'), (1, 'Messi'), (1, '937'), (3, '1–0 Ronaldo!'),
        (2, 'round two'), (3, "the Ballon d'Or"), (3, 'Ronaldo has 5'), (3, 'Messi has 8!'), (2, '1–1'), (3, 'Champions League titles'), (1, 'Messi'), (1, '4'), (1, 'Ronaldo'), (1, '5!'), (3, '2–1 Ronaldo'),
@@ -11,10 +12,13 @@ CAP = [(1, 'Ronaldo...'), (2, 'or Messi?'), (2, 'six rounds'), (2, 'ONE WINNER')
 # scoreboard: (time, red, blue) and round names
 SCORE = [(3.6, 0, 0), (9.36, 1, 0), (16.54, 1, 1), (21.9, 2, 1), (28.7, 2, 2), (34.47, 3, 2), (40.15, 3, 3)]
 ROUND = [(3.6, 11.3, 'ROUND 1  •  CAREER GOALS'), (11.33, 17.38, "ROUND 2  •  BALLON D'OR"), (17.41, 23.5, 'ROUND 3  •  CHAMPIONS LEAGUES'), (23.54, 29.5, 'ROUND 4  •  WORLD CUP'), (29.54, 35.3, 'ROUND 5  •  INTERNATIONAL GOALS'), (35.33, 40.9, 'ROUND 6  •  WORLD CUP GOALS')]
+if HI: ROUND = [(a, b, t) for (a, b, _), t in zip(ROUND, ('राउंड 1  •  करियर गोल', 'राउंड 2  •  बैलन डी’ओर', 'राउंड 3  •  चैंपियंस लीग', 'राउंड 4  •  वर्ल्ड कप', 'राउंड 5  •  देश के लिए गोल', 'राउंड 6  •  वर्ल्ड कप के गोल'))]
+BIG = '\\fs112' if HI else ''; FN = '\\fnMukta ExtraBold' if HI else ''; NOTE = 'आधिकारिक गोल, 26 दिसंबर 2026 तक' if HI else 'official goals, as of 26 December 2026'
 END = 44.3
 w = json.load(open(HERE + '/../audio/narration.words.json')); i = 0; L = []
 for n, t in CAP: L.append([w[i][2], w[i + n - 1][3], t, ' '.join(x[1] for x in w[i:i + n])]); i += n
 assert i == len(w), (i, len(w))
+if HI: L = [c + [''] for c in json.load(open(HERE + '/../audio/captions.hi.json'))]
 for a, b in zip(L, L[1:]): a[1] = b[0] if b[0] - a[1] < .3 else a[1] + .15
 if '--list' in sys.argv: [print(x) for x in L]; sys.exit()
 ts = lambda t: (lambda t: f'{int(t // 3600)}:{int(t // 60) % 60:02d}:{t % 60:05.2f}')(t + COVER / 24)
@@ -22,7 +26,7 @@ def y(t):   # clear of desk lettering and stamps
     f = t * 24; s = next((k for k, (a, b) in SHOTS.items() if a <= f < b), ''); return 1560
 with open(W + 'rcap.ass', 'w') as h:
     h.write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: H,Open Sans ExtraBold,46,&H00FFFFFF,&H00FFFFFF,&H00101010,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1\nStyle: C,Open Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,6,2,5,60,60,0,1\n\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n')
-    for a, b, t, _ in L: h.write(f'Dialogue: 0,{ts(a)},{ts(b)},C,,0,0,0,,{{\\pos(540,{y(a)})\\fscx82\\fscy82\\t(0,70,\\fscx104\\fscy104)\\t(70,120,\\fscx100\\fscy100)}}{t}\n')
+    for a, b, t, _ in L: h.write(f'Dialogue: 0,{ts(a)},{ts(b)},C,,0,0,0,,{{{BIG}\\pos(540,{y(a)})\\fscx82\\fscy82\\t(0,70,\\fscx104\\fscy104)\\t(70,120,\\fscx100\\fscy100){FN}}}{t}\n')
     box = lambda a, b, x0, x1, y0, y1, c, al='10': h.write(f"Dialogue: 1,{ts(a)},{ts(b)},H,,0,0,0,,{{\\an7\\pos(0,0)\\1c&H{c}&\\1a&H{al}&\\p1}}m {x0} {y0} l {x1} {y0} {x1} {y1} {x0} {y1}{{\\p0}}\n")
     txt = lambda a, b, x, y_, t, fs, c='FFFFFF', fx='': h.write(f"Dialogue: 2,{ts(a)},{ts(b)},H,,0,0,0,,{{\\pos({x},{y_})\\fs{fs}\\1c&H{c}&{fx}}}{t}\n")
     a0 = SCORE[0][0]; Y0, Y1 = 120, 208; ym_ = (Y0 + Y1) // 2
@@ -30,8 +34,8 @@ with open(W + 'rcap.ass', 'w') as h:
     for i, (t, r, b) in enumerate(SCORE):
         e = SCORE[i + 1][0] if i + 1 < len(SCORE) else END; p = SCORE[i - 1] if i else (0, r, b); pop = '\\fscx190\\fscy190\\t(0,220,\\fscx100\\fscy100)'
         for x, v, o in ((480, r, p[1]), (600, b, p[2])): txt(t, e, x, ym_, v, 72, '30D8FF' if v != o else 'FFFFFF', pop if v != o else '')
-    for a, b, t in ROUND: box(a, b, 180, 900, Y1 + 8, Y1 + 70, 'F4F4F4'); txt(a, b, 540, Y1 + 39, t, 38, '201410')
-    txt(a0, 11.3, 540, Y1 + 96, 'official goals, as of 26 December 2026', 28, 'E8E8E8')
+    for a, b, t in ROUND: box(a, b, 180, 900, Y1 + 8, Y1 + 70, 'F4F4F4'); txt(a, b, 540, Y1 + 39, t, 56 if HI else 38, '201410', FN)
+    txt(a0, 11.3, 540, Y1 + 96, NOTE, 40 if HI else 28, 'E8E8E8', FN)
 # ------------------------------------------------ sound design, all synthesised here
 n = int(DUR * SR); T = np.arange(n) / SR; mus = np.zeros(n); fx = np.zeros(n); rng = np.random.default_rng(3)
 def lp(x, fc): X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(X / (1 + (f / fc) ** 4), len(x))
