@@ -76,3 +76,12 @@ def chain(*fs):
         for g in fs: p = g(fr, p, fl) or p
         return p
     return f
+import duel as DU_
+_drop = DU_.drop
+def drop(o, f, to, h=2.5, d=9, squash=False):
+    """as before, but nothing hangs in view while it waits to fall"""
+    r = _drop(o, f, to, h, d, squash)
+    for q in [o, *o.children]:
+        for fr, v in ((0, True), (max(1, f - d), False)): q.hide_render = v; q.keyframe_insert('hide_render', frame=fr)
+    return r
+DU_.drop = drop
