@@ -1,7 +1,8 @@
 """python semishots.py <shot> [--frames 1,20] [--w 720] [--spp 16] [--out dir]"""
 from edg99 import *
+from hq99 import *
+import hq99
 from semitable import SHOTS as T
-RT2 = lambda: mat('tr2', (1., .03, .02), .35, emit=.5)
 KL, DO = dict(who='klu', bat_=True), dict(who='don', bat_=True)
 def runbat(a): hold_bat(a, 'R', False); return a
 def d01(N):   # TEASE: four balls, one run
@@ -106,7 +107,4 @@ def d27(N):   # PUSH: the last ball rolled along the ground
     cam(K_)
 def cv(N):
     edg(2, near=(0, 6, 3)); stumps(0, 8, GZ + .012); d = man99(**DO); P = go(d, 12, .25, 6.6, None, lambda f: .06, post=lambda f, p: nod(p, .05)); face(d, 1, open=.8, browup=1.); bpy.context.scene.frame_set(1); b = bat(); b.location = (-.42, 5.75, GZ + .32); b.rotation_euler = (.9, .15, .7); h = P[0]['head']; title('1 RUN', 1, (.05, 11, GZ + 5.75), 1.5, YT()); title('4 BALLS', 1, (.05, 10.9, GZ + 4.55), .95, WT()); cam([(1, (-.15, 2.9, .85), (.08, 6.6, 1.72), 38)])
-if __name__ == '__main__':
-    S.SHOTS = T
-    for k in T: setattr(S, k, globals()[k])
-    S.main()
+if __name__ == '__main__': hq99.main(T, globals())
