@@ -61,10 +61,13 @@ K92.flag_png = flag_png
 # ---------------------------------------------------------------- the ground at night
 RB, RA, RS = 31., 33., 35.5      # rope, advertising boards, first row
 def em(name, c, e): m = bpy.data.materials.get(name) or mat(name, c, .5, emit=e); return m
+BOARDS = None      # other words for shots that are not Durban: (tag, six texts)
 def ringads(a0, a1, seg=6.):
     from PIL import Image, ImageDraw, ImageFont
     AD = [('DURBAN 2007', (14, 40, 120), (255,) * 3), ('T20 WORLD CUP', (235, 235, 235), (190, 20, 40)), ('INDIA v ENGLAND', (12, 12, 18), (250, 200, 60)), ('KINGSMEAD', (0, 95, 60), (255,) * 3), ('19 SEPTEMBER', (200, 30, 40), (255,) * 3), ('SUPER EIGHTS', (245, 180, 20), (20, 20, 40))]
-    f = '/root/work/ads07.png'; W, H = 900, 130; im = Image.new('RGB', (W * 6, H)); d = ImageDraw.Draw(im)
+    tag = 'ads07'
+    if BOARDS: tag, w = BOARDS; AD = [(t,) + q[1:] for t, q in zip(w, AD)]
+    f = f'/root/work/{tag}.png'; W, H = 900, 130; im = Image.new('RGB', (W * 6, H)); d = ImageDraw.Draw(im)
     for i, (s, b, c) in enumerate(AD):
         d.rectangle((i * W, 0, i * W + W, H), fill=b); k = 100
         while ImageFont.truetype(K92.FB, k).getlength(s) > W * .86: k -= 3
