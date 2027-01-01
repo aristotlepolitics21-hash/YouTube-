@@ -1,5 +1,5 @@
 """All sound except the voice is synthesised here: score, machine beds and effects, placed from the shot list."""
-import numpy as np, subprocess, sys; from scipy.signal import butter, sosfilt, sosfiltfilt, fftconvolve; from scipy.io import wavfile
+import numpy as np, subprocess, sys, os; from scipy.signal import butter, sosfilt, sosfiltfilt, fftconvolve; from scipy.io import wavfile
 from timeline import SHOTS, OFF, DUR, TOTAL
 SR = 48000; N = int(TOTAL * SR); rng = np.random.default_rng(7)
 def filt(x, lo=None, hi=None, o=2):
@@ -83,15 +83,16 @@ ir = np.stack([noise(2.8) * np.exp(-T(2.8) * 2.3) for _ in "lr"], 1); ir = np.st
 wet = lambda x: np.stack([fftconvolve(x[:, k], ir[:, k])[:len(x)] for k in (0, 1)], 1)
 mus = mus * .75 + wet(mus) * .45; fx = fx + wet(fx) * .22
 vo = np.zeros(len(mus))
-for n in DUR:
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"audio/n{n:02d}.flac", "-af", "highpass=f=75,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3600:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.6:attack=8:release=140:makeup=1.5", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout
-    x = np.frombuffer(raw, np.float32).astype(float); i = int(OFF[n] * SR); vo[i:i + len(x)] += x
+HI = os.environ.get("FILM_LANG") == "hi"; B = "build/hi" if HI else "build"                       # Hindi voice is one file, already placed on the film's timing
+for n in ([0] if HI else DUR):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "build/hi/vo.wav" if HI else f"audio/n{n:02d}.flac", "-af", "highpass=f=75,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3600:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.6:attack=8:release=140:makeup=1.5", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(float); i = 0 if HI else int(OFF[n] * SR); x = x[:len(vo) - i]; vo[i:i + len(x)] += x
 k = np.abs(vo); act = sosfiltfilt(butter(1, 2.2, fs=SR, output="sos"), (k > .012).astype(float)).clip(0, 1); act = np.minimum(1, act * 1.35)
 rms = lambda x: np.sqrt((x[np.abs(x) > 1e-4]**2).mean()); vo *= .13 / rms(vo); mus *= .050 / rms(mus); bed *= .9; fx *= .55
 mix = mus * (1 - .62 * act[:, None]) + bed * .24 * (1 - .60 * act[:, None]) + fx * (1 - .52 * act[:, None]); v2 = np.stack([vo, vo], 1); out = (mix + v2)[:N]
 e = np.ones(N); e[:int(.8 * SR)] = np.linspace(0, 1, int(.8 * SR)); e[-int(1.6 * SR):] = np.linspace(1, 0, int(1.6 * SR)); out *= e[:, None]
 vr = [20 * np.log10(rms(v2[int(OFF[n] * SR):int((OFF[n] + DUR[n]) * SR)][:, 0]) / rms((mix[int(OFF[n] * SR):int((OFF[n] + DUR[n]) * SR)][:, 0]))) for n in DUR]; print("voice above backing, dB:", [round(x, 1) for x in vr])
-pk = np.abs(out).max(); print("peak", pk); wavfile.write("build/mix_raw.wav", SR, (out / max(1, pk / .97)).astype(np.float32))
-m = subprocess.run("ffmpeg -hide_banner -i build/mix_raw.wav -af loudnorm=I=-14:TP=-1.2:LRA=9:print_format=json -f null -", shell=True, capture_output=True, text=True).stderr; import json; j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
-subprocess.run(f"ffmpeg -v error -y -i build/mix_raw.wav -af loudnorm=I=-14:TP=-1.2:LRA=9:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true -ar 48000 build/mix.wav", shell=True, check=True)
-print(subprocess.run("ffmpeg -hide_banner -i build/mix.wav -af ebur128=peak=true -f null - 2>&1 | tail -12", shell=True, capture_output=True, text=True).stdout)
+pk = np.abs(out).max(); print("peak", pk); wavfile.write(f"{B}/mix_raw.wav", SR, (out / max(1, pk / .97)).astype(np.float32))
+m = subprocess.run(f"ffmpeg -hide_banner -i {B}/mix_raw.wav -af loudnorm=I=-14:TP=-1.2:LRA=9:print_format=json -f null -", shell=True, capture_output=True, text=True).stderr; import json; j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
+subprocess.run(f"ffmpeg -v error -y -i {B}/mix_raw.wav -af loudnorm=I=-14:TP=-1.2:LRA=9:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true -ar 48000 {B}/mix.wav", shell=True, check=True)
+print(subprocess.run(f"ffmpeg -hide_banner -i {B}/mix.wav -af ebur128=peak=true -f null - 2>&1 | tail -12", shell=True, capture_output=True, text=True).stdout)

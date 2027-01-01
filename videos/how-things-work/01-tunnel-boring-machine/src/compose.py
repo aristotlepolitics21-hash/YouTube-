@@ -1,25 +1,30 @@
-"""python compose.py SHOT[,..]: frames -> 30 fps 1080p clip with crisp overlays and subtitles -> build/clips/SHOT.mp4"""
-import sys, json, subprocess, os, numpy as np
+"""[FILM_LANG=hi] python compose.py SHOT[,..]: frames -> 30 fps 1080p clip with crisp overlays and subtitles -> build/clips/SHOT.mp4"""
+import sys, json, subprocess, os, re, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from timeline import SHOTS, FPS, OUT
 W, H, S = 1920, 1080, 2; FD = "/usr/share/fonts/opentype/inter/"; _f = {}
+HI = os.environ.get("FILM_LANG") == "hi"; B = "build/hi" if HI else "build"                            # Hindi: own subtitles, labels, font and clips; same frames
+if HI: from labels_hi import H as TR
+sub_lines = {x[2] for x in json.load(open(f"{B}/subs.json"))}
+def tr(t): return t if not HI or not t or t in sub_lines or re.fullmatch(r"[\d.,± ]+", t) else TR[t]
 def F(n, z):
-    if (n, z) not in _f: _f[n, z] = ImageFont.truetype(f"{FD}{n}.otf", int(z * S))
+    if (n, z) not in _f: _f[n, z] = ImageFont.truetype(f"src/fonts/Mukta-{n.split(chr(45))[1]}.ttf", int(z * S * 1.04)) if HI else ImageFont.truetype(f"{FD}{n}.otf", int(z * S))
     return _f[n, z]
-subs = json.load(open("build/subs.json")); CY = (70, 205, 255); AM = (255, 176, 62); WH = (245, 248, 252); ids = list(SHOTS)
+subs = json.load(open(f"{B}/subs.json")); CY = (70, 205, 255); AM = (255, 176, 62); WH = (245, 248, 252); ids = list(SHOTS)
 def ez(u): u = max(0., min(1., u)); return u * u * (3 - 2 * u)
 def fade(t, on, off, i=.3, o=.25): return ez((t - on) / i) * (1 - ez((t - (off - o)) / o))
 class C:
     def __init__(s): s.im = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0)); s.d = ImageDraw.Draw(s.im); s.used = False
     def al(s, c, a): return (*c[:3], int(255 * a))
     def text(s, x, y, t, f, c, a, anchor="la", sh=True):
-        s.used = True
+        s.used = True; t = tr(t)
+        if HI and anchor[1] == "a": y -= .13 * f.size / S                                            # Mukta sits lower than Inter
         if sh: s.d.text((x * S + 3, y * S + 4), t, font=f, fill=(0, 0, 0, int(190 * a)), anchor=anchor, stroke_width=3, stroke_fill=(0, 0, 0, int(95 * a)))
         s.d.text((x * S, y * S), t, font=f, fill=s.al(c, a), anchor=anchor)
     def line(s, p, c, a, w=2.5): s.used = True; s.d.line([(x * S, y * S) for x, y in p], fill=s.al(c, a), width=int(w * S), joint="curve")
     def plate(s, x0, y0, x1, y1, a, r=10, col=(6, 10, 18)): s.used = True; s.d.rounded_rectangle((x0 * S, y0 * S, x1 * S, y1 * S), r * S, fill=s.al(col, a))
     def dot(s, x, y, r, c, a): s.used = True; s.d.ellipse(((x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S), fill=s.al(c, a))
-def wid(t, f): return f.getlength(t) / S
+def wid(t, f): return f.getlength(tr(t)) / S
 def label(c, l, q, t):
     x, y, z = q["at"]; x *= W; y *= H; off = l["off"] if l["off"] is not None else 99; a = fade(t, l["on"], off)
     if a <= 0 or z <= 0 or not (-10 < x < W + 10 and -10 < y < H + 10): return
@@ -53,7 +58,7 @@ def stat(c, l, q, t):
     a = fade(t, l["on"], l["off"]); 
     if a <= 0: return
     f, g = F("InterDisplay-Bold", 92), F("Inter-Medium", 27); w = max(wid(l["text"], f), wid(l["sub"], g)); x = W - 90 - w; y = 690 + 14 * (1 - ez((t - l["on"]) / .5))
-    c.plate(x - 28, y - 12, x + w + 28, y + 158, .72 * a, 14); c.text(x, y, l["text"], f, WH, a, sh=False); c.text(x + 3, y + 110, l["sub"], g, (150, 215, 245), a, sh=False)
+    dy = 22 if HI else 0; c.plate(x - 28, y - 12, x + w + 28, y + 158 + dy, .72 * a, 14); c.text(x, y, l["text"], f, WH, a, sh=False); c.text(x + 3, y + 110 + dy, l["sub"], g, (150, 215, 245), a, sh=False)
 def counter(c, l, q, t):
     a = fade(t, l["on"], l["off"]); 
     if a <= 0: return
@@ -67,7 +72,9 @@ def gauges(c, l, q, t):
         if y > 100: c.plate(1416 + 408 * .40, y + 40, 1416 + 408 * .60, y + 70, .38 * a, 4, (88, 222, 140))
         c.plate(1416, y + 44, 1416 + 408 * max(.06, min(1, v)), y + 66, a, 11, col)
     c.text(1824, 76, "FASTER" if q["speed"] > .5 else "SLOWER" if q["speed"] < .15 else "", g, CY, a, "ra", False); c.text(1824, 178, "balanced" if ok else "too low" if p < .5 else "too high", g, pc, a, "ra", False); c.text(1416, 262, "Illustrative, not to scale. Green = balanced", F("Inter-Medium", 17), (150, 165, 182), a, sh=False)
-def note(c, text, a): c.text(70, 1022, text, F("Inter-Medium", 20), (205, 214, 224), a * .8)
+def note(c, text, a):
+    if HI and a > 0: f = F("Inter-Medium", 23); c.plate(58, 1018, 84 + wid(text, f), 1054, .5 * a, 6); c.text(70, 1020, text, f, (215, 224, 234), a * .9, sh=False); return   # small Devanagari needs a plate, not a shadow
+    c.text(70, 1022, text, F("Inter-Medium", 20), (205, 214, 224), a * .8)
 def title(c, l, q, t):
     a = fade(t, l["on"], l["off"], .5, .4); u = ez((t - l["on"]) / .9)
     if a <= 0: return
@@ -88,7 +95,7 @@ def overlay(sid, D, i, n):
             f = F("Inter-SemiBold", 37); w = wid(tx, f); c.plate(W / 2 - w / 2 - 22, 938, W / 2 + w / 2 + 22, 998, .62, 10); c.text(W / 2, 968, tx, f, WH, 1, "mm", False)
     return c.im.reduce(S) if c.used else None
 def run(sid):
-    n = SHOTS[sid]["frames"] * OUT // FPS; D = json.load(open(f"build/overlay/{sid}.json")); os.makedirs("build/clips", exist_ok=True)
+    n = SHOTS[sid]["frames"] * OUT // FPS; D = json.load(open(f"build/overlay/{sid}.json")); os.makedirs(f"{B}/clips", exist_ok=True)
     half = all(os.path.exists(f"build/half/{sid}/{k:05d}.png") for k in range(SHOTS[sid]["frames"])); src, rate, mid = f"build/frames/{sid}", FPS, f"minterpolate=fps={OUT}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,"
     if half:                                # fast shots: real in-between frames, no interpolation
         src, rate, mid = f"build/full/{sid}", OUT, ""; os.makedirs(src, exist_ok=True)
@@ -98,7 +105,7 @@ def run(sid):
                 if not os.path.lexists(p): os.symlink(os.path.abspath(f"build/{q}/{sid}/{k:05d}.png"), p)
     vf = f"tpad=stop_mode=clone:stop_duration=0.3,{mid}scale={W}:{H}:flags=lanczos,unsharp=5:5:0.55,eq=contrast=1.04:saturation=1.06,vignette=PI/6"
     r = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "1", "-framerate", str(rate), "-i", f"{src}/%05d.png", "-vf", vf, "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
-    tmp = f"build/clips/{sid}.tmp.mp4"; w = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(OUT), "-i", "-", "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-threads", "2", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE); last = None
+    tmp = f"{B}/clips/{sid}.tmp.mp4"; w = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(OUT), "-i", "-", "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-threads", "2", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE); last = None
     prev = ids[ids.index(sid) - 1] if ids.index(sid) else None; dis = None
     if prev and SHOTS[prev]["n"] != SHOTS[sid]["n"]: dis = np.asarray(Image.open(f"build/frames/{prev}/{SHOTS[prev]['frames']-1:05d}.png").convert("RGB").resize((W, H), Image.LANCZOS)).astype(np.float32)
     for i in range(n):
@@ -109,6 +116,6 @@ def run(sid):
         if o: im.paste(o, (0, 0), o)
         if sid == ids[-1] and n - i < 24: im = Image.fromarray((np.asarray(im) * ez((n - i - 1) / 24)).astype(np.uint8))
         w.stdin.write(im.tobytes())
-    w.stdin.close(); w.wait(); r.stdout.close(); r.wait(); os.replace(tmp, f"build/clips/{sid}.mp4"); print("CLIP", sid, n, flush=True)
+    w.stdin.close(); w.wait(); r.stdout.close(); r.wait(); os.replace(tmp, f"{B}/clips/{sid}.mp4"); print("CLIP", sid, n, flush=True)
 if __name__ == "__main__":
     for s in sys.argv[1].split(","): run(s)
