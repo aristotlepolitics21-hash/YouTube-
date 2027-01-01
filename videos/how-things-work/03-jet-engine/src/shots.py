@@ -140,7 +140,7 @@ def s14(m, cam, D):
     sky("day", 120, 1.); p = T.Plane(m, gear=False, engines=(-1,), gone=CUT, hot=True); par = p.jl.root; a = T.Air(m["air"], 700, False, -2.2, 6, 2.6, .010, .45, parent=par); b = T.Air(m["air"], 200, True, -2.2, 5, 1.8, .006, .3, seed=3, parent=par); l = point(EN + V((1.8, -.24, .05)), 3, (1, .45, .12), .03); k = T.Jet(m, parent=None); k.root.location = EN * 1; k.root.location.y = T.Plane.EY
     def up(t):
         p.spin(SP * 1.3 * t); T.fire(t); s = soft(t, .7, D * .97); r = mix(1.0, 11.5, s**1.7); d = mix((-.25, -1, .42), (-.72, -1, .10), soft(t, .5, 2.6)).normalized(); e = mix((1.72, -.10, .06), (1.5, 1.6, 1.1), soft(t, 1.0, D)) + d * r; a.set(t, eye=e); b.set(t, eye=e); aim(cam, EN + e, EN + mix((1.80, -.10, .05), (1.5, 2.3, 1.1), soft(t, .6, D * .9)), mix(30, 24, s))
-    return up, [L("आग", lambda t: EN + at(1.80, .27, 150), .25, 1.15, -190, -260), L("पंखा", lambda t: EN + at(.0, .6, 170), 1.35, 2.35, -200, -280)]
+    return up, [L("आग", lambda t: EN + at(1.80, .27, 150), .25, 1.15, -190, -260), L("पंखा", lambda t: EN + at(.0, .6, 170), 2.2, 3.4, -200, -280)]
 def s15(m, cam, D):
     sky("dusk", 150, 1.15); p = T.Plane(m, gear=False); q = [point(V((T.Plane.EX + 2.4, sg * T.Plane.EY, T.Plane.EZ)), 20, (1, .35, .08), .15) for sg in (1, -1)]; p.root.rotation_euler[1] = R(5)
     def up(t): p.spin(150 * t); s = ease(lin(t, D) * .8 + .1); aim(cam, mix((-13.5, -25.5, -7.5), (-4.5, -32, -8.0), s), mix((15.5, 0, 1.5), (17.8, 0, 3.4), s), 25)
