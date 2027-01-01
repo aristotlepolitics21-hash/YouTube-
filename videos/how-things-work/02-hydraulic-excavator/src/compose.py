@@ -73,7 +73,7 @@ def overlay(sid, D, i):
 def grade(src): return f"scale={W}:{H}:flags=lanczos,unsharp=5:5:0.5,eq=contrast=1.05:saturation=1.10,vignette=PI/7"
 def run(sid):
     n = SHOTS[sid]["frames"]; D = json.load(open(f"build/overlay/{sid}.json")); os.makedirs("build/clips", exist_ok=True); tmp = f"build/clips/{sid}.tmp.mp4"
-    r = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "1", "-framerate", "30", "-i", f"build/frames/{sid}/%05d.png", "-vf", grade(0), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); w = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-crf", "11", "-preset", "veryfast", "-threads", "1", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+    r = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "1", "-framerate", "30", "-i", f"build/steady/{sid}/%05d.png", "-vf", grade(0), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); w = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-crf", "11", "-preset", "veryfast", "-threads", "1", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
     for i in range(n): im = Image.frombytes("RGB", (W, H), r.stdout.read(W * H * 3)); o = overlay(sid, D, i); im.paste(o, (0, 0), o); w.stdin.write(im.tobytes())
     w.stdin.close(); w.wait(); r.stdout.close(); r.wait(); os.replace(tmp, f"build/clips/{sid}.mp4"); print("CLIP", sid, n, flush=True)
 if __name__ == "__main__":
