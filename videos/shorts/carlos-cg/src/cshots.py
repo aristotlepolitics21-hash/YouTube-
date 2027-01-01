@@ -33,12 +33,12 @@ def c01(N):   # TEASE: the ball is going wide
     gerland(N, 90, 80, near=(4, 8, 6)); keeper(N); wall(N); o, q = fly(N, .16, .60, 1.25); chase(q, N, (.75, -3.4, .35), (-1.5, 9, .15), 34)
 def duck(a, k):
     def g(f, p):
-        u = k(f); legs(p, .85 * u); lean(p, .65 * u, arms=.3)
-        for sd, s in (('L', 1), ('R', -1)): W, P = a.fk(*p); p = a.reach(*p, sd, P['head'] + V((s * .13, .02, .17)), elbow=V((s, -.3, .1)), hand=(V((-s * .6, .2, .5)).normalized(), V((0, 0, -1))), w=u)
+        u = k(f); legs(p, u); legs(p, .75 * u); lean(p, .95 * u, arms=.1); p = nod(p, .55 * u)
+        for sd, s in (('L', 1), ('R', -1)): W, P = a.fk(*p); p = a.reach(*p, sd, P['head'] + V((s * .125, -.03, .10)), elbow=V((s * 1.2, -.5, -.5)), hand=(V((-s * .25, .75, .6)).normalized(), V((-s, 0, 0))), w=u)
         return p
     return g
 def c02(N):   # even the ball boy ducks
-    gerland(N, -90, 85, near=(10, GY + 1, 4)); keeper(N); wall(N); b = man97('bb'); go(b, N, 9.6, GY + 1.4, None, lambda f: -.28, post=duck(b, H_(12, 24))); o, q = fly(N, .30, .84, 1.7); cam([(1, (11.0, GY + 5.4, 1.75), (8.5, 14, 1.35), 36), (N, (10.7, GY + 4.9, 1.6), (8.5, 14, 1.25), 38)], dof=4.)
+    gerland(N, -90, 85, near=(10, GY + 1, 4)); keeper(N); wall(N); b = man97('bb'); go(b, N, 9.6, GY + 1.4, None, lambda f: -.28, post=duck(b, H_(14, 24))); o, q = fly(N, .34, .84, 2.6); cam([(1, (11.0, GY + 5.4, 1.75), (8.5, 14, 1.35), 36), (N, (10.7, GY + 4.9, 1.6), (8.5, 14, 1.25), 38)], dof=4.)
 def c03(N):   # the spinning ball, very close, hanging in the air
     gerland(N, 75, 90, near=(5, 10, 2), grass=0); o, q = fly(N, .655, .70, 1., spin=.42); K_ = [(f, tuple(q[f - 1] + V((.95 - .5 * f / N, -1.0, .02))), tuple(q[f - 1] + V((-.02, 0, .03))), 52) for f in sorted({*range(1, N, 4), N})]; cam(K_, dof=2.2, shake=.004)
 def scene(N, **k): wall(N); keeper(N); [(place(a, x, y, yaw=math.atan2(x0 - x, -(y0 - y))), act(a, N, '113_21', 1 + i * 1.4, speed=.5)) for i, (w, x, y, x0, y0) in enumerate((('b1', 6.5, 4, 0, GY), ('b2', -5.5, 6, 0, GY), ('f5', 5.4, 5.5, 0, -11), ('b3', -8, -9, 0, 0), ('ref', 5.2, -8, 0, 0))) for a in [man97(w)]]
@@ -65,7 +65,7 @@ def c11(N):   # the long run-up
 def c12(N):   # left foot, full power
     gerland(N, 62, 85, near=(KX, KY, 2.4), grass=16000); a = man97('rc'); hit = 11; kickL(a, N, hit, SPOT, slow=.55); ballat(N, hit, slow=.55); cam([(1, (KX - 2.3, KY - 1.9, .75), (KX - .12, KY - .50, .84), 34), (N, (KX - 2.1, KY - 2.1, .65), (KX - .02, KY - .25, .86), 34)], dof=3.2)
 def c13(N):   # right of the wall, going wide
-    gerland(N, 86, 85, near=(KX, KY, 5)); a = man97('rc'); hit = 5; kickL(a, N, hit, SPOT, slow=.42); wall(N, hop_=14); keeper(N); q = [flight(max(0, (f - hit) / (N - hit)) ** .9 * .70) for f in range(1, N + 1)]; o = ball(); ballkeys(o, q); trail(q, None, tail=9., r=.035, e=2.); s = H_(10, 50)
+    gerland(N, 86, 85, near=(KX, KY, 5)); a = man97('rc'); hit = 5; kickL(a, N, hit, SPOT, slow=.42); wall(N, hop_=14); keeper(N); q = [flight(max(0, (f - hit) / (N - hit)) ** .9 * .70) for f in range(1, N + 1)]; o = ball(); ballkeys(o, q); trail(q, None, tail=3.2, r=.022, e=2.); s = H_(10, 50)
     for f in range(1, N + 1): o.scale = (1 + 1.1 * s(f),) * 3; o.keyframe_insert('scale', frame=f)
     K_ = []
     for f in sorted({*range(1, N, 4), N}): u = H_(4, N)(f); b = q[f - 1]; K_.append((f, tuple(V((KX + 1.3, KY - 4.6, 1.35)).lerp(V((3.0, 1.5, 1.9)), u)), tuple(V((KX + .1, KY + 2, 1.05)).lerp(V((b.x - .45, b.y + 3, 1.5)), min(1, u * 2))), 36 + 2 * u))
@@ -123,4 +123,5 @@ def c23(N):   # he still does not know
     go(a, N, 0, -3, lambda f: min(f, 34) / 24 * .8, lambda f: PI, w=lambda f: 1 - H_(28, 40)(f), post=g); cam([(1, (.9, -6.9, 1.15), (.05, -2.4, 1.18), 40), (N, (.25, -5.6, 1.30), (.02, -1.8, 1.30), 42)], dof=2.6)
 def cv(N):
     gerland(N, 90, 80, near=(KX, KY - 2, 4)); a = man97('rc'); kickL(a, N, 26, SPOT); ballkeys(ball(), [flight(0)] * N, 0); wall(N); keeper(N); grow([p + V((0, 0, .05)) for p in path_()], -5, 0, N, (1, .70, .05), 'bend', .07, 4.); o = ball(); o.scale = (3.2,) * 3; o.location = flight(.80) + V((0, 0, .1)); cam([(1, (KX + 1.3, KY - 5.4, 4.3), (KX + 1.25, KY + 4, 1.05), 34), (N, (KX + 1.3, KY - 5.4, 4.3), (KX + 1.25, KY + 4, 1.05), 34)], dof=9)
+if 'c18' in sys.argv: sys.argv.append('--noblur')      # dashes jump back to the start: no smear
 if __name__ == '__main__': main(T, globals())
