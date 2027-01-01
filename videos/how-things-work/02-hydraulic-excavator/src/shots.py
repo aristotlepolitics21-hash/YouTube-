@@ -80,10 +80,11 @@ def s07(m, cam, D):
     def up(t): b = 350 * soft(t, .25, 1.75) + 3.5 * math.sin(t * 31) * soft(t, .6, 1.8); set_(max(0, b)); s = soft(t, 2.35, 3.5); aim(cam, mix((-.10, -1.50, 1.60), (-.22, -2.75, 1.05), s), mix((0, 0, 1.55), (0, 0, .60), s), 33)
     return up, [dict(kind="stat", text="350 बार", sub="मुख्य हाइड्रोलिक दबाव", on=1.35, off=2.55, y=180), L("350 बार", (.30, -.02, 1.9), 3.3, None, 290, -40, "हाइड्रोलिक सिस्टम", 1.1), L("2.3 बार", (.26, -.14, .42), 3.0, None, 190, 60, "आम कार का टायर", 1.1), dict(kind="stat", text="≈ 150 गुना", sub="", on=3.75, off=None, y=725)]
 # ---------------------------------------------------------------- 8. joystick and valve
+JOY = V((.432, .672, 1.775))                                             # lever head sits under the operator's palm
 def s08a(m, cam, D):
     G, ex = digscene(m, cam, 96, predig=.9); ld = E.Load(m, ex.bucket); ld.set(0); area((-.3, .75, 2.75), (.5, .75, 1.8), 30, .5, (1, .95, .88)); area((.5, 1.30, 2.6), (.4, .75, 1.8), 16, .4, (.85, .93, 1))
     def up(t):
-        k = soft(t, 1.95, 2.45); ex.hand(k); ex.joy[1].rotation_euler = (0, R(13) * k, 0); u = -.9 + .0 * t; ex.set(*E.digpose(5.2 - 1.2 * soft(t, 2.1, 4.2))); s = ease(lin(t, D)); aim(cam, mix((-.06, .56, 2.40), (.06, .50, 2.24), s), mix((.80, .80, 1.98), (.50, .72, 1.93), s), 21, 0, .55, 5)
+        k = soft(t, 1.95, 2.45); ex.hand(k); ex.joy[1].location = JOY + V((0, 0, .018 * k)); ex.joy[1].rotation_euler = (R(-6) * k, R(11) * k, 0); u = -.9 + .0 * t; ex.set(*E.digpose(5.2 - 1.2 * soft(t, 2.1, 4.2))); s = ease(lin(t, D)); aim(cam, mix((-.06, .56, 2.40), (.06, .50, 2.24), s), mix((.80, .80, 1.98), (.50, .72, 1.93), s), 21, 0, .55, 5)
     return up, [L("जॉयस्टिक", lambda t: ex.joy[1].matrix_world @ V((0, 0, .2)), 1.55, None, 140, -260)]
 def s08b(m, cam, D):
     studio(None, 1.15); area((0, -5, 3), (0, 0, 0), 240, 2.5, (1, .97, .93)); v = I.Valve(m)

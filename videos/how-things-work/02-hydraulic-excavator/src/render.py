@@ -4,7 +4,7 @@ import bpy; from bpy_extras.object_utils import world_to_camera_view as w2c; fro
 from stage2 import *; import model as T, shots as S; from timeline import SHOTS, FPS
 ap = argparse.ArgumentParser(); ap.add_argument("shots"); ap.add_argument("--frames"); ap.add_argument("--res", default="720x1280"); ap.add_argument("--spp", type=int, default=8); ap.add_argument("--out", default="build/frames"); ap.add_argument("--data", action="store_true"); ap.add_argument("--step", default="0/1"); ap.add_argument("--persist", action="store_true"); ap.add_argument("--threads", type=int, default=0); a = ap.parse_args(); w, h = map(int, a.res.split("x"))
 for sid in (SHOTS if a.shots == "all" else a.shots.split(",")):
-    t0 = time.time(); reset2(); sc, cam = setup(w, h, a.spp); sc.cycles.transparent_max_bounces = 28; cam.data.sensor_fit = "HORIZONTAL"; cam.data.sensor_width = 24; m = T.mats(); info = SHOTS[sid]; up, labels = S.ALL[sid](m, cam, info["dur"])
+    t0 = time.time(); reset2(); sc, cam = setup(w, h, a.spp); sc.cycles.transparent_max_bounces = 128; cam.data.sensor_fit = "HORIZONTAL"; cam.data.sensor_width = 24; m = T.mats(); info = SHOTS[sid]; up, labels = S.ALL[sid](m, cam, info["dur"])
     if a.threads: sc.render.threads_mode = "FIXED"; sc.render.threads = a.threads
     sc.render.use_persistent_data = a.persist
     wd = sc.world; wd.cycles.sampling_method = "MANUAL"; wd.cycles.sample_map_resolution = 1024
