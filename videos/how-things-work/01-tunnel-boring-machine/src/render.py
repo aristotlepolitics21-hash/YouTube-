@@ -5,7 +5,7 @@ from bpy_extras.object_utils import world_to_camera_view as w2c
 from mathutils import Vector as V
 import geo; _n = geo._noise; geo._noise = lambda nt, sc, d=4, vec=None, rough=.6: _n(nt, sc, min(d, 4), vec, rough)
 from stage import *; import model as T, shots as S; from timeline import SHOTS, FPS, OUT
-ap = argparse.ArgumentParser(); ap.add_argument("shots"); ap.add_argument("--frames"); ap.add_argument("--res", default="960x540"); ap.add_argument("--spp", type=int, default=6); ap.add_argument("--out", default="build/frames"); ap.add_argument("--data", action="store_true"); ap.add_argument("--step", default="0/1"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("shots"); ap.add_argument("--frames"); ap.add_argument("--res", default="960x540"); ap.add_argument("--spp", type=int, default=6); ap.add_argument("--out", default="build/frames"); ap.add_argument("--data", action="store_true"); ap.add_argument("--half", action="store_true", help="render the frames halfway between, for true 30 fps (use --out build/half)"); ap.add_argument("--step", default="0/1"); a = ap.parse_args()
 w, h = map(int, a.res.split("x"))
 for sid in (SHOTS if a.shots == "all" else a.shots.split(",")):
     t0 = time.time(); reset(); sc, cam = setup(w, h, a.spp); m = T.mats(); info = SHOTS[sid]; up, labels = S.ALL[sid](m, cam, info["dur"])
@@ -26,5 +26,5 @@ for sid in (SHOTS if a.shots == "all" else a.shots.split(",")):
     for f in fr:
         fp = f"{d}/{f:05d}.png"
         if os.path.exists(fp) and not a.frames: continue
-        up(f / FPS); sc.render.filepath = fp + ".tmp.png"; bpy.ops.render.render(write_still=True); os.replace(fp + ".tmp.png", fp); done += 1
+        up((f + .5 * a.half) / FPS); sc.render.filepath = fp + ".tmp.png"; bpy.ops.render.render(write_still=True); os.replace(fp + ".tmp.png", fp); done += 1
     print("SHOT", sid, done, "frames", round((time.time() - t1) / max(1, done), 2), "s/frame, build", round(t1 - t0, 1), flush=True)

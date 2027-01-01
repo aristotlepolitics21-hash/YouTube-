@@ -89,8 +89,15 @@ def overlay(sid, D, i, n):
     return c.im.reduce(S) if c.used else None
 def run(sid):
     n = SHOTS[sid]["frames"] * OUT // FPS; D = json.load(open(f"build/overlay/{sid}.json")); os.makedirs("build/clips", exist_ok=True)
-    vf = f"tpad=stop_mode=clone:stop_duration=0.3,minterpolate=fps={OUT}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,scale={W}:{H}:flags=lanczos,unsharp=5:5:0.55,eq=contrast=1.04:saturation=1.06,vignette=PI/6"
-    r = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "1", "-framerate", str(FPS), "-i", f"build/frames/{sid}/%05d.png", "-vf", vf, "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    half = all(os.path.exists(f"build/half/{sid}/{k:05d}.png") for k in range(SHOTS[sid]["frames"])); src, rate, mid = f"build/frames/{sid}", FPS, f"minterpolate=fps={OUT}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,"
+    if half:                                # fast shots: real in-between frames, no interpolation
+        src, rate, mid = f"build/full/{sid}", OUT, ""; os.makedirs(src, exist_ok=True)
+        for k in range(SHOTS[sid]["frames"]):
+            for j, q in enumerate(("frames", "half")):
+                p = f"{src}/{2 * k + j:05d}.png"
+                if not os.path.lexists(p): os.symlink(os.path.abspath(f"build/{q}/{sid}/{k:05d}.png"), p)
+    vf = f"tpad=stop_mode=clone:stop_duration=0.3,{mid}scale={W}:{H}:flags=lanczos,unsharp=5:5:0.55,eq=contrast=1.04:saturation=1.06,vignette=PI/6"
+    r = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "1", "-framerate", str(rate), "-i", f"{src}/%05d.png", "-vf", vf, "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     tmp = f"build/clips/{sid}.tmp.mp4"; w = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(OUT), "-i", "-", "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-threads", "2", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE); last = None
     prev = ids[ids.index(sid) - 1] if ids.index(sid) else None; dis = None
     if prev and SHOTS[prev]["n"] != SHOTS[sid]["n"]: dis = np.asarray(Image.open(f"build/frames/{prev}/{SHOTS[prev]['frames']-1:05d}.png").convert("RGB").resize((W, H), Image.LANCZOS)).astype(np.float32)

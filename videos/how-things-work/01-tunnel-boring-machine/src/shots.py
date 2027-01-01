@@ -186,7 +186,7 @@ def _explode(m, cam, d, sid):
             u = soft(t, 0, d); w = ease(t, loc(sid, 18.0), d * .96); a = mix((9, -19, 3.5), (-2, -22, 3.2), ease(t, 0, loc(sid, 18.0))).lerp(V((-12, -27, 6.0)), w)
             aim(cam, a, mix((1.8, 0, -1.0), (-4.5, 0, -.6), ease(t, 0, loc(sid, 18.0))).lerp(V((-11.5, 0, -.3)), w), 30)
     if sid == "s03a":
-        lb = [L("CUTTERHEAD", (11.5, -1.8, 3.0), loc(sid, 4.3), d, dx=70, dy=-90), L("EXCAVATION CHAMBER", (8.0, 0, 3.4), loc(sid, 6.6), d, sub="filled with soil in use", dx=-60, dy=-105), L("BULKHEAD", (5.1, -3.3, -.9), loc(sid, 10.2), d, dx=-120, dy=140)]
+        lb = [L("CUTTERHEAD", (11.5, -1.8, 3.0), loc(sid, 4.3), d, dx=70, dy=-90), L("EXCAVATION CHAMBER", (8.0, 0, .05), loc(sid, 6.6), d, sub="filled with soil in use", dx=-60, dy=-235), L("BULKHEAD", (5.1, -3.3, -.9), loc(sid, 10.2), d, dx=-120, dy=140)]
     else:
         lb = [L("MAIN DRIVE", (4.2 - 3.6, -1.3, 1.7), loc(sid, 12.2), loc(sid, 18.2), dx=60, dy=-130), L("SCREW CONVEYOR", (-5.5, -7.2, -2.9), loc(sid, 13.6), loc(sid, 21.5), dx=-90, dy=90),
               L("THRUST CYLINDERS", (-5.2, -1.3, 3.1), loc(sid, 15.8), loc(sid, 22.0), dx=-30, dy=-120), L("SEGMENT ERECTOR", (-12.2, -1.5, -1.2), loc(sid, 18.6), d + 1, dx=-50, dy=190), L("SHIELD", (-19, -2.2, 2.75), loc(sid, 21.4), d + 1, sub="steel tube around it all", dx=-40, dy=-95)]
