@@ -14,6 +14,8 @@ with open(W + 'yuvcap.ass', 'w') as h:
     for a, b, t, _ in L: h.write(f'Dialogue: 0,{ts(a)},{ts(b)},C,,0,0,0,,{{\\pos(540,{y(a)})\\fscx82\\fscy82\\t(0,70,\\fscx104\\fscy104)\\t(70,120,\\fscx100\\fscy100)}}{t}\n')
 HIT = {'d08': 22, 'd09': 16, 'd10': 14, 'd11': 33, 'd12': 18, 'd14': 19}; FROM, TO = SHOTS['d08'][0] / 24, SHOTS['d15'][0] / 24      # frame of each six
 with open(W + 'yuvcap.ass', 'a') as h:      # TV-style over tracker, top of the picture
+    for y, k, c, t_ in ((330, 150, 'FFFFFF', '6 GEND, 6 CHHAKKE'), (500, 104, '1478F0', 'FLINTOFF NE'), (620, 104, '1478F0', 'KYA KAHA THA?')):      # cover title
+        h.write(f'Dialogue: 3,{ts(-COVER / 24)},{ts(0)},C,,0,0,0,,{{\\an5\\pos(540,{y})\\fs{min(k, 112)}\\bord9\\1c&H{c}&}}{t_}\n')
     at = [(SHOTS[s][0] + f) / 24 for s, f in HIT.items()]; box = 'm 0 14 b 0 5 5 0 14 0 l 96 0 b 105 0 110 5 110 14 l 110 96 b 110 105 105 110 96 110 l 14 110 b 5 110 0 105 0 96 l 0 14'
     h.write(f'Dialogue: 1,{ts(FROM)},{ts(TO)},C,,0,0,0,,{{\\an5\\pos(540,232)\\fs44\\bord3\\fad(150,100)}}OVER 19  •  BROAD\n')
     for i, t in enumerate(at):
@@ -76,4 +78,4 @@ with open(W + 'yuvlist.txt', 'w') as h:
         for f in range(1, b - a + 1): p = f'{F}/{s}/{f:04d}.png'; assert os.path.getsize(p) > 1000, p; h.write(f"file '{p}'\nduration {1 / 24:.8f}\n"); k += 1
 print('frames', k)
 SEP = f"'between(t,{(SHOTS['d23'][0] + COVER) / 24:.3f},{(SHOTS['d25'][0] + COVER) / 24 - .001:.3f})'"
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', '24', '-f', 'concat', '-safe', '0', '-i', W + 'yuvlist.txt', '-itsoffset', f'{COVER / 24:.5f}', '-i', W + 'yuvmix.wav', '-map', '0:v', '-map', '1:a', '-vf', f'fps=24,scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,eq=saturation=.42:contrast=1.04:enable={SEP},colorbalance=rm=.10:bm=-.10:enable={SEP},vignette=PI/5.5,noise=alls=5:allf=t,ass={W}yuvcap.ass:fontsdir=/root/.fonts,format=yuv420p', '-c:v', 'libx264', '-crf', '18', '-maxrate', '14M', '-bufsize', '20M', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-t', f'{k / 24:.4f}', '-movflags', '+faststart', OUT], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', '24', '-f', 'concat', '-safe', '0', '-i', W + 'yuvlist.txt', '-itsoffset', f'{COVER / 24:.5f}', '-i', W + 'yuvmix.wav', '-map', '0:v', '-map', '1:a', '-vf', f'fps=24,scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,eq=saturation=.42:contrast=1.04:enable={SEP},colorbalance=rm=.10:bm=-.10:enable={SEP},eq=gamma=1.10:saturation=1.06,vignette=PI/9,noise=alls=2:allf=t,ass={W}yuvcap.ass:fontsdir=/root/.fonts,format=yuv420p', '-c:v', 'libx264', '-crf', '19', '-maxrate', '10M', '-bufsize', '14M', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-t', f'{k / 24:.4f}', '-movflags', '+faststart', OUT], check=True)
