@@ -19,7 +19,7 @@ def runway(m):
     for i in range(-20, 40): p.verts([(i * 30, -.45, Z + .004), (i * 30 + 18, -.45, Z + .004), (i * 30 + 18, .45, Z + .004), (i * 30, .45, Z + .004)], [(0, 1, 2, 3)], w)
     for y in (-22, 22): p.verts([(-600, y - .45, Z + .004), (900, y - .45, Z + .004), (900, y + .45, Z + .004), (-600, y + .45, Z + .004)], [(0, 1, 2, 3)], w)
     g_ = T.gloss("grass", (.055, .085, .025), .9, 0); [p.verts([(-900, y0, Z + .006), (900, y0, Z + .006), (900, y1, Z + .006), (-900, y1, Z + .006)], [(0, 1, 2, 3)], g_) for y0, y1 in ((30, 900), (-900, -30))]; p.done()
-EN = V((T.Plane.EX, -T.Plane.EY, T.Plane.EZ)); CUT = (95, 235); SP = 40.          # blade speed in cutaways, degrees a second (slowed for the eye)
+EN = V((T.Plane.EX, -T.Plane.EY, T.Plane.EZ)); CUT = (95, 235); SP = 26.          # blade speed in cutaways, degrees a second (slowed for the eye)
 def at(x, r, d): return polar(r, d, x)
 # ---------------------------------------------------------------- 1. the breath
 def s01a(m, cam, D):
@@ -56,7 +56,7 @@ def s04(m, cam, D):
 # ---------------------------------------------------------------- 4. two paths
 def s05(m, cam, D):
     studio(); j = T.Jet(m, gone=CUT); T.fire(0); a = T.Air(m["air"], 620, False, -2.0, 4.0, 1.5); b = T.Air(m["air"], 190, True, -2.0, 4.0, 1.3, seed=3)
-    def up(t): j.spin(SP * 1.6 * t); T.fire(t); a.set(t); b.set(t); s = ease(lin(t, D) * .9 + .05); look(cam, mix((-2.5, -2.5, 1.3), (-.9, -3.1, 1.45), s), mix((.10, 0, .0), (.62, 0, .05), s), 30, (-.25, 0, 1))
+    def up(t): j.spin(SP * 1.3 * t); T.fire(t); a.set(t); b.set(t); s = ease(lin(t, D) * .9 + .05); look(cam, mix((-2.5, -2.5, 1.3), (-.9, -3.1, 1.45), s), mix((.10, 0, .0), (.62, 0, .05), s), 30, (-.25, 0, 1))
     return up, [L("पंखा", at(.02, .62, 150), .1, 1.35, -120, -330), L("बाहरी हवा", at(.95, .67, 120), 1.5, None, 60, -260), L("अंदरूनी हवा", at(.55, .40, 190), 1.75, None, 60, 390)]
 def s06a(m, cam, D):
     studio(.9); j = T.Jet(m, gone=CUT); b = T.Air(m["air"], 420, True, -.6, 2.9, .9, .0042, .18, seed=3); T.fire(0)
@@ -64,20 +64,21 @@ def s06a(m, cam, D):
     return up, [L("घूमते ब्लेड", lambda t: at(1.10, .26, 170), 1.15, None, 60, -300)]
 def s06b(m, cam, D):
     studio(.9); j = T.Jet(m, gone=CUT); b = T.Air(m["air"], 520, True, .6, 1.64, .55, .0036, .12, seed=5); T.fire(0)
-    def up(t): j.spin(SP * .7 * t); b.set(t); T.fire(t); s = ease(lin(t, D) * .9 + .05); look(cam, mix((.80, -.92, .42), (1.12, -.84, .40), s), mix((1.16, -.08, .03), (1.36, -.08, .03), s), 30, (-.12, 0, 1))
+    def up(t): j.spin(SP * .9 * t); b.set(t); T.fire(t); s = ease(lin(t, D) * .9 + .05); look(cam, mix((.80, -.92, .42), (1.12, -.84, .40), s), mix((1.16, -.08, .03), (1.36, -.08, .03), s), 30, (-.12, 0, 1))
     return up, [stat("≈ 30 गुना", "हवा का दबाव", 1.35)]
 # ---------------------------------------------------------------- 5. fire
 def s07(m, cam, D):
     studio(.6); j = T.Jet(m, gone=CUT, hot=True); la, lb = hotlight(); b = T.Air(m["air"], 260, True, 1.15, 2.9, .7, .0036, .14, seed=7)
+    gl = next(n for n in m["glow"].node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Emission Strength"]; g0 = gl.default_value
     def up(t):
-        k = soft(t, .55, 1.5); j.spin(SP * t); b.set(t); T.fire(t); la.data.energy, lb.data.energy = 1.8 * k * (1 + .08 * math.sin(t * 31)), 1.3 * k * (1 + .08 * math.sin(t * 27 + 1))
+        k = soft(t, .70, 1.5); gl.default_value = g0 * (.03 + .97 * soft(t, 1.0, 2.2)); j.spin(SP * t); b.set(t, gate=1.66 + 1.4 * soft(t, .80, 2.0)); T.fire(t); la.data.energy, lb.data.energy = 1.8 * k * (1 + .08 * math.sin(t * 31)), 1.3 * k * (1 + .08 * math.sin(t * 27 + 1))
         for i, o in enumerate(j.fl): q = max(.001, k * (1 + .07 * math.sin(t * 23 + i * 2.1))); o.scale = (q, .6 + .4 * k, .6 + .4 * k); o.hide_render = k < .02
         s = ease(lin(t, D) * .9 + .05); look(cam, mix((1.42, -1.20, .62), (1.50, -.80, .44), s), mix((1.74, -.10, .04), (1.79, -.16, .08), s), 32, (-.10, 0, 1))
-    return up, [L("ईंधन नोज़ल", at(1.66, .262, 153), .35, 1.75, -170, -300), L("दहन कक्ष", at(1.80, .312, 120), 1.95, None, 40, -250)]
+    return up, [L("ईंधन नोज़ल", at(1.69, .262, 153), .25, 1.75, -190, -330), L("दहन कक्ष", at(1.80, .312, 120), 1.95, None, 40, -250)]
 # ---------------------------------------------------------------- 6. hotter than the metal can take
 def s08(m, cam, D):
     studio(.35); j = T.Jet(m, gone=CUT, hot=True); la, lb = hotlight(); b = T.Air(m["air"], 520, True, 1.70, 2.9, .75, .0034, .13, seed=9)
-    def up(t): j.spin(SP * .55 * t); b.set(t); T.fire(t); la.data.energy = 2.0; s = ease(lin(t, D) * .94 + .03); look(cam, mix((2.75, -1.35, .70), (2.28, -.62, .34), s), mix((1.95, -.05, .02), (1.965, -.20, .09), s), 32, (.10, 0, 1))
+    def up(t): j.spin(SP * .7 * t); b.set(t); T.fire(t); la.data.energy = 2.0; s = ease(lin(t, D) * .94 + .03); look(cam, mix((2.75, -1.35, .70), (2.28, -.62, .34), s), mix((1.95, -.05, .02), (1.965, -.20, .09), s), 32, (.10, 0, 1))
     return up, [L("टर्बाइन ब्लेड", at(1.985, .295, 165), 1.95, None, 90, -330, "गैस इनके गलनांक से भी गर्म")]
 class Trail:
     """Short streaks running along given curves: P is (n, k, 3)."""
@@ -119,12 +120,12 @@ def s10b(m, cam, D):
         if o.type == "MESH": o.hide_render = True
     for o in j.g["lpt"].children:
         if o.name.startswith(("lv", "lcase")): o.hide_render = True
-    def up(t): j.spin(SP * 2 * t); s = ease(lin(t, D) * .94 + .03); look(cam, mix((3.9, -2.7, 1.2), (-1.7, -3.2, 1.2), s), mix((1.75, 0, 0), (.85, 0, 0), s), 30, (.16 - .5 * s, 0, 1))
+    def up(t): j.spin(SP * 1.3 * t); s = ease(lin(t, D) * .94 + .03); look(cam, mix((3.9, -2.7, 1.2), (-1.7, -3.2, 1.2), s), mix((1.75, 0, 0), (.85, 0, 0), s), 30, (.16 - .5 * s, 0, 1))
     return up, [L("टर्बाइन", at(2.42, .40, 170), .15, 1.45, 60, -300), L("शाफ़्ट", at(1.30, .098, 150), .95, None, 30, 330), L("पंखा", at(.02, .66, 130), 2.0, None, -40, -240)]
 # ---------------------------------------------------------------- 8. the air that never meets the fire
 def s11(m, cam, D):
     studio(1.); j = T.Jet(m, gone=CUT, hot=True); hotlight(); a = T.Air(m["air"], 1000, False, -2.0, 4.8, 1.8, .0075, .34); b = T.Air(m["air"], 170, True, -2.0, 4.8, 1.5, seed=3)
-    def up(t): j.spin(SP * 1.6 * t); a.set(t); b.set(t); T.fire(t); s = ease(lin(t, D) * .94 + .03); look(cam, mix((-1.7, -3.9, 1.6), (2.2, -4.0, 1.45), s), mix((.50, 0, 0), (1.30, 0, 0), s), 29, (-.42 + .06 * s, 0, 1))
+    def up(t): j.spin(SP * 1.3 * t); a.set(t); b.set(t); T.fire(t); s = ease(lin(t, D) * .94 + .03); look(cam, mix((-1.7, -3.9, 1.6), (2.2, -4.0, 1.45), s), mix((.50, 0, 0), (1.30, 0, 0), s), 29, (-.42 + .06 * s, 0, 1))
     return up, [L("बाहरी हवा", lambda t: at(1.5, .66, 110), 1.9, None, 40, -300, "आग से गुज़रती ही नहीं")]
 def s12(m, cam, D):
     studio(1.); j = T.Jet(m, hot=True); point((2.5, 0, .0), 8, (1, .35, .08), .1); a = T.Air(m["air"], 1100, False, 1.9, 5.0, 2.0, .0085, .40); b = T.Air(m["air"], 210, True, 2.3, 5.0, 1.8, .0085, .36, seed=3)
@@ -138,7 +139,7 @@ def s13(m, cam, D):
 def s14(m, cam, D):
     sky("day", 120, 1.); p = T.Plane(m, gear=False, engines=(-1,), gone=CUT, hot=True); par = p.jl.root; a = T.Air(m["air"], 700, False, -2.2, 6, 2.6, .010, .45, parent=par); b = T.Air(m["air"], 200, True, -2.2, 5, 1.8, .006, .3, seed=3, parent=par); l = point(EN + V((1.8, -.24, .05)), 3, (1, .45, .12), .03); k = T.Jet(m, parent=None); k.root.location = EN * 1; k.root.location.y = T.Plane.EY
     def up(t):
-        p.spin(SP * 2 * t); T.fire(t); s = soft(t, .7, D * .97); r = mix(1.0, 11.5, s**1.7); d = mix((-.25, -1, .42), (-.72, -1, .10), soft(t, .5, 2.6)).normalized(); e = mix((1.72, -.10, .06), (1.5, 1.6, 1.1), soft(t, 1.0, D)) + d * r; a.set(t, eye=e); b.set(t, eye=e); aim(cam, EN + e, EN + mix((1.80, -.10, .05), (1.5, 2.3, 1.1), soft(t, .6, D * .9)), mix(30, 24, s))
+        p.spin(SP * 1.3 * t); T.fire(t); s = soft(t, .7, D * .97); r = mix(1.0, 11.5, s**1.7); d = mix((-.25, -1, .42), (-.72, -1, .10), soft(t, .5, 2.6)).normalized(); e = mix((1.72, -.10, .06), (1.5, 1.6, 1.1), soft(t, 1.0, D)) + d * r; a.set(t, eye=e); b.set(t, eye=e); aim(cam, EN + e, EN + mix((1.80, -.10, .05), (1.5, 2.3, 1.1), soft(t, .6, D * .9)), mix(30, 24, s))
     return up, [L("आग", lambda t: EN + at(1.80, .27, 150), .25, 1.15, -190, -260), L("पंखा", lambda t: EN + at(.0, .6, 170), 1.35, 2.35, -200, -280)]
 def s15(m, cam, D):
     sky("dusk", 150, 1.15); p = T.Plane(m, gear=False); q = [point(V((T.Plane.EX + 2.4, sg * T.Plane.EY, T.Plane.EZ)), 20, (1, .35, .08), .15) for sg in (1, -1)]; p.root.rotation_euler[1] = R(5)
