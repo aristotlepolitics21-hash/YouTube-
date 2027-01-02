@@ -73,7 +73,7 @@ def b03(N):   # a whole country against him
 def b04(N):   # Simeone, number 8
     gerland(N, 90, 78, near=(0, 0, 4)); a = man97('si'); P = go(a, N, .05, 0, lambda f: f / 24 * .7, lambda f: PI, post=hips(a, lambda f: 0)); y = [q['root'].y for q in P]; others(N, ('e3', -2.6, 7, .4)); cam([(1, (-.5, y[0] - 2.8, 1.25), (.05, y[0], 1.34), 42), (N, (-.15, y[-1] - 2.2, 1.35), (.04, y[-1], 1.42), 44)], dof=2.6)
 def b05(N):   # down he went
-    gerland(N, 90, 78, near=(0, 0, 3)); s = man97('si'); go(s, N, 0, 0, None, post=lambda f, p: both(s, (.05, -.16, .30), lambda f: 1)(f, legs(p, .45 + .12 * math.sin(f * .3)) or p)); [setarm(s, f, (.95, .2, GZ + .12), (-PI / 2 + .05, 0, PI / 2 + .1 + .05 * math.sin(f * .2))) for f in range(1, N + 1)]; r = man97('ref'); go(r, N, .55, 4.2, lambda f: f / 24 * 1.5, lambda f: -.1); cam([(1, (.6, -3.9, .9), (.05, .4, .72), 36), (N, (.2, -3.4, .8), (.02, .4, .74), 36)], dof=3.)
+    gerland(N, 90, 78, near=(0, 0, 3)); s = man97('si'); go(s, N, 0, 0, None, post=lambda f, p: both(s, (.05, -.16, .30), lambda f: 1)(f, legs(p, .45 + .12 * math.sin(f * .3)) or p)); [setarm(s, f, (.95, .2, GZ + .085), (-PI / 2 + .015, 0, PI / 2 + .1 + .05 * math.sin(f * .2))) for f in range(1, N + 1)]; r = man97('ref'); go(r, N, .55, 4.2, lambda f: f / 24 * 1.5, lambda f: -.1); cam([(1, (.6, -3.9, .9), (.05, .4, .72), 36), (N, (.2, -3.4, .8), (.02, .4, .74), 36)], dof=3.)
 def b06(N):   # the ground from the air
     gerland(N, 90, 170, near=(0, 0, 4), grass=0, flags=14)
     for i, (w, x, y, yw) in enumerate((('bk', -3, 6, 0), ('e2', 2, 15, 1), ('e3', -9, -3, .5), ('si', -1, 8, 2), ('a2', 7, 3, 3), ('a3', 5, -9, 2.4), ('ref', 1.5, 2, .5), ('gka', 0, GY - 1, 0))): a = man97(w); place(a, x, y, yaw=yw); act(a, N, '113_21', 1 + .9 * i, speed=.5)
@@ -98,7 +98,7 @@ def b10(N):   # face down in the grass
 def b11(N):   # the kick
     gerland(N, 90, 78, near=(0, 0, 3)); a = man97('bk'); prone(a, N, K1(12, 18)); s = man97('si'); go(s, N, .70, .30, None, lambda f: PI - .25, post=lambda f, p: lean(p, -.18 * H_(18, 26)(f))); others(N, ('ref', 2.6, 5.4, .5), ('a2', -2.5, 7, .3)); cam([(1, (1.5, -4.0, 1.05), (1.35, .25, .70), 37), (N, (1.2, -3.3, .85), (1.25, .25, .68), 38)], dof=3.)
 def b12(N):   # and Simeone goes down
-    gerland(N, 90, 80, near=(0, 0, 4)); s = man97('si'); h = 9; go(s, N, 0, 0, None, lambda f: PI - .3, post=both(s, (.30, -.10, .38), H_(h, h + 9))); tip(s, N, -.1, .7, PI - .3, h, h + 17, -PI / 2 + .06, .13); a = man97('bk'); prone(a, N, lambda f: .15, x=.55, y=1.25); r = man97('ref'); go(r, N, 2.0, 6.0, lambda f: f / 24 * 1.3, lambda f: -.3); cam([(1, (1.5, -4.2, 1.0), (.1, .5, 1.0), 36), (N, (.9, -3.9, .8), (-.35, .3, .60), 36)], dof=3.2)
+    gerland(N, 90, 80, near=(0, 0, 4)); s = man97('si'); h = 9; go(s, N, 0, 0, None, lambda f: PI - .3, post=both(s, (.30, -.10, .38), H_(h, h + 9))); tip(s, N, -.1, .7, PI - .3, h, h + 17, -PI / 2 - .005, .075); a = man97('bk'); prone(a, N, lambda f: .15, x=.55, y=1.25); r = man97('ref'); go(r, N, 2.0, 6.0, lambda f: f / 24 * 1.3, lambda f: -.3); cam([(1, (1.5, -4.2, 1.0), (.1, .5, 1.0), 36), (N, (.9, -3.9, .8), (-.35, .3, .60), 36)], dof=3.2)
 def b14(N):   # ten men
     gerland(N, 90, 85, near=(0, 0, 5)); a, b, c = man97('e2'), man97('a2'), man97('e3'); P = dash(a, N, -.2, 0, 1.0, lambda f: PI); dash(b, N, .72, -.5, .97, lambda f: PI + .02); dash(c, N, -2.6, 3.0, .9, lambda f: PI); Y = [p['root'].y for p in P]; o = ball(); ballkeys(o, [V((-.05, y + 1.0 + .35 * abs(math.sin(i * .19)), GZ + BR)) for i, y in enumerate(Y)], .5); cam([(f, (1.5 - .5 * f / N, Y[f - 1] - 4.1, 1.0), (.1, Y[f - 1] + .4, 1.05), 38) for f in sorted({*range(1, N, 6), N})], dof=3.4)
 def b15(N):   # the shoot-out
@@ -163,7 +163,7 @@ def b22(N):   # Simeone himself
 def b23(N):   # hardly any force
     gerland(N, 62, 80, near=(.6, .2, 2.2), grass=18000); a = man97('bk'); prone(a, N, lambda f: H_(1, 16)(f) * (1 - .88 * H_(16, 40)(f))); s = man97('si'); go(s, N, .70, .30, None, lambda f: PI - .25); cam([(1, (.45, -2.0, .62), (.95, .25, .42), 41), (N, (.50, -1.65, .52), (.92, .25, .40), 42)], dof=2.6)
 def b24(N):   # "I went down"
-    gerland(N, 100, 80, near=(0, 0, 4)); s = man97('si'); go(s, N, 0, 0, None, post=both(s, (.34, -.08, .40), H_(3, 11))); tip(s, N, -.55, .4, -PI / 2 - .25, 5, 24, -PI / 2 + .06, .13); cam([(1, (.5, -3.6, .7), (-.15, .4, .95), 36), (N, (.35, -3.7, .65), (.25, .4, .62), 36)], dof=3.)
+    gerland(N, 100, 80, near=(0, 0, 4)); s = man97('si'); go(s, N, 0, 0, None, post=both(s, (.34, -.08, .40), H_(3, 11))); tip(s, N, -.55, .4, -PI / 2 - .25, 5, 24, -PI / 2 - .005, .075); cam([(1, (.5, -3.6, .7), (-.15, .4, .95), 36), (N, (.35, -3.7, .65), (.25, .4, .62), 36)], dof=3.)
 def b25(N):   # "and the referee ..."
     gerland(N, 90, 78, near=(0, 0, 4)); r = man97('ref'); u = H_(3, 11); go(r, N, -.25, -.6, None, lambda f: PI, post=UP(r, u)); P = [dict(q) for q in go(r, N, -.25, -.6, None, lambda f: PI, post=UP(r, u))]; c = redcard(r, N, P, u); b = man97('bk'); go(b, N, .55, 1.7, None, lambda f: PI - .2, post=lambda f, p: nod(p, .25)); cam([(1, (.55, -3.4, 1.25), (-.02, .2, 1.5), 40), (N, (.35, -3.1, 1.25), (.0, .2, 1.62), 41)], dof=2.8)
 def b26(N):   # four years later: the captain walks to the spot
