@@ -118,7 +118,7 @@ class Box:
             k = len(pts); vs = [(x, y, z) for x in (x0, x1) for y, z in pts]; fs = [tuple(range(k)), tuple(range(k, 2 * k))[::-1]] + [(j, (j + 1) % k, k + (j + 1) % k, k + j) for j in range(k)]; cutf = {k - 1, 0 + len(outline(r)) - 1, len(outline(r)) + 15, len(outline(r)) - 1 + 32}; mi = [0, 0] + [1 if abs(pts[j][0]) < 1e-6 and abs(pts[(j + 1) % k][0]) < 1e-6 else 0 for j in range(k)]; o = solid("wall", vs, fs, [m["cast"], m["cut"]], par, 30, mi)
             bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4]); bm.to_mesh(o.data); bm.free()
         p = Part("ribs"); q = r + t
-        for x in (.25, .85, 1.45, 2.05, 2.65): p.box((x, side * (q + .02), -.25), (.05, .10, 1.05), m["cast"], bev=.02); p.sector(q - .01, q + .05, *((-90, 0) if side > 0 else (180, 270)), x - .025, x + .025, m["cast"])
+        for x in (.25, .85, 1.45, 2.05, 2.65): p.box((x, side * (q + .02), -.25), (.05, .10, 1.05), m["cast"], bev=.02)
         for x, z, rr in ((.55, .18, .10), (2.35, .18, .10), (1.15, -.62, .075), (2.35, -.80, .12)): p.cyl((x, side * (q - .01), z), (x, side * (q + .035), z), rr, m["cast"], seg=36, bev=.008); p.cyl((x, side * (q + .03), z), (x, side * (q + .07), z), rr * .5, m["rail"], seg=6)
         p.done(par)
         f = Part("flg")

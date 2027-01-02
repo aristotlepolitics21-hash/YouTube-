@@ -117,14 +117,14 @@ def s12(m, cam, D):
     studio(); b = T.Box(m, lever=False, forks=False, case=False, cut=CUT); an = lambda c: b.spin(c)["g1"]; tl = 1.0; w = lambda t: 30 * (t + .0); r = T.GEARS["g1"][1] / T.GEARS["g1"][0]; lag = lambda t: 14 * (1 - soft(t, -.8, tl)); f = lambda t: -6 * t if t < 2.3 else -6 * t - 62 * r * ((t - 2.3)**2 / 1.6 if t < 3.1 else .4 + (t - 2.7) - .0)
     f = lambda t: -(6 * t + (0 if t < 2.3 else 34 * (t - 2.3)**2 / 1.6 if t < 3.1 else 34 * (t - 2.7)))
     def up(t): psi = f(t); ga = psi - lag(t); c0 = 3.; c = c0 - (ga - 0) / r; d = (an(c) - ga) % 10; c += d / r; b.set(c, psi, {"s12": mix(.18, .36, soft(t, .1, .9)) if t < tl else mix(.36, 1, soft(t, tl, 1.9))}); [T.act(m, k, soft(t, 1.85, 2.25)) for k in ("m_g1", "cnt", "m_inp")]; T.act(m, "main", soft(t, 2.3, 2.9)); s = soft(t, 0, 2.2); z = soft(t, 2.1, D); look(cam, mix(mix((1.48, -1.12, .66), (1.60, -.95, .60), s), (1.0, -2.3, .95), z), mix(mix((1.70, -.10, .10), (1.71, -.12, .10), s), (1.72, 0, -.02), z), 34)
-    return up, [L("स्लीव के दांत", lambda t: V((X12 + .105, -.112, .248)), .10, 1.75, -270, -300), L("गियर के दांत", lambda t: V((X12 + .168, -.25, .12)), .40, 1.75, 150, 430), L("गियर अब शाफ़्ट से जुड़ा", lambda t: V((1.92, -.38, .38)), 2.9, None, -60, -260)]
+    return up, [L("स्लीव के दांत", lambda t: V((X12 + .045, -.112, .283)), .10, 1.75, -270, -300), L("गियर के दांत", lambda t: V((X12 + .168, -.25, .12)), .40, 1.75, 150, 430), L("गियर अब शाफ़्ट से जुड़ा", lambda t: V((1.92, -.38, .38)), 2.9, None, -60, -260)]
 def sparks(n=46):
     m = glow("spark", (1, .55, .16), 14); m.cycles.emission_sampling = "NONE"; r = np.random.default_rng(4); O = []
     for i in range(n): p = Part("s"); p.box((0, 0, 0), (.022, .0032, .0032), m, bev=0); O.append((p.done(), r.uniform(0, 1), V((r.uniform(-.5, .3), r.uniform(-1.6, -.5), r.uniform(.2, 1.5))), R(r.uniform(150, 215)), r.uniform(.14, .30)))
     return O
 def s13(m, cam, D):
     """The same section without the brass ring: the gear runs past the sleeve and the tooth tips strike each other."""
-    studio(.9); b = T.Box(m, lever=False, forks=False, case=False, cut=CUT); [setattr(o, "hide_render", True) for bl in b.bl["s12"].values() for o in bl.children]; S = sparks(); hit = lambda t: soft(t, 1.35, 1.7) * (1 - soft(t, 2.75, 3.0))
+    studio(.9); b = T.Box(m, lever=False, forks=False, case=False, cut=CUT); [setattr(o, "hide_render", True) for bl in b.bl["s12"].values() for o in bl.children]; S = sparks(); hit = lambda t: soft(t, 1.35, 1.7)
     def up(t):
         h = hit(t); j = abs(math.sin(t * 40)) * .07 * h; b.set(100 * t, -5 * t + .6 * h * math.sin(t * 90), {"s12": mix(.0, .47, soft(t, .7, 1.45)) - j}); s = cr(t, D); k = V((math.sin(t * 71), math.sin(t * 83 + 1), math.sin(t * 97))) * .0035 * h; look(cam, mix((1.40, -1.25, .72), (1.55, -1.00, .62), s) + k, mix((1.72, -.06, .08), (1.72, -.12, .10), s) + k, 34)
         for o, p, v, a, life in S: u = ((t - 1.5) / life + p) % 1 * life; on = h > .5 and t > 1.5; o.hide_render = not on; q = V((X12 + .142, .275 * math.cos(a), .275 * math.sin(a))) + v * u + V((0, 0, -4.9)) * u * u; o.location = q; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (v + V((0, 0, -9.8)) * u).to_track_quat("X", "Z"); o.scale = (1 - u / life,) * 3
@@ -132,7 +132,7 @@ def s13(m, cam, D):
 def s14a(m, cam, D):
     studio(); b = T.Box(m, lever=False, forks=False, case=False, counter=False, only=["g1"]); g, r = b.g["g1"], b.bl["s12"][1]
     def up(t): u = 1 - soft(t, 2.0, D); b.set(0, 4); g.rotation_euler[0] = R(-40 * t); g.location.x = .46 * u; b.set; r.location.x = .20 * u; s = cr(t, D); look(cam, mix((.70, -1.45, .70), (1.05, -1.15, .55), s), mix((1.88, 0, .0), (1.78, 0, .04), s), 30)
-    return up, [L("पीतल की रिंग", lambda t: r.matrix_world @ V((X12 + .12, 0, 0)) + V((0, -.16, .215)), .75, None, -130, -400), L("गियर का कोन", lambda t: g.matrix_world @ V((X12 + .115, 0, 0)) + V((0, -.21, -.07)), 1.25, None, 130, 420)]
+    return up, [L("पीतल की रिंग", lambda t: r.matrix_world @ V((X12 + .12, 0, 0)) + V((0, -.16, .215)), .75, 2.25, -130, -400), L("गियर का कोन", lambda t: g.matrix_world @ V((X12 + .115, 0, 0)) + V((0, -.21, -.07)), .95, 2.05, 130, 420)]
 def s14b(m, cam, D):
     """Seen from the turning main shaft, so the shaft side stands still and the gear slows down to it. Same section cut."""
     studio(); b = T.Box(m, lever=False, forks=False, case=False, counter=False, only=["g1"], cut=CUT); te = 1.42; w0 = 75.; f = lambda t: -(w0 * (t - t * t / (2 * te)) if t < te else w0 * te / 2)
